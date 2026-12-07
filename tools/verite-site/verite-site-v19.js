@@ -1,7 +1,7 @@
 
 /* ==== VERITE SITE v19 — single release 2026-12-07 — appended after MAISON V18. Roll back by deleting everything from this line to END VERITE SITE v19. ==== */
 try{(function(){var p=location.pathname.replace(/\/+$/,'');if(p===''||p==='/ar'||p==='/en'){var d=document.documentElement;d.classList.add('vr-is-home');setTimeout(function(){d.classList.remove('vr-is-home')},2500);}})();}catch(e){}
-try{(function(){if(document.getElementById("vr-antiflash-css"))return;var s=document.createElement('style');s.id="vr-antiflash-css";s.textContent="html.vr-is-home main{opacity:0!important}html.vr-is-home body{background:#0b0b0b}html a[href*='wa.me'],html a[href*='whatsapp.com'],html a[href*='api.whatsapp']{display:none!important}";(document.head||document.documentElement).appendChild(s);})();}catch(e){}
+try{(function(){if(document.getElementById("vr-antiflash-css"))return;var s=document.createElement('style');s.id="vr-antiflash-css";s.textContent="html.vr-is-home main{opacity:0!important}html.vr-is-home body{background:#0b0b0b}";(document.head||document.documentElement).appendChild(s);})();}catch(e){}
 try{window.VR_HOME_CFG=window.VR_HOME_CFG||{heroImage:'https://raw.githubusercontent.com/calaveritesa-ctrl/calaverite-sites/main/src/media/retail/verite/hero-1600.jpg',legacySelectors:[".v18-hero", ".v18-trust", ".v18-collection", ".v18-editorial", ".v18-finder", ".v18-guarantee", ".v18-reassurance", ".v18-faq", ".v18-final", ".v18-dock", ".v18-sheet", ".v18-progress"]};}catch(e){}
 /* -- foundation -- */
 
@@ -575,7 +575,7 @@ try{
       if (document.getElementById('vr-home')) return;
       var data = harvest();
       var root = build(data);
-      var header = document.querySelector('header');
+      var header = document.querySelector('header') || document.querySelector('.sticky.top-0');
       if (header && header.parentNode) header.parentNode.insertBefore(root, header.nextSibling);
       else document.body.insertBefore(root, document.body.firstChild);
       LEGACY.forEach(function (sel) {
@@ -600,4 +600,13 @@ try{
 })();
 
 }catch(e){}
+/* -- homepage safety net -- */
+try{(function(){var p=location.pathname.replace(/\/+$/,'');if(!(p===''||p==='/ar'||p==='/en'))return;
+function ok(){return !!document.getElementById('vr-home')&&!!document.querySelector('#vr-home .vr-card');}
+function heal(){if(ok())return;try{window.__VR_HOME_V19__=false;}catch(e){}
+  /* never leave the homepage blank: fall back to V18 */
+  document.documentElement.classList.remove('vr-h19','vr-is-home');
+  document.querySelectorAll('[data-vr-legacy-home]').forEach(function(n){n.removeAttribute('data-vr-legacy-home');});
+  var r=document.getElementById('vr-home'); if(r&&r.parentNode) r.parentNode.removeChild(r);}
+setTimeout(heal,3500);})();}catch(e){}
 /* ==== END VERITE SITE v19 ==== */
