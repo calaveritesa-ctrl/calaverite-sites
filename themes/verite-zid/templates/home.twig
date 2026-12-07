@@ -1,0 +1,43 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.home_title }}{% endblock %}
+{% block body_class %}vr-home{% endblock %}
+{% block main_content %}
+
+<section class="vr-hero" aria-label="VÉRITÉ">
+  <div class="vr-hero__media">
+    <img src="{{ assetUrl('img/hero-noir.jpg') }}" alt="VÉRITÉ NOIR" fetchpriority="high">
+  </div>
+  <div class="vr-hero__text vr-reveal">
+    <p class="vr-eyebrow">VÉRITÉ · MAISON DE PARFUM</p>
+    <h1 class="vr-display">{{ locals.hero_title }}</h1>
+    <p class="vr-lede">{{ locals.hero_lede }}</p>
+    <a class="vr-btn" href="/products">{{ locals.discover }}</a>
+  </div>
+</section>
+
+<section class="vr-section vr-collection" aria-labelledby="col-h">
+  <header class="vr-section__head vr-reveal">
+    <p class="vr-eyebrow">{{ locals.collection_eyebrow }}</p>
+    <h2 id="col-h" class="vr-h2">{{ locals.collection }}</h2>
+  </header>
+  <div class="vr-grid">
+    {% set list = featured_products|default(recent_products)|default([]) %}
+    {% for item in list %}
+      {% include 'product-card.twig' %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="vr-section vr-guarantee vr-reveal" aria-labelledby="g-h">
+  <p class="vr-eyebrow">{{ locals.guarantee_eyebrow }}</p>
+  <h2 id="g-h" class="vr-h2">{{ locals.guarantee_title }}</h2>
+  <p class="vr-lede">{{ locals.guarantee_body }}</p>
+</section>
+
+<section class="vr-section vr-house vr-reveal" aria-labelledby="h-h">
+  <h2 id="h-h" class="vr-h2">{{ locals.house_title }}</h2>
+  <p class="vr-lede">{{ locals.house_body }}</p>
+  <a class="vr-link" href="/pages/about">{{ locals.about }}</a>
+</section>
+
+{% endblock %}

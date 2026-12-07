@@ -1,0 +1,8 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.account }}{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-page">
+  <h1 class="vr-h2">{{ locals.account }}</h1>
+  <div class="vr-prose">{{ content|default("")|raw }}</div>
+</section>
+{% endblock %}

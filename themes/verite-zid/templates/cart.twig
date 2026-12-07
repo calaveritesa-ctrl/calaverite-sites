@@ -1,0 +1,35 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.cart }}{% endblock %}
+{% block body_class %}vr-cartpage{% endblock %}
+{% block main_content %}
+
+<section class="vr-section vr-cart" data-cart>
+  <header class="vr-section__head">
+    <h1 class="vr-h2">{{ locals.cart }}</h1>
+  </header>
+
+  {# Server-rendered first paint; verite.js re-renders from zid.cart.get() so quantities stay live. #}
+  <div class="vr-cart__lines" data-cart-lines>
+    {% for line in cart.products|default([]) %}
+      <div class="vr-line" data-line="{{ line.product_id|default(line.id) }}">
+        <img src="{{ line.images[0].thumbnail|default(line.image|default('')) }}" alt="" loading="lazy">
+        <div class="vr-line__body">
+          <p class="vr-line__name">{{ line.name }}</p>
+          <p class="vr-line__meta">{{ locals.quantity }}: {{ line.quantity }}</p>
+        </div>
+        <p class="vr-line__price">{{ line.formatted_total|default(line.total) }}</p>
+      </div>
+    {% else %}
+      <p class="vr-empty">{{ locals.cart_empty }} <a class="vr-link" href="/products">{{ locals.discover }}</a></p>
+    {% endfor %}
+  </div>
+
+  <aside class="vr-cart__summary">
+    <div class="vr-row"><span>{{ locals.subtotal }}</span><span data-cart-subtotal>{{ cart.formatted_products_subtotal|default('') }}</span></div>
+    <p class="vr-note">{{ locals.cart_note }}</p>
+    <p class="vr-note vr-note--gold">{{ locals.assure_sample }}</p>
+    <a class="vr-btn vr-btn--solid vr-btn--block" href="/checkout/choose-address-and-shipping" data-checkout>{{ locals.checkout }}</a>
+  </aside>
+</section>
+
+{% endblock %}

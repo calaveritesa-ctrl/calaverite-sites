@@ -1,0 +1,11 @@
+{# expects `item` = a Zid product. Field names to verify in the development store: name, url/slug, main_image / images[0], formatted_price. #}
+{% set img = item.main_image.image.medium|default(item.images[0].image.medium|default(item.image|default(''))) %}
+<a class="vr-card vr-reveal" href="{{ item.url|default('/products/' ~ item.slug|default(item.id)) }}">
+  <div class="vr-card__media">
+    {% if img %}<img src="{{ img }}" alt="{{ item.name }}" loading="lazy">{% endif %}
+  </div>
+  <div class="vr-card__body">
+    <h3 class="vr-card__name">{{ item.name }}</h3>
+    <p class="vr-card__price">{{ item.formatted_price|default(item.price) }}</p>
+  </div>
+</a>

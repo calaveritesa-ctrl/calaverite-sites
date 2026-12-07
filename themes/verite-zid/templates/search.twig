@@ -1,0 +1,8 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.search }}{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-page">
+  <h1 class="vr-h2">{{ locals.search }}</h1>
+  <div class="vr-grid">{% for item in products.data|default(products|default([])) %}{% include "product-card.twig" %}{% else %}<p class="vr-empty">{{ locals.no_results }}</p>{% endfor %}</div>
+</section>
+{% endblock %}

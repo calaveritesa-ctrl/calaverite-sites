@@ -1,0 +1,24 @@
+<header class="vr-header" data-header>
+  <div class="vr-header__inner">
+    <button class="vr-iconbtn vr-menu-toggle" aria-label="{{ locals.menu }}" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+    <nav class="vr-nav" data-menu aria-label="{{ locals.menu }}">
+      <a href="/products">{{ locals.collection }}</a>
+      <a href="/pages/about">{{ locals.house }}</a>
+      <a href="/shipping-and-payment">{{ locals.shipping }}</a>
+    </nav>
+    {% include 'logo.twig' %}
+    <div class="vr-header__end">
+      {% if session.lang.code == 'en' %}{% set to_lang = 'ar' %}{% set to_name = 'عربي' %}{% else %}{% set to_lang = 'en' %}{% set to_name = 'EN' %}{% endif %}
+      <form action="/customer/lang-shipping-country?language={{ to_lang }}" method="POST" class="vr-lang">
+        <input type="hidden" name="_token" value="{{ csrf_token }}">
+        <button type="submit">{{ to_name }}</button>
+      </form>
+      <a href="/cart" class="vr-cartlink" aria-label="{{ locals.cart }}">
+        <span>{{ locals.cart }}</span>
+        <span class="vr-cartcount" data-cart-count>{{ cart.products_count|default('') }}</span>
+      </a>
+    </div>
+  </div>
+</header>

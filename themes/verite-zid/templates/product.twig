@@ -1,0 +1,58 @@
+{% extends "layout.twig" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block description %}{{ product.seo.description|default(product.short_description|default(locals.meta_description)) }}{% endblock %}
+{% block body_class %}vr-product{% endblock %}
+{% block main_content %}
+
+<article class="vr-pdp" data-product-id="{{ product.id }}">
+  <div class="vr-pdp__gallery" data-gallery>
+    {% for media in product.images|default([]) %}
+      <figure class="vr-pdp__img">
+        <img src="{{ media.image.large|default(media.image.full_size|default(media.image)) }}" alt="{{ product.name }}" {% if not loop.first %}loading="lazy"{% endif %}>
+      </figure>
+    {% endfor %}
+  </div>
+
+  <div class="vr-pdp__info">
+    <p class="vr-eyebrow">VÉRITÉ · EXTRAIT DE PARFUM</p>
+    <h1 class="vr-pdp__name">{{ product.name }}</h1>
+    <p class="vr-pdp__price" data-price>{{ product.formatted_price|default(product.price) }}</p>
+
+    {# Golden Guarantee — wording matches /pages/refund-exchange-policy. Sultan approved 7 Dec 2026. #}
+    <div class="vr-guarantee-block">
+      <p class="vr-guarantee-block__title">{{ locals.guarantee_title }}</p>
+      <p>{{ locals.guarantee_pdp }}</p>
+      <a href="/pages/refund-exchange-policy">{{ locals.returns }}</a>
+    </div>
+
+    {# Tabby / Tamara: Zid injects their official instalment widgets after the price via zidapi_script. Keep this hook. #}
+    <div class="vr-bnpl" data-bnpl-hook></div>
+
+    <form class="vr-addform" data-addform>
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <div class="vr-qty">
+        <button type="button" data-qty="-1" aria-label="-">−</button>
+        <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ locals.quantity }}">
+        <button type="button" data-qty="1" aria-label="+">+</button>
+      </div>
+      {% if product.is_infinite or product.quantity|default(1) > 0 %}
+        <button type="submit" class="vr-btn vr-btn--solid vr-btn--block">{{ locals.add_to_cart }}</button>
+      {% else %}
+        <button type="button" class="vr-btn vr-btn--block" disabled>{{ locals.sold_out }}</button>
+      {% endif %}
+      <p class="vr-addform__msg" data-addmsg role="status" aria-live="polite"></p>
+    </form>
+
+    <ul class="vr-assure">
+      <li>{{ locals.assure_sample }}</li>
+      <li>{{ locals.assure_shipping }}</li>
+      <li>{{ locals.assure_pay }}</li>
+    </ul>
+
+    <div class="vr-pdp__desc">
+      {{ product.description|raw }}
+    </div>
+  </div>
+</article>
+
+{% endblock %}

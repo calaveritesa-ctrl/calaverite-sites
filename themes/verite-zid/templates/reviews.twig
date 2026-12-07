@@ -1,0 +1,8 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.reviews }}{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-page">
+  <h1 class="vr-h2">{{ locals.reviews }}</h1>
+  {% for r in reviews|default([]) %}<blockquote class="vr-review"><p>{{ r.comment }}</p><cite>{{ r.customer.name }}</cite></blockquote>{% endfor %}
+</section>
+{% endblock %}

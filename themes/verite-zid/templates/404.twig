@@ -1,0 +1,10 @@
+{% extends "layout.twig" %}
+{% block title %}404{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-quiet">
+  <p class="vr-eyebrow">404</p>
+  <h1 class="vr-h2">{{ locals.notfound_title }}</h1>
+  <p class="vr-lede">{{ locals.notfound_body }}</p>
+  <a class="vr-btn" href="/products">{{ locals.discover }}</a>
+</section>
+{% endblock %}

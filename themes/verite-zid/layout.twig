@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ session.lang.code|default('ar') }}" dir="{% if session.lang.code == 'en' %}ltr{% else %}rtl{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | VÉRITÉ</title>
+  <meta name="description" content="{% block description %}{{ locals.meta_description }}{% endblock %}">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="preload" href="{{ assetUrl('fonts/amiri-arabic-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ assetUrl('fonts/cormorant-garamond-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ assetUrl('verite.css') }}">
+</head>
+<body class="vr {% block body_class %}{% endblock %}">
+  <a class="vr-skip" href="#main">{{ locals.skip }}</a>
+  {% include 'header.twig' %}
+  <main id="main" class="vr-main">
+    {% block main_content %}{% endblock %}
+  </main>
+  {% include 'footer.twig' %}
+
+  {# Zid platform script: cart API, analytics, and the store's pixels (TikTok pixel) are injected by Zid here. Do not remove. #}
+  {{ zidapi_script|raw }}
+  <script src="{{ assetUrl('verite.js') }}" defer></script>
+</body>
+</html>

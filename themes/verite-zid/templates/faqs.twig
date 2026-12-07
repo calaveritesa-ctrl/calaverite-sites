@@ -1,0 +1,8 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.faqs }}{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-page">
+  <h1 class="vr-h2">{{ locals.faqs }}</h1>
+  {% for q in faqs|default([]) %}<details class="vr-faq"><summary>{{ q.question }}</summary><div>{{ q.answer|raw }}</div></details>{% endfor %}
+</section>
+{% endblock %}

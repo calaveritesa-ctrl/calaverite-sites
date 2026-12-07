@@ -1,0 +1,16 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.collection }}{% endblock %}
+{% block body_class %}vr-plp{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-collection">
+  <header class="vr-section__head vr-reveal">
+    <p class="vr-eyebrow">{{ locals.collection_eyebrow }}</p>
+    <h1 class="vr-h2">{{ locals.collection }}</h1>
+  </header>
+  <div class="vr-grid">
+    {% for item in products.data|default(products|default([])) %}
+      {% include 'product-card.twig' %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "layout.twig" %}
+{% block title %}{{ locals.collection }}{% endblock %}
+{% block main_content %}
+<section class="vr-section vr-page">
+  <h1 class="vr-h2">{{ locals.collection }}</h1>
+  <div class="vr-catlist">{% for c in categories|default([]) %}<a class="vr-link" href="{{ c.url|default("/categories/" ~ c.id) }}">{{ c.name }}</a>{% endfor %}</div>
+</section>
+{% endblock %}
