@@ -10,13 +10,13 @@
   var L = EN ? {
     legal: 'CALAVERITE Holding Company — CR 7050541080 — VAT No. 313093608700003 — Collabs Al Narjis, Othman bin Affan Rd, Al Narjis, Riyadh 13324 — retail@calaverite.sa — Prices include VAT.',
     privacy: 'Privacy Policy',
-    price: 'Price includes VAT · Shipping within the Kingdom via SMSA: SAR 26',
+    price: 'Price includes VAT · Shipping depends on the carrier chosen at checkout — from SAR 26',
     cb: 'We use essential cookies to run the store and, with your consent, tools to measure our advertising.',
     acc: 'Accept all', ess: 'Essential only'
   } : {
     legal: 'شركة كالافيريت القابضة — السجل التجاري 7050541080 — الرقم الضريبي 313093608700003 — كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324 — retail@calaverite.sa — الأسعار شاملة ضريبة القيمة المضافة.',
     privacy: 'سياسة الخصوصية',
-    price: 'السعر شامل ضريبة القيمة المضافة · الشحن داخل المملكة عبر سمسا 26 ر.س',
+    price: 'السعر شامل ضريبة القيمة المضافة · الشحن حسب الشركة المختارة عند إتمام الطلب — يبدأ من 26 ر.س',
     cb: 'نستخدم ملفات ضرورية لتشغيل المتجر، وبموافقتك أدوات لقياس الإعلانات.',
     acc: 'قبول الكل', ess: 'الضرورية فقط'
   };
