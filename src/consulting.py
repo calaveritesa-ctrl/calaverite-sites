@@ -40,7 +40,7 @@ def mail_visible(m=None):
 def booking_questions(): return [
  t("Your business activity and how long it has been operating","نشاط منشأتك وعمرها"),
  t("Number of employees and approximate annual revenue","عدد الموظفين والإيراد التقريبي"),
- t("The problem or decision in front of you","المشكلة أو القرار الذي أمامك"),
+ t("The one topic for the session (a single decision or problem)","ما الموضوع الواحد للجلسة؟ (قرار أو مشكلة واحدة)"),
  t("What you have already tried","ما جرّبته حتى الآن"),
  t("The result you want","النتيجة التي تريدها"),
  t("How did you hear about us? (X, search, Etimad or a platform, referral, other)","كيف عرفتنا؟ (إكس، بحث، اعتماد أو منصة، إحالة، أخرى)")]
@@ -54,8 +54,9 @@ def booking_section(sec_id="book"):
     qs="".join(f"<li>{q}</li>" for q in booking_questions())
     return f'''<section class="band soft" id="{sec_id}"><div class="wrap split">
 <div><p class="eyebrow">{t("First Advisory Session","الجلسة الاستشارية الأولى")}</p><h2>{t("Request your first session.","اطلب الجلسة الأولى.")}</h2>
-<p class="sub">{t("One request, one step: answer five short questions and we reply within one business day to confirm your slot.","طلب واحد بخطوة واحدة: أجب عن خمسة أسئلة قصيرة، ونرد خلال يوم عمل لتأكيد موعدك.")}</p>
+<p class="sub">{t("One request, one step: answer six short questions and we reply within 4 business hours with your proposal.","طلب واحد بخطوة واحدة: أجب عن ستة أسئلة قصيرة، ونرد خلال 4 ساعات عمل بعرضك.")}</p>
 <div class="card" style="margin-top:22px"><div class="k">{t("What the form asks","ما يسألك عنه النموذج")}</div><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">{qs}</ol></div>
+<p class="note" style="margin-top:16px;font-size:14px">{t("The session covers one topic. It does not include a financial review, a full diagnostic of the business, or implementation and follow-up; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية، ولا تشخيصًا شاملًا للمنشأة، ولا تنفيذًا أو متابعة؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="kv" style="margin-top:22px"><div><span>{t("Prefer email?","تفضّل البريد؟")}</span><b>{mail_visible()}</b></div><div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div></div></div>
 {booking_form()}</div></section>'''
 
@@ -92,7 +93,7 @@ def services():
 
     body=f'''{phero([HOME(),(None,t("Services","الخدمات"))],t("Services","الخدمات"),t("Engagements designed around the decision in front of you.","نماذج تعاقد مصممة حول القرار الذي أمامك."),t("One path: a first session, then the route your consultant recommends.","مسار واحد: جلسة أولى، ثم المسار الذي يوصي به المستشار."))}
 <section class="band" style="padding-top:20px"><div class="wrap">
-<a class="linkrow" href="advisory.html"><div><p class="eyebrow" style="margin:0 0 4px">01</p><h3>{t("Advisory Sessions","الجلسات الاستشارية")}</h3><p>{t("Where every new client starts: an executive session, then a one-page memo recommending your path.","نقطة بداية كل عميل جديد: جلسة تنفيذية، ثم مذكرة من صفحة واحدة توصي بمسارك.")}</p></div>{go()}</a>
+<a class="linkrow" href="advisory.html"><div><p class="eyebrow" style="margin:0 0 4px">01</p><h3>{t("Advisory Sessions","الجلسات الاستشارية")}</h3><p>{t("Where every new client starts: one 60-minute session on one topic, then a one-page memo recommending your path.","نقطة بداية كل عميل جديد: جلسة واحدة 60 دقيقة في موضوع واحد، ثم مذكرة من صفحة واحدة توصي بمسارك.")}</p></div>{go()}</a>
 <a class="linkrow" href="diagnostic.html"><div><p class="eyebrow" style="margin:0 0 4px">02</p><h3>{t("Diagnostic & Assessment","التشخيص والتقييم")}</h3><p>{t("Your business diagnosed and scored across six dimensions, with a prioritised roadmap — the starting point for any development.","تشخيص منشأتك وتقييمها في ستة محاور مع خارطة طريق مرتبة بالأولوية — نقطة البداية لأي تطوير.")}</p></div>{go()}</a>
 <a class="linkrow" href="membership.html"><div><p class="eyebrow" style="margin:0 0 4px">03</p><h3>{t("Advisory Membership","العضوية الاستشارية")}</h3><p>{t("A senior adviser in your business all year — three annual levels.","مستشار تنفيذي في منشأتك طوال السنة — ثلاثة مستويات سنوية.")}</p></div>{go()}</a>
 <a class="linkrow" href="transformation.html"><div><p class="eyebrow" style="margin:0 0 4px">04</p><h3>{t("AI-Driven Operational Transformation","التحوّل التشغيلي بالذكاء الاصطناعي")}</h3><p>{t("A redesigned operating model, delivered end to end for a fixed one-off fee.","نموذج تشغيل مُعاد تصميمه، يُنفَّذ ويُسلَّم كاملًا بأتعاب مقطوعة.")}</p></div>{go()}</a>
@@ -103,10 +104,10 @@ def services():
     page(SITE,'services.html',t('Services — CALAVERITE Consulting','الخدمات — كالافيريت للاستشارات'),t('Advisory Sessions, Advisory Membership and AI-Driven Operational Transformation.','الجلسات الاستشارية، والعضوية الاستشارية، والتحوّل التشغيلي بالذكاء الاصطناعي.'),'services.html',body,nav())
 
 def advisory():
-    phases=[(t("Before","قبل الجلسة"),t("Preparation","التحضير"),[t("Five short questions answered with your request.","خمسة أسئلة قصيرة تجيب عنها مع طلبك."),t("Your consultant reviews it, with any documents you share.","يراجعه المستشار مع أي مستندات تشاركها."),t("A private meeting link is issued with your confirmation.","يصلك رابط اجتماع خاص مع تأكيد الموعد.")]),
+    phases=[(t("Before","قبل الجلسة"),t("Preparation","التحضير"),[t("Six short questions answered with your request.","ستة أسئلة قصيرة تجيب عنها مع طلبك."),t("Your consultant reviews it, with any documents you share.","يراجعه المستشار مع أي مستندات تشاركها."),t("A private meeting link is issued with your confirmation.","يصلك رابط اجتماع خاص مع تأكيد الموعد.")]),
      (t("During","خلال الجلسة"),t("60 minutes on one decision","60 دقيقة على قرار واحد"),[t("Clarify the context and constraints.","توضيح السياق والقيود."),t("Assess the options against clear criteria.","تقييم البدائل وفق معايير واضحة."),t("Reach a reasoned recommendation.","الوصول إلى توصية مسبّبة.")]),
      (t("After","بعد الجلسة"),t("Recommendations memo within 24 hours","مذكرة توصيات خلال 24 ساعة"),[t("The decision and the recommendation.","القرار والتوصية."),t("A 30-day action plan.","خطة عمل لثلاثين يومًا."),t("Key risks and indicators to monitor.","أبرز المخاطر والمؤشرات الواجب متابعتها.")])]
-    fees=[(t("Single session","جلسة واحدة"),"750","",t("For one defined decision or a quick question","لقرار محدد أو استشارة سريعة"),[t("Five questions answered with your request","خمسة أسئلة تجيب عنها مع طلبك"),t("One 60-minute session","جلسة واحدة مدتها 60 دقيقة"),t("Recommendations memo within 24 hours","مذكرة توصيات خلال 24 ساعة")],t("Request your first session","اطلب الجلسة الأولى"),True,0)]
+    fees=[(t("Single session","جلسة واحدة"),"750","",t("One topic: a single decision or problem","موضوع واحد: قرار أو مشكلة واحدة"),[t("Six questions answered with your request","ستة أسئلة تجيب عنها مع طلبك"),t("One 60-minute session","جلسة واحدة مدتها 60 دقيقة"),t("Recommendations memo within 24 hours","مذكرة توصيات خلال 24 ساعة")],t("Request your first session","اطلب الجلسة الأولى"),True,0)]
     faq=[(t("Who is the session for?","لمن الجلسة؟"),t("It is the starting point for every new client. You leave with advice on your decision and a written recommendation of the right next step: a Diagnostic & Assessment, membership, or nothing more for now.","هي نقطة البداية لكل عميل جديد. تخرج منها بمشورة في قرارك وتوصية مكتوبة بالخطوة التالية المناسبة: التشخيص والتقييم، أو العضوية، أو لا شيء الآن.")),
      (t("Does the session fee count towards the next service?","هل تُحتسب رسوم الجلسة من الخدمة التالية؟"),t("Yes. If you engage us for a Diagnostic & Assessment or a membership within 14 days of your session, the session fee is deducted from it.","نعم. إذا تعاقدت على التشخيص والتقييم أو العضوية خلال 14 يومًا من جلستك، تُخصم رسوم الجلسة من أتعابها.")),
      (t("Is a single session sufficient?","هل تكفي جلسة واحدة؟"),t("For one well-defined decision, yes — the pre-session questionnaire ensures the hour is used fully.","نعم لقرار واحد محدد المعالم، إذ يضمن الاستبيان التحضيري الاستفادة الكاملة من الجلسة.")),
@@ -405,7 +406,7 @@ def contact():
 <section class="band" style="padding-top:10px"><div class="wrap split">
 <div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b>{mail_visible()}</b></div>
 <div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div>
-<div><span>{t("Response time","مدة الرد")}</span><b>{t("Within one business day","خلال يوم عمل واحد")}</b></div>
+<div><span>{t("Response time","مدة الرد")}</span><b>{t("Within 4 business hours","خلال 4 ساعات عمل")}</b></div>
 <div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div>
 <div><span>{t("First Advisory Session","الجلسة الاستشارية الأولى")}</span><b><a href="advisory.html#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {booking_form()}</div></section>'''
