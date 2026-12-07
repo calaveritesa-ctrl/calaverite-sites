@@ -1,0 +1,5 @@
+{"ref":"CAL-FAS-YYYYMMDD-NN","email":"client@example.com",
+"company":{"ar":"اسم المنشأة الرسمي","en":"Registered company name"},
+"contact":{"ar":"اسم الشخص المسؤول","en":"Contact person"},
+"date":{"ar":"يُحدد بعد اختياركم الموعد","en":"To be set once you choose a time"},
+"need":{"ar":"الموضوع: ...","en":"Topic: ..."}}
