@@ -1,0 +1,10 @@
+
+/* ==== VERITE B · phase 4 (site-wide ivory) BEGIN 2026-12-07 — remove block to roll back ==== */
+/* every page on the warm ivory ground (collection, policies, search, cart were pure white) */
+html:root body{background-color:#f7f3ec!important}
+/* 404 was the last full-page dark screen: ivory + ink, the wordmark and link stay as they are */
+html:root body .vr-404{background:#f7f3ec!important;color:#1c1814!important}
+html:root body .vr-404 :is(h1,h2,h3,p,span,div){color:#1c1814!important}
+html:root body .vr-404 a{color:#1c1814!important;border-color:rgba(28,24,20,.35)!important}
+html:root body .vr-404 img{filter:none!important}
+/* ==== VERITE B · phase 4 END ==== */
