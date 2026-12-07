@@ -124,6 +124,32 @@ def contact():
 {zoho_form()}
 </div></section>'''
     page(SITE,'contact.html',t('Contact — CALAVERITE','تواصل — كالافيريت'),t('Contact CALAVERITE Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
+# صفحة «انضم إلينا» (hr-20261206-careers، طلب سلطان 6 ديسمبر 2026).
+# ضع رابط formperma لنموذج Zoho للسير الذاتية (إشعار إلى hr@) هنا بعد إنشائه؛ حتى ذلك يظهر مسار البريد.
+CAREERS_FORM_URL=None
+HR_MAIL='hr@calaverite.sa'
+def careers():
+    fields=[t("Name","الاسم"),t("Email","البريد الإلكتروني"),t("Mobile","الجوال"),t("Field or sector of interest","المجال أو القطاع الذي يهمك"),t("Years of experience","سنوات الخبرة"),t("City","المدينة"),t("CV (PDF)","السيرة الذاتية (PDF)")]
+    mail=f'<!--email_off--><a href="mailto:{HR_MAIL}" dir="ltr" style="text-decoration:none">{HR_MAIL}</a><!--/email_off-->'
+    consent=t("By submitting your CV you agree that we keep and process it for recruitment purposes only, as described on this page.","بإرسال سيرتك توافق على حفظها ومعالجتها لأغراض التوظيف فقط، كما هو موضح في هذه الصفحة.")
+    if CAREERS_FORM_URL:
+        title=t("CV form — CALAVERITE","نموذج السيرة الذاتية — كالافيريت")
+        form=f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><p style="color:var(--muted);font-size:14px;margin:0;padding:14px 16px 0">{consent}</p><iframe title="{title}" aria-label="{title}" src="{CAREERS_FORM_URL}" loading="lazy" style="width:100%;min-height:1100px;border:0;display:block"></iframe><p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{CAREERS_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+    else:
+        form=f'''<div class="card"><div class="k" style="color:var(--muted)">{t("Send your CV","أرسل سيرتك")}</div><h3>{mail}</h3><p>{t("Attach your CV as a PDF and mention your field, years of experience and city in the email.","أرفق سيرتك بصيغة PDF، واذكر في الرسالة مجالك وسنوات خبرتك ومدينتك.")}</p><p style="font-size:14px;color:var(--muted)">{consent}</p></div>'''
+    body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Join us','انضم إلينا'))],t("Join us","انضم إلينا"),t("We grow our team as our sectors grow.","نبني فريقنا مع نمو قطاعاتنا."),t("We are not advertising vacancies at the moment. Share your CV and we will contact you when we need your expertise.","لا نعلن عن وظائف شاغرة حاليًا. شاركنا سيرتك، ونتواصل معك حين نحتاج إلى تخصصك."))}
+<section class="band" style="padding-top:10px"><div class="wrap split">
+<div><p class="eyebrow" style="color:var(--muted)">{t("What we ask for","ما نطلبه")}</p><h2>{t("Seven fields. One file.","سبعة حقول، وملف واحد.")}</h2>
+<ul class="chips" style="list-style:none;padding:0;margin:22px 0 0">{"".join(f"<li><span style=\"display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:9px 18px;font-size:15px;background:#fff\">{f}</span></li>" for f in fields)}</ul>
+<p class="eyebrow" style="color:var(--muted);margin-top:34px">{t("Sectors","القطاعات")}</p><p class="sub" style="margin-top:6px">{"، ".join(t(*x["name"]) for x in SECTORS) if core.L=="ar" else ", ".join(x["name"][0] for x in SECTORS)}</p></div>
+{form}</div></section>
+<section class="band soft"><div class="wrap legal"><h2 style="font-size:28px">{t("Your data","بياناتك")}</h2>
+<p>{t("We keep your CV and contact details for 12 months from the date you send them, then delete them.","نحتفظ بسيرتك وبيانات تواصلك 12 شهرًا من تاريخ إرسالها، ثم نحذفها.")}</p>
+<p>{t("We never ask for a national ID or iqama number, or for any sensitive data. Please do not include them in your CV.","لا نطلب رقم الهوية الوطنية أو الإقامة أو أي بيانات حساسة، ونرجو ألا تضمّنها سيرتك.")}</p>
+<p>{t("Files are held with our forms and email provider (Zoho) and may be processed outside the Kingdom in line with the rules on transferring personal data abroad.","تُحفظ الملفات لدى مزود النماذج والبريد (Zoho)، وقد تُعالج خارج المملكة وفق الضوابط النظامية لنقل البيانات الشخصية خارج المملكة.")}</p>
+<p>{t("You may ask us at any time to correct or delete your data: ","يحق لك أن تطلب تصحيح بياناتك أو حذفها في أي وقت عبر ")}{mail}{t(".","، ونرد خلال 30 يومًا.")}</p>
+<p style="font-size:14px;color:var(--muted)">{t("Sending a CV does not create a job offer or an obligation to hire.","إرسال السيرة لا يُعد عرض عمل ولا التزامًا بالتوظيف.")}</p></div></section>'''
+    page(SITE,'careers.html',t('Join us — CALAVERITE','انضم إلينا — كالافيريت'),t('Share your CV with CALAVERITE Holding for future opportunities.','شارك سيرتك مع كالافيريت القابضة للفرص القادمة.'),None,body,nav())
 def privacy():
     body=f'''<section class="hero"><div class="wrap legal"><p class="eyebrow" style="color:var(--muted)">{t("Privacy","الخصوصية")}</p><h1 style="font-size:42px">{t("Privacy Notice","إشعار الخصوصية")}</h1></div></section>
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{'' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'}
@@ -141,6 +167,6 @@ def build():
     for lang in ('ar','en'):
         core.L=lang
         SITE['legal_links']=[('privacy.html',t('Privacy','الخصوصية'))]
-        index();about();governance();sectors();leadership();contact();privacy()
-    finish(SITE,['index.html','about.html','governance.html','sectors.html','leadership.html','contact.html','privacy.html'])
+        index();about();governance();sectors();leadership();contact();privacy();careers()
+    finish(SITE,['index.html','about.html','governance.html','sectors.html','leadership.html','contact.html','privacy.html','careers.html'])
 if __name__=='__main__': build()
