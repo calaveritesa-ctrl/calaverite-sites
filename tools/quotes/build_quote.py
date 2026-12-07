@@ -57,7 +57,7 @@ T = {
        'بين 24 و48 ساعة: تغيير الموعد مجانًا دون استرداد.',
        'أقل من 24 ساعة: تغيير الموعد مرة واحدة دون استرداد.'],
    terms='يخضع هذا العرض للشروط والأحكام المنشورة في calaverite.sa/terms',
-   f1='شركة كالافيريت القابضة · السجل الموحد 7050541080 · الرقم الضريبي 313093608700003',
+   f1='كالافيريت للاستشارات الإدارية، أحد قطاعات شركة كالافيريت القابضة · السجل الموحد 7050541080 · الرقم الضريبي 313093608700003',
    f2='COLABS النرجس، طريق عثمان بن عفان، الرياض 13324 · calaverite.sa'),
  'en': dict(dir='ltr', lang='en', doc='Quotation', ref='Ref: {REF}', issued='Issued: 7 December 2026',
    sub='HOLDING COMPANY',
@@ -93,7 +93,7 @@ T = {
        '24–48 hours before: a free reschedule, no refund.',
        'Under 24 hours: one reschedule, no refund.'],
    terms='This quotation is subject to the Terms published at calaverite.sa/en/terms',
-   f1='CALAVERITE Holding Company · Unified CR 7050541080 · VAT No. 313093608700003',
+   f1='CALAVERITE Management Consulting, a sector of CALAVERITE Holding Company · Unified CR 7050541080 · VAT No. 313093608700003',
    f2='COLABS Narjis, Uthman Ibn Affan Rd, Riyadh 13324 · calaverite.sa'),
 }
 
@@ -110,26 +110,26 @@ body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}Helvetica,Arial,sans
 body{{font-size:10px}} .pg{{width:210mm;height:297mm;padding:13mm 15mm 12mm;position:relative}}
 .top{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B3A5C;padding-bottom:10px}}
 .brand{{direction:ltr}} .logo{{width:150px;height:auto;display:block}} .logo path{{fill:#1d1d1f}}
-.brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:Helvetica,Arial,sans-serif}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
+.brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:Helvetica,Arial,sans-serif}} .secof{{display:block;font-size:8.5px;color:#1B3A5C;margin-top:1px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
 .meta{{text-align:{'left' if L=='ar' else 'right'};font-size:9px;color:#6e6e73}} .meta b{{color:#1d1d1f;font-size:10px}}
 h1{{font-size:22px;margin:12px 0 2px;font-weight:700}}
-.lead{{color:#6e6e73;margin:0 0 14px;font-size:11px}}
+.lead{{color:#6e6e73;margin:0 0 10px;font-size:11px}}
 .fill{{display:flex;gap:24px;margin-bottom:14px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
 table{{width:100%;border-collapse:collapse;margin-top:4px}}
 th{{background:#1B3A5C;color:#fff;font-weight:600;font-size:9px;padding:9px 10px;text-align:start}}
 td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
 .fee{{font-weight:700;font-size:14px;white-space:nowrap}} .sar{{height:.82em;width:auto;vertical-align:-.05em;fill:currentColor;margin-inline-end:3px}}
-.note{{font-size:8.5px;color:#6e6e73;margin:6px 0 14px}}
-.val{{border:1.5px solid #1B3A5C;padding:12px 14px;margin:0 0 12px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
+.note{{font-size:8.5px;color:#6e6e73;margin:5px 0 9px}}
+.val{{border:1.5px solid #1B3A5C;padding:10px 14px;margin:0 0 10px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}}
 .box{{border:1px solid #d2d2d7;padding:10px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
 .box ul,.box ol{{margin:0;padding-inline-start:16px}} .box li{{margin-bottom:3px}}
 .band{{background:#f2f2f2;padding:9px 14px;margin-bottom:10px}} .band p{{margin:0;color:#6e6e73}}
 .band.dark{{background:#1B3A5C;color:#fff}} .band.dark p{{color:#d2d2d7}}
 .terms{{font-size:8.5px;color:#6e6e73;margin-top:6px}}
-.foot{{position:absolute;bottom:7mm;left:16mm;right:16mm;border-top:1px solid #d2d2d7;padding-top:6px;display:flex;justify-content:space-between;font-size:7.5px;color:#6e6e73}}
+.foot{{position:absolute;bottom:6mm;left:15mm;right:15mm;border-top:1px solid #d2d2d7;padding-top:5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;line-height:1.4;color:#6e6e73}}
 </style></head><body><div class="pg">
-<div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{'CALAVERITE Management Consulting' if L=='en' else 'كالافيريت للاستشارات الإدارية'}</span></div>
+<div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{'CALAVERITE Management Consulting' if L=='en' else 'كالافيريت للاستشارات الإدارية'}</span><span class="secof">{"A sector of CALAVERITE Holding Company" if L=='en' else 'أحد قطاعات شركة كالافيريت القابضة'}</span></div>
 <div class="meta"><b>{t['doc']}</b><br>{t['ref'].format(REF=C['ref'])}<br>{t['issued']}</div></div>
 <h1>{t['title']}</h1><p class="lead">{t['lead']}</p>
 <div class="fill"><div>{t['pf']}<b>{C['company'][L]}</b><span>{C['contact'][L]} · {C['email']}</span></div><div>{t['pd']}<b>{C['date'][L]}</b><span>{C['need'][L]}</span></div></div>
