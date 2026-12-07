@@ -1,5 +1,30 @@
-{"ref":"CAL-FAS-YYYYMMDD-NN","email":"client@example.com",
-"company":{"ar":"اسم المنشأة الرسمي","en":"Registered company name"},
-"contact":{"ar":"اسم الشخص المسؤول","en":"Contact person"},
-"date":{"ar":"يُحدد بعد اختياركم الموعد","en":"To be set once you choose a time"},
-"need":{"ar":"الموضوع: ...","en":"Topic: ..."}}
+{
+ "ref": "CAL-FAS-YYYYMMDD-NN",
+ "email": "client@example.com",
+ "company": {
+  "ar": "اسم المنشأة الرسمي",
+  "en": "Registered company name"
+ },
+ "contact": {
+  "ar": "اسم الشخص المسؤول",
+  "en": "Contact person"
+ },
+ "date": {
+  "ar": "يُحدد بعد اختياركم الموعد",
+  "en": "To be set once you choose a time"
+ },
+ "need": {
+  "ar": "الموضوع: ...",
+  "en": "Topic: ..."
+ },
+ "goals": {
+  "ar": [
+   "هدف العميل الأول كما فهمناه من رسالته",
+   "هدف ثانٍ (اختياري)"
+  ],
+  "en": [
+   "Client goal 1 as understood from their message",
+   "Goal 2 (optional)"
+  ]
+ }
+}

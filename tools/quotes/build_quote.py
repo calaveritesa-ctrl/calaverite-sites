@@ -32,6 +32,12 @@ T = {
    row=['الجلسة الاستشارية الأولى','750','652.17','97.83','60 دقيقة'],
    rowsub='جلسة واحدة عن بُعد',
    note='لا رسوم إضافية. تُصدر شركة كالافيريت القابضة فاتورة ضريبية إلكترونية وتُرسل لكم فور وصول التحويل. صلاحية العرض 14 يومًا من تاريخه.',
+   val_h='ماذا تحصلون عليه، وما العائد عليكم',
+   val_for='خاص بمنشأتكم:',
+   val=[('صورة واضحة لوضع منشأتكم','قراءة مستقلة من خارج المنشأة لأهم 3 قضايا تؤثر اليوم على أرباحكم أو نموكم أو تشغيلكم، مرتبة حسب أثرها.'),
+        ('توصية في قراركم المطروح','إن كان لديكم قرار معلّق (توسع، توظيف، تسعير، شراكة، استثمار) تخرجون بتوصية صريحة بأسبابها ومخاطرها، قبل أن تدفعوا ثمن قرار خاطئ.'),
+        ('خطوات تبدؤون بها فورًا','إجراءات عملية تطبقونها بأنفسكم من الأسبوع الأول، سواء تعاقدتم معنا بعدها أم لا.'),
+        ('مسار واضح وتكلفته','التوصية بالمسار المناسب لمنشأتكم وتكلفته المتوقعة، أو توصية صريحة بأنكم لا تحتاجون تدخلنا الآن.')],
    inc_h='تشمل الجلسة',
    inc=['استبيان مسبق من 5 أسئلة لنستثمر وقت الجلسة كاملًا.',
         'جلسة 60 دقيقة عن بُعد عبر رابط اجتماع خاص.',
@@ -62,6 +68,12 @@ T = {
    row=['First Advisory Session','750','652.17','97.83','60 minutes'],
    rowsub='One remote session',
    note='No additional fees. CALAVERITE Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days.',
+   val_h='What you get — and what it is worth to you',
+   val_for='Specific to your business:',
+   val=[('A clear picture of your business','An independent outside reading of the top 3 issues affecting your profit, growth or operations today, ranked by impact.'),
+        ('A recommendation on your pending decision','If a decision is on the table (expansion, hiring, pricing, a partnership, an investment), you leave with a clear recommendation, its reasons and risks — before a wrong decision costs you.'),
+        ('Steps you can start right away','Practical actions you can apply yourselves from week one, whether or not you engage us afterwards.'),
+        ('A clear path and its cost','The right path for your business and its expected cost — or a frank recommendation that you do not need us now.')],
    inc_h='The session includes',
    inc=['A short 5-question pre-session questionnaire, so we use every minute.',
         'A 60-minute remote session via a private meeting link.',
@@ -94,35 +106,37 @@ def html(L, C):
 {fontface}
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}}
-body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:10.5px;line-height:1.6}}
-.pg{{width:210mm;height:297mm;padding:16mm 16mm 12mm;position:relative}}
-.top{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #1d1d1f;padding-bottom:10px}}
+body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:10.5px;line-height:1.5}}
+body{{font-size:10px}} .pg{{width:210mm;height:297mm;padding:13mm 15mm 12mm;position:relative}}
+.top{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B3A5C;padding-bottom:10px}}
 .brand{{direction:ltr}} .logo{{width:150px;height:auto;display:block}} .logo path{{fill:#1d1d1f}}
-.brand small{{display:block;letter-spacing:4px;font-size:6.5px;color:#6e6e73;margin-top:5px}}
+.brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:Helvetica,Arial,sans-serif}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
 .meta{{text-align:{'left' if L=='ar' else 'right'};font-size:9px;color:#6e6e73}} .meta b{{color:#1d1d1f;font-size:10px}}
-h1{{font-size:24px;margin:22px 0 4px;font-weight:700}}
+h1{{font-size:22px;margin:12px 0 2px;font-weight:700}}
 .lead{{color:#6e6e73;margin:0 0 14px;font-size:11px}}
 .fill{{display:flex;gap:24px;margin-bottom:14px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
 table{{width:100%;border-collapse:collapse;margin-top:4px}}
-th{{background:#1d1d1f;color:#fff;font-weight:600;font-size:9px;padding:9px 10px;text-align:start}}
-td{{padding:12px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
+th{{background:#1B3A5C;color:#fff;font-weight:600;font-size:9px;padding:9px 10px;text-align:start}}
+td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
 .fee{{font-weight:700;font-size:14px;white-space:nowrap}} .sar{{height:.82em;width:auto;vertical-align:-.05em;fill:currentColor;margin-inline-end:3px}}
 .note{{font-size:8.5px;color:#6e6e73;margin:6px 0 14px}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}}
-.box{{border:1px solid #d2d2d7;padding:12px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
+.val{{border:1.5px solid #1B3A5C;padding:12px 14px;margin:0 0 12px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}}
+.box{{border:1px solid #d2d2d7;padding:10px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
 .box ul,.box ol{{margin:0;padding-inline-start:16px}} .box li{{margin-bottom:3px}}
-.band{{background:#f2f2f2;padding:12px 14px;margin-bottom:12px}} .band p{{margin:0;color:#6e6e73}}
-.band.dark{{background:#1d1d1f;color:#fff}} .band.dark p{{color:#d2d2d7}}
+.band{{background:#f2f2f2;padding:9px 14px;margin-bottom:10px}} .band p{{margin:0;color:#6e6e73}}
+.band.dark{{background:#1B3A5C;color:#fff}} .band.dark p{{color:#d2d2d7}}
 .terms{{font-size:8.5px;color:#6e6e73;margin-top:6px}}
-.foot{{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #d2d2d7;padding-top:6px;display:flex;justify-content:space-between;font-size:7.5px;color:#6e6e73}}
+.foot{{position:absolute;bottom:7mm;left:16mm;right:16mm;border-top:1px solid #d2d2d7;padding-top:6px;display:flex;justify-content:space-between;font-size:7.5px;color:#6e6e73}}
 </style></head><body><div class="pg">
-<div class="top"><div class="brand">{logo}<small>{'HOLDING COMPANY' if L=='en' else 'H O L D I N G   C O M P A N Y'}</small></div>
+<div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{'CALAVERITE Management Consulting' if L=='en' else 'كالافيريت للاستشارات الإدارية'}</span></div>
 <div class="meta"><b>{t['doc']}</b><br>{t['ref'].format(REF=C['ref'])}<br>{t['issued']}</div></div>
 <h1>{t['title']}</h1><p class="lead">{t['lead']}</p>
 <div class="fill"><div>{t['pf']}<b>{C['company'][L]}</b><span>{C['contact'][L]} · {C['email']}</span></div><div>{t['pd']}<b>{C['date'][L]}</b><span>{C['need'][L]}</span></div></div>
 <table><tr>{''.join(f'<th>{h}</th>' for h in t['th'])}</tr>
 <tr><td>{r[0]}<small>{t['rowsub']}</small></td><td class="fee">{sar}{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr></table>
 <p class="note">{t['note']}</p>
+<div class="val"><h3>{t['val_h']}</h3><div class="vg">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in t['val'])}</div>{(f'<div class="goals"><b>{t["val_for"]}</b>'+li(C['goals'][L],'ul')+'</div>') if C.get('goals') else ''}</div>
 <div class="grid"><div class="box"><h3>{t['inc_h']}</h3>{li(t['inc'],'ul')}</div>
 <div class="box"><h3>{t['bk_h']}</h3>{li(t['bk'],'ol')}</div></div>
 <div class="band dark"><h3>{t['cr_h']}</h3><p>{t['cr']}</p></div>
