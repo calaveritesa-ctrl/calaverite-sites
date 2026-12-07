@@ -428,13 +428,37 @@ def zoho_form(note=""):
     return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<iframe title="{title}" aria-label="{title}" src="{ZOHO_FORM_URL}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
 <p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{ZOHO_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
 
+# الملف الموحّد (NAP) منسوخ حرفيًا من templates/brand_profile_master — لا يُعدَّل إلا بقرار سلطان (webdev-20261207-presence-seo).
+# sameAs: الحسابات المسجّلة فقط في presence_registry (status «مسجّل»).
+BRAND={
+ 'address':{'ar':'كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية','en':'COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia'},
+ 'holding':dict(name_ar='شركة كالافيريت القابضة',name_en='Calaverite Holding Company',brand_ar='كالافيريت القابضة',brand_en='Calaverite Holding',email='info@calaverite.sa',url='https://calaverite.sa/',
+  long_ar='كالافيريت القابضة مجموعة سعودية مقرها الرياض، تبني قطاعات متخصصة تعمل كل منها باستقلالية وبمعايير مهنية عالية: الاستشارات الإدارية، والتجزئة والعلامات، والعقار، والفعاليات والتجارب، والثقافة والصناعات الإبداعية، والإنشاءات.',
+  long_en='Calaverite Holding is a Saudi group headquartered in Riyadh. It builds specialised sectors, each run independently to high professional standards: management consulting, retail and brands, real estate, events and experiences, culture and creative industries, and construction.',sameAs=[]),
+ 'consulting':dict(name_ar='كالافيريت للاستشارات الإدارية',name_en='Calaverite Consulting',email='consulting@calaverite.sa',url='https://consulting.calaverite.sa/',logo='https://calaverite.sa/img/mail/consulting.png',
+  long_ar='كالافيريت للاستشارات الإدارية، أحد قطاعات كالافيريت القابضة، تعمل مع رواد الأعمال والمنشآت الصغيرة والمتوسطة والشركات العائلية والجهات الحكومية وشبه الحكومية في المملكة. نبدأ بجلسة، نشخّص ونقيّم، ثم نطوّر: من تشخيص الوضع وتقييم المنشأة إلى التحول التشغيلي والحوكمة والهيكلة وتأسيس الأعمال.',
+  long_en='Calaverite Consulting, a division of Calaverite Holding, works with founders, SMEs, family businesses and public-sector entities across Saudi Arabia. We start with a session, diagnose and assess, then improve: from business diagnostics and assessment to operational transformation, governance, restructuring and business setup.',
+  services_ar=['الجلسة الاستشارية','التشخيص والتقييم','عضوية كالافيريت الاستشارية','التحول التشغيلي','تأسيس الأعمال','الحوكمة والهيكلة التنظيمية','السياسات والإجراءات','دراسات الجدوى'],
+  services_en=['Advisory Session','Business Diagnostic & Assessment','Calaverite Advisory Membership','Operational Transformation','Business Setup','Governance & Organisational Design','Policies & Procedures','Feasibility Studies'],
+  sameAs=['https://x.com/calaverite_sa']),
+}
+def _addr(lang):
+    return {"@type":"PostalAddress","streetAddress":BRAND['address'][lang].split('، الرياض')[0] if lang=='ar' else 'COLABS Narjis, Othman Bin Affan Road, Al Narjis',"addressLocality":t("Riyadh","الرياض"),"postalCode":"13324","addressCountry":"SA"}
 def ld_json(site):
     import json as _j
+    from data import SECTORS
+    lang='ar' if L=='ar' else 'en'
+    H=BRAND['holding']; parent={"@type":"Organization","name":H['name_'+lang],"url":H['url']}
     if site['key']=='holding':
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE Holding","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":s['url']} for s in __import__('data').SECTORS]}
+        d={"@context":"https://schema.org","@type":"Organization","@id":H['url']+"#org","name":H['name_'+lang],"alternateName":[H['brand_ar'],H['brand_en'],H['name_en' if lang=='ar' else 'name_ar']],"url":H['url'],"logo":H['url']+"img/icon.png","email":H['email'],"description":H['long_'+lang],"foundingDate":"2025-07-01","address":_addr(lang),"inLanguage":lang,
+           "subOrganization":[{"@type":"Organization","name":t("Calaverite "+s['name'][0],"كالافيريت — "+s['name'][1]),"url":s['url']} for s in SECTORS]}
+    elif site['key']=='consulting':
+        C=BRAND['consulting']
+        d={"@context":"https://schema.org","@type":"ProfessionalService","@id":C['url']+"#org","name":C['name_'+lang],"alternateName":C['name_en' if lang=='ar' else 'name_ar'],"url":C['url'],"logo":C['logo'],"image":C['url']+"img/og.png","email":C['email'],"description":C['long_'+lang],"address":_addr(lang),"areaServed":{"@type":"Country","name":t("Saudi Arabia","المملكة العربية السعودية")},"inLanguage":lang,"parentOrganization":parent,
+           "knowsAbout":C['services_'+lang],"sameAs":C['sameAs']}
     else:
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"CALAVERITE Holding","url":"https://calaverite.sa/"}}
-    return _j.dumps(d,ensure_ascii=False)
+        d={"@context":"https://schema.org","@type":"Organization","@id":site['url']+"#org","name":t("Calaverite "+site['name'][0],"كالافيريت — "+site['name'][1]),"url":site['url'],"logo":site['url']+"img/icon.png","description":t(*site['desc']),"email":site.get('mail') or H['email'],"address":_addr(lang),"inLanguage":lang,"parentOrganization":parent}
+    return _j.dumps(d,ensure_ascii=False).replace('</','<\\/')
 def page(site,fname,title,desc,active,body,nav):
     lang_attr='ar' if L=='ar' else 'en'; d='rtl' if L=='ar' else 'ltr'
     base=site['url']+('' if L=='ar' else 'en/')
@@ -445,7 +469,7 @@ def page(site,fname,title,desc,active,body,nav):
     ac=site['ac']; ac2=site['ac2']; acs=site['acs']
     html=f'''<!doctype html><html lang="{lang_attr}" dir="{d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="x-default" href="{alt_ar}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta name="theme-color" content="{ac}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{site['url']}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{'ar_SA' if L=='ar' else 'en_US'}"><meta property="og:site_name" content="CALAVERITE"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site['url']}img/og.png"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{ld_json(site)}</script>
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -467,7 +491,15 @@ def finish(site,pages):
     for f in pages:
         slug='' if f=='index.html' else f.replace('.html','')
         urls+= [site['url']+slug, site['url']+'en/'+slug]
-    open(os.path.join(root,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>')
+    # sitemap بروابط hreflang عربي/إنجليزي وx-default للعربي (webdev-20261207-presence-seo)
+    def alts(slug): return (f'<xhtml:link rel="alternate" hreflang="ar" href="{site["url"]+slug}"/>'
+        f'<xhtml:link rel="alternate" hreflang="en" href="{site["url"]+"en/"+slug}"/>'
+        f'<xhtml:link rel="alternate" hreflang="x-default" href="{site["url"]+slug}"/>')
+    ents=''
+    for f in pages:
+        slug='' if f=='index.html' else f.replace('.html','')
+        for u in (site['url']+slug, site['url']+'en/'+slug): ents+=f'<url><loc>{u}</loc>{alts(slug)}</url>\n'
+    open(os.path.join(root,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+ents+'</urlset>\n')
     open(os.path.join(root,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {site["url"]}sitemap.xml\n')
     if site.get('redirects'): open(os.path.join(root,'_redirects'),'w').write(site['redirects'])
 def md(txt):
