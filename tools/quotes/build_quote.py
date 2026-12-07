@@ -26,22 +26,27 @@ T = {
  'ar': dict(dir='rtl', lang='ar', doc='عرض سعر', ref='المرجع: {REF}', issued='التاريخ: 7 ديسمبر 2026',
    sub='شركة قابضة',
    title='الجلسة الاستشارية الأولى',
-   lead='جلسة مركّزة مع مستشار من كالافيريت للاستشارات، نفهم فيها وضع منشأتكم ونحدد أولوياتها، ونوصي بالمسار المناسب لها.',
+   lead='جلسة مركّزة مدتها ساعة مع مستشار من كالافيريت للاستشارات، في موضوع واحد تختارونه: قضية تشغلكم أو قرار أمامكم.',
    pf='مقدّم إلى:', pd='الموعد المقترح:',
    th=['الخدمة','الأتعاب (شاملة الضريبة)','قبل الضريبة','الضريبة 15%','المدة'],
    row=['الجلسة الاستشارية الأولى','750','652.17','97.83','60 دقيقة'],
    rowsub='جلسة واحدة عن بُعد',
    note='لا رسوم إضافية. تُصدر شركة كالافيريت القابضة فاتورة ضريبية إلكترونية وتُرسل لكم فور وصول التحويل. صلاحية العرض 14 يومًا من تاريخه.',
-   val_h='ماذا تحصلون عليه، وما العائد عليكم',
-   val_for='خاص بمنشأتكم:',
-   val=[('صورة واضحة لوضع منشأتكم','قراءة مستقلة من خارج المنشأة لأهم 3 قضايا تؤثر اليوم على أرباحكم أو نموكم أو تشغيلكم، مرتبة حسب أثرها.'),
-        ('توصية في قراركم المطروح','إن كان لديكم قرار معلّق (توسع، توظيف، تسعير، شراكة، استثمار) تخرجون بتوصية صريحة بأسبابها ومخاطرها، قبل أن تدفعوا ثمن قرار خاطئ.'),
-        ('خطوات تبدؤون بها فورًا','إجراءات عملية تطبقونها بأنفسكم من الأسبوع الأول، سواء تعاقدتم معنا بعدها أم لا.'),
-        ('مسار واضح وتكلفته','التوصية بالمسار المناسب لمنشأتكم وتكلفته المتوقعة، أو توصية صريحة بأنكم لا تحتاجون تدخلنا الآن.')],
+   val_h='ماذا تحصلون عليه من الجلسة',
+   val_for='موضوع جلستكم كما فهمناه من رسالتكم:',
+   val=[('رأي مستشار في موضوع واحد','تحددون في الاستبيان المسبق القضية أو القرار الأهم لكم الآن، وتتركز الجلسة عليه وحده.'),
+        ('توصية مبدئية وأسبابها','قراءة أولية مبنية على ما تشاركونه في الجلسة، قبل أن تلتزموا بقرار أو تكلفة.'),
+        ('2–3 خطوات تبدؤون بها','خطوات عملية واضحة في الموضوع نفسه، تطبقونها بأنفسكم سواء تعاقدتم معنا بعدها أم لا.'),
+        ('الخطوة التالية بوضوح','نقترح الخدمة المناسبة إن كان الموضوع يحتاج عملًا أعمق، أو نوضح لكم أنكم لا تحتاجوننا الآن.')],
+   ex_h='ما لا تشمله الجلسة',
+   ex=['مراجعة القوائم المالية أو البيانات أو المستندات.',
+       'تشخيص شامل للمنشأة أو تقرير مفصل — وهذه خدمة «التشخيص والتقييم».',
+       'خطة تنفيذ أو متابعة بعد الجلسة — وهذه ضمن «العضوية الاستشارية».'],
+   roi='العائد: رأي مستقل وسريع قبل قرار مهم، وخطوات واضحة، ومعرفة إن كانت منشأتكم تحتاج عملًا أعمق — بتكلفة ساعة واحدة.',
    inc_h='تشمل الجلسة',
-   inc=['استبيان مسبق من 5 أسئلة لنستثمر وقت الجلسة كاملًا.',
-        'جلسة 60 دقيقة عن بُعد عبر رابط اجتماع خاص.',
-        'مذكرة «القراءة المبدئية والتوصية» خلال 24 ساعة: الوضع، أهم 3 قضايا، التوصية، والخطوة التالية.',
+   inc=['استبيان مسبق من 5 أسئلة تحددون فيه موضوع الجلسة.',
+        'جلسة واحدة مدتها 60 دقيقة عن بُعد عبر رابط اجتماع خاص.',
+        'مذكرة من صفحة واحدة خلال 24 ساعة: ملخص ما نوقش، التوصية المبدئية، الخطوات، والخدمة المقترحة إن لزم.',
         'سرية تامة لكل ما يُناقش.'],
    bk_h='طريقة الحجز',
    bk=['اختاروا موعدين مناسبين (الأحد–الخميس، 2:00–4:00 مساءً).',
@@ -62,22 +67,27 @@ T = {
  'en': dict(dir='ltr', lang='en', doc='Quotation', ref='Ref: {REF}', issued='Issued: 7 December 2026',
    sub='HOLDING COMPANY',
    title='First Advisory Session',
-   lead='A focused session with a CALAVERITE Advisors consultant to understand your business, set its priorities and recommend the right path forward.',
+   lead='A focused one-hour session with a CALAVERITE Advisors consultant on one topic you choose: an issue on your mind or a decision in front of you.',
    pf='Prepared for:', pd='Proposed session date:',
    th=['Service','Fee (incl. VAT)','Before VAT','VAT 15%','Duration'],
    row=['First Advisory Session','750','652.17','97.83','60 minutes'],
    rowsub='One remote session',
    note='No additional fees. CALAVERITE Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days.',
-   val_h='What you get — and what it is worth to you',
-   val_for='Specific to your business:',
-   val=[('A clear picture of your business','An independent outside reading of the top 3 issues affecting your profit, growth or operations today, ranked by impact.'),
-        ('A recommendation on your pending decision','If a decision is on the table (expansion, hiring, pricing, a partnership, an investment), you leave with a clear recommendation, its reasons and risks — before a wrong decision costs you.'),
-        ('Steps you can start right away','Practical actions you can apply yourselves from week one, whether or not you engage us afterwards.'),
-        ('A clear path and its cost','The right path for your business and its expected cost — or a frank recommendation that you do not need us now.')],
+   val_h='What you get from the session',
+   val_for='Your session topic, as we understood it from your message:',
+   val=[('An adviser’s view on one topic','You choose the issue or decision that matters most right now in the pre-session questionnaire; the session focuses on it alone.'),
+        ('An initial recommendation and its reasons','A first reading based on what you share in the session — before you commit to a decision or a cost.'),
+        ('2–3 steps you can start with','Clear, practical steps on the same topic that you can apply yourselves, whether or not you engage us afterwards.'),
+        ('A clear next step','We suggest the right service if the topic needs deeper work — or tell you frankly that you do not need us now.')],
+   ex_h='Not included in the session',
+   ex=['Reviewing financial statements, data or documents.',
+       'A full diagnostic of the business or a detailed report — that is our Diagnostic & Assessment service.',
+       'An implementation plan or follow-up after the session — that is part of Advisory Membership.'],
+   roi='The return: a fast, independent view before an important decision, clear steps, and knowing whether your business needs deeper work — for the cost of one hour.',
    inc_h='The session includes',
-   inc=['A short 5-question pre-session questionnaire, so we use every minute.',
-        'A 60-minute remote session via a private meeting link.',
-        'An “Initial Reading & Recommendation” memo within 24 hours: situation, top 3 issues, recommendation and next step.',
+   inc=['A 5-question pre-session questionnaire where you set the session topic.',
+        'One 60-minute remote session via a private meeting link.',
+        'A one-page memo within 24 hours: summary, initial recommendation, steps, and the suggested service if needed.',
         'Full confidentiality of everything discussed.'],
    bk_h='How to book',
    bk=['Choose two preferred times (Sunday–Thursday, 2:00–4:00 pm).',
@@ -107,26 +117,26 @@ def html(L, C):
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:10.5px;line-height:1.5}}
-body{{font-size:10px}} .pg{{width:210mm;height:297mm;padding:13mm 15mm 12mm;position:relative}}
+body{{font-size:10px}} .pg{{width:210mm;height:297mm;padding:10mm 15mm 12mm;position:relative}}
 .top{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B3A5C;padding-bottom:10px}}
 .brand{{direction:ltr}} .logo{{width:150px;height:auto;display:block}} .logo path{{fill:#1d1d1f}}
 .brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:Helvetica,Arial,sans-serif}} .secof{{display:block;font-size:8.5px;color:#1B3A5C;margin-top:1px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
 .meta{{text-align:{'left' if L=='ar' else 'right'};font-size:9px;color:#6e6e73}} .meta b{{color:#1d1d1f;font-size:10px}}
 h1{{font-size:22px;margin:12px 0 2px;font-weight:700}}
 .lead{{color:#6e6e73;margin:0 0 10px;font-size:11px}}
-.fill{{display:flex;gap:24px;margin-bottom:14px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
+.fill{{display:flex;gap:24px;margin-bottom:10px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
 table{{width:100%;border-collapse:collapse;margin-top:4px}}
 th{{background:#1B3A5C;color:#fff;font-weight:600;font-size:9px;padding:9px 10px;text-align:start}}
 td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
 .fee{{font-weight:700;font-size:14px;white-space:nowrap}} .sar{{height:.82em;width:auto;vertical-align:-.05em;fill:currentColor;margin-inline-end:3px}}
-.note{{font-size:8.5px;color:#6e6e73;margin:5px 0 9px}}
-.val{{border:1.5px solid #1B3A5C;padding:10px 14px;margin:0 0 10px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
+.credit{{background:#1B3A5C;color:#fff;padding:7px 12px;margin:-4px 0 10px;font-size:9.5px}} .credit b{{color:#fff}} .note{{font-size:8.5px;color:#6e6e73;margin:5px 0 9px}}
+.val{{border:1.5px solid #1B3A5C;padding:10px 14px;margin:0 0 10px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .roi{{margin:8px 0 0;font-weight:600;color:#1B3A5C;font-size:10px}} .ex{{margin:8px 0 0;padding-top:6px;border-top:1px dashed #c7c7cc;font-size:9.5px;color:#4a4a4f}} .ex b{{color:#1d1d1f}} .ex ul{{margin:3px 0 0;padding-inline-start:16px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}}
 .box{{border:1px solid #d2d2d7;padding:10px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
 .box ul,.box ol{{margin:0;padding-inline-start:16px}} .box li{{margin-bottom:3px}}
 .band{{background:#f2f2f2;padding:9px 14px;margin-bottom:10px}} .band p{{margin:0;color:#6e6e73}}
-.band.dark{{background:#1B3A5C;color:#fff}} .band.dark p{{color:#d2d2d7}}
-.terms{{font-size:8.5px;color:#6e6e73;margin-top:6px}}
+.band.dark{{padding:8px 14px;background:#1B3A5C;color:#fff}} .band.dark p{{color:#d2d2d7}}
+.cn p{{margin:0}} .terms{{font-size:8.5px;color:#6e6e73;margin-top:6px}}
 .foot{{position:absolute;bottom:6mm;left:15mm;right:15mm;border-top:1px solid #d2d2d7;padding-top:5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;line-height:1.4;color:#6e6e73}}
 </style></head><body><div class="pg">
 <div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{'CALAVERITE Management Consulting' if L=='en' else 'كالافيريت للاستشارات الإدارية'}</span><span class="secof">{"A sector of CALAVERITE Holding Company" if L=='en' else 'أحد قطاعات شركة كالافيريت القابضة'}</span></div>
@@ -135,13 +145,13 @@ td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;c
 <div class="fill"><div>{t['pf']}<b>{C['company'][L]}</b><span>{C['contact'][L]} · {C['email']}</span></div><div>{t['pd']}<b>{C['date'][L]}</b><span>{C['need'][L]}</span></div></div>
 <table><tr>{''.join(f'<th>{h}</th>' for h in t['th'])}</tr>
 <tr><td>{r[0]}<small>{t['rowsub']}</small></td><td class="fee">{sar}{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr></table>
-<p class="note">{t['note']}</p>
-<div class="val"><h3>{t['val_h']}</h3><div class="vg">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in t['val'])}</div>{(f'<div class="goals"><b>{t["val_for"]}</b>'+li(C['goals'][L],'ul')+'</div>') if C.get('goals') else ''}</div>
+<p class="note">{t['note']}</p><p class="credit"><b>{t['cr_h']}:</b> {t['cr']}</p>
+<div class="val"><h3>{t['val_h']}</h3><div class="vg">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in t['val'])}</div>{(f'<div class="goals"><b>{t["val_for"]}</b>'+li(C['goals'][L],'ul')+'</div>') if C.get('goals') else ''}<p class="roi">{t['roi']}</p><div class="ex"><b>{t['ex_h']}</b>{li(t['ex'],'ul')}</div></div>
 <div class="grid"><div class="box"><h3>{t['inc_h']}</h3>{li(t['inc'],'ul')}</div>
 <div class="box"><h3>{t['bk_h']}</h3>{li(t['bk'],'ol')}</div></div>
-<div class="band dark"><h3>{t['cr_h']}</h3><p>{t['cr']}</p></div>
+
 <div class="band"><h3>{t['pay_h']}</h3><p>{t['pay']}</p></div>
-<div class="box"><h3>{t['cn_h']}</h3>{li(t['cn'],'ul')}<p class="terms">{t['terms']}</p></div>
+<div class="box cn"><h3>{t['cn_h']}</h3><p>{' · '.join(t['cn'])}</p><p class="terms">{t['terms']}</p></div>
 <div class="foot"><span>{t['f1']}</span><span>{t['f2']}</span></div>
 </div></body></html>'''
 

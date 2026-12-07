@@ -19,12 +19,10 @@
  },
  "goals": {
   "ar": [
-   "هدف العميل الأول كما فهمناه من رسالته",
-   "هدف ثانٍ (اختياري)"
+   "موضوع الجلسة كما فهمناه من رسالة العميل (موضوع واحد)"
   ],
   "en": [
-   "Client goal 1 as understood from their message",
-   "Goal 2 (optional)"
+   "Session topic as understood from the client message (one topic)"
   ]
  }
 }
