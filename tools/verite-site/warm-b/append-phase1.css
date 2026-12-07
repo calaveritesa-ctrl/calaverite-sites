@@ -1,0 +1,52 @@
+
+/* ===== VERITE PHASE 1 "Warm Ivory House" (CSS only, append at the END of the CSS field) =====
+   Reverses the dark theme of v19c without touching JS, links, prices, i18n, WhatsApp, logos, legal.
+   Palette = original VÉRITÉ light identity: ivory #f7f3ec / sand #efe8dc / ink #1c1814 / gold #a8854a.
+   Contrast on #f7f3ec: ink 16.0:1 · muted #6b6259 5.6:1 · gold #a8854a 3.2:1 (decorative/large only).
+   No size/position change to header => CLS 0. Hero keeps a fixed box (aspect-ratio) => CLS 0.
+   STRIP_URL: upload assets/hero-strip-1500.webp (112 KB) + hero-strip-900.webp to the repo/Zid media and paste the URLs. */
+
+/* 1. page + home tokens: same variable names, light values (every rule in v19c follows them) */
+html:has(#vr-home) body[data-template="home"]{background:#f7f3ec!important}
+#vr-home{--k:#f7f3ec;--k2:#efe8dc;--k3:#e8dfd0;--iv:#1c1814;--iv2:#6b6259;--am:#a8854a;--ln:rgba(28,24,20,.12)}
+
+/* 2. hero: split, light, full colour (no grayscale, no brightness .42, no black scrim) */
+#vr-home .hero{height:auto;min-height:0;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+ gap:clamp(24px,5vw,80px);padding:clamp(28px,5vw,72px) clamp(16px,4vw,56px);text-align:start;isolation:auto;background:var(--k)}
+#vr-home .hero::after{display:none}
+#vr-home .hero-media{position:relative;inset:auto;z-index:0;aspect-ratio:1/1;filter:none;border-radius:2px;
+ background:#efe8dc url("https://retail.calaverite.sa/media/verite/hero-strip-1500.webp") center/cover no-repeat!important}
+#vr-home .hero-copy{padding:0;max-width:none;grid-column:1;grid-row:1}
+#vr-home .hero-media{grid-column:2;grid-row:1}
+#vr-home .hero{position:relative}
+#vr-home .wordmark{font-size:clamp(44px,6.4vw,100px);text-align:start}
+#vr-home .cta{background:var(--iv);color:var(--k);border-color:var(--iv)}
+#vr-home .cta:hover{background:transparent;color:var(--iv)}
+
+/* 3. cards: product photos in their own colour, no dimming, no dark radial */
+#vr-home .card{background:#fbf8f3}
+#vr-home .media{background:var(--k2)}
+#vr-home .media img{filter:none}
+#vr-home .card--feature .media{background:var(--k2)}
+
+/* 4. header back to light (reverts the dark-header exception; keeps sizes => no CLS) */
+:root{--vrh-k:#f7f3ec;--vrh-iv:#1c1814;--vrh-mu:#6b6259;--vrh-am:#a8854a;--vrh-ln:rgba(28,24,20,.12)}
+html:root body header a[href="/"] img,html:root body header a[href="/en"] img,html:root body header [class*="logo"] img{filter:none}
+html:root body .vr-nav a:hover,html:root body header nav a:hover{color:#000!important}
+html:root body [class*="announcement"],html:root body .vr-annc{background:#efe8dc!important}
+
+@media (max-width:720px){
+ #vr-home .hero{grid-template-columns:1fr;padding:0 0 8px;gap:20px;text-align:center}
+ #vr-home .hero-copy{grid-row:2}
+ #vr-home .lang{position:static;grid-row:3;justify-content:center}
+ #vr-home .hero-media{grid-column:1;grid-row:1;aspect-ratio:1/1;background-image:url("https://retail.calaverite.sa/media/verite/hero-strip-900.webp")!important}
+ #vr-home .hero-copy{padding:0 18px}
+ #vr-home .wordmark{text-align:center;font-size:clamp(40px,12vw,56px)}
+ #vr-home .cta{margin:24px auto 0}
+}
+/* drawer (v21) and every header-scoped element read the --vrh-* tokens above, so they turn light with no extra rule. */
+/* ===== /VERITE PHASE 1 ===== */
+
+/* VERITE r6: product info block uses id="header" - keep it off the dark site-header style */
+html:root body .product-details-column #header{background:transparent!important;color:inherit!important;box-shadow:none!important}
+html:root body .product-details-column #header a{color:inherit!important}

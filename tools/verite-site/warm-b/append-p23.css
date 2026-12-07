@@ -1,0 +1,92 @@
+
+/* ==== VERITE B · phase 2 (home) BEGIN 2026-12-07 — append to the CSS field AFTER phase1-warm.css. Remove block to roll back. ==== */
+/* Trust line under «اكتشف المجموعة». Fixed line box (min-height) so nothing moves when logos decode => CLS 0. */
+#vr-home .vr-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;min-height:32px;font-size:14px;line-height:1.6;color:var(--iv2)}
+#vr-home .vr-trust>span,#vr-home .vr-trust>a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#vr-home .vr-trust .d{width:6px;height:6px;transform:rotate(45deg);background:var(--am);flex:none}
+#vr-home .vr-trust .pay{display:inline-flex;gap:6px;align-items:center}
+#vr-home .vr-trust .pay img,#vr-home .vr-trust .pay b{display:block;width:40px;height:26px;box-sizing:border-box;padding:4px 5px;object-fit:contain;background:#fff;border:1px solid rgba(28,24,20,.1);border-radius:3px}
+#vr-home .vr-trust .pay b{width:auto;padding:0 7px;font:600 11px/24px Arial,sans-serif;color:#222}
+#vr-home .vr-trust a{border-bottom:1px solid rgba(168,133,74,.5);color:var(--iv);min-height:32px}
+#vr-home .vr-trust .wa-dot{width:8px;height:8px;border-radius:50%;background:#25d366;flex:none}
+
+/* NOIR cinematic section: the only dark moment of the page. Image box has fixed aspect-ratio => CLS 0. */
+#vr-home .vr-noir{display:grid;grid-template-columns:1fr 1fr;background:#161311;color:#efe9df;margin:clamp(56px,8vw,110px) 0 0;direction:rtl}
+#vr-home[data-l="en"] .vr-noir{direction:ltr}
+#vr-home .vr-noir-media{position:relative;aspect-ratio:5/4;overflow:hidden;background:#1d1a17}
+#vr-home .vr-noir-media img,#vr-home .vr-noir-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+#vr-home .vr-noir-media video{opacity:0;transition:opacity .8s}
+#vr-home .vr-noir-media video.on{opacity:1}
+#vr-home .vr-noir-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(44px,6vw,80px) 24px}
+#vr-home .vr-noir .eyebrow{color:#c9a46a}
+#vr-home .vr-noir h2{font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.5;margin-top:14px;color:#efe9df}
+#vr-home .vr-noir .en{color:rgba(239,233,223,.72);font-size:16px;margin-top:6px}
+#vr-home .vr-noir .vr-noir-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:30px;padding:0 38px;background:#efe9df;color:#161311;border:1px solid #efe9df;font-size:16px;transition:background .35s,color .35s}
+#vr-home .vr-noir .vr-noir-cta:hover{background:transparent;color:#efe9df}
+#vr-home .vr-noir a:focus-visible{outline:1px solid #c9a46a;outline-offset:4px}
+#vr-home .vr-noir + .strip{margin-top:0}
+@media (max-width:720px){
+ #vr-home .vr-trust{justify-content:center;gap:10px 14px}
+ #vr-home .vr-noir{grid-template-columns:1fr}
+ #vr-home .vr-noir-media{aspect-ratio:4/3.4}
+ #vr-home .vr-noir .vr-noir-cta{width:min(100%,300px)}
+}
+@media (prefers-reduced-motion:reduce){#vr-home .vr-noir-media video{display:none}}
+/* ==== VERITE B · phase 2 (home) END ==== */
+/* ==== VERITE B · phase 3 (product pages) BEGIN 2026-12-07 — append to the CSS field (after product.css / v19a). Remove block to roll back. ====
+   All product pages incl. the NOIR campaign landing: ivory ground, ink text; dark stays INSIDE the product photo only.
+   Applies before paint from <head> signals (og:type=product / product URL in canonical) and again from html.vr-pdp (product.js) / html.vr-pdp-b (pdp-b.js).
+   Compatible with any quick fix that sets the title/price to ink: same direction, these rules only lift dark boxes and force ink.
+   Contrast on #f7f3ec: ink #1c1814 16.0:1 · muted #6b6259 5.6:1. */
+:root:is(.vr-pdp,.vr-pdp-b),
+:root:has(meta[property="og:type"][content="product" i]),
+:root:has(link[rel="canonical"][href*="/products/"]){
+ --vrp-bg:#f7f3ec;--vrp-bg2:#efe8dc;--vrp-ink:#1c1814;--vrp-mu:#6b6259;--vrp-gold:#a8854a;--vrp-ln:rgba(28,24,20,.12)}
+
+/* 1. page ground */
+:root:is(.vr-pdp,.vr-pdp-b) body,
+:root:has(meta[property="og:type"][content="product" i]) body,
+:root:has(link[rel="canonical"][href*="/products/"]) body{background:var(--vrp-bg)!important;color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main,
+:root:has(meta[property="og:type"][content="product" i]) body main{background:transparent!important;color:var(--vrp-ink)!important}
+
+/* 2. name + price always readable (the "near-black on black box" bug) */
+:root:is(.vr-pdp,.vr-pdp-b) body main h1,:root:is(.vr-pdp,.vr-pdp-b) body .vr-title,
+:root:has(meta[property="og:type"][content="product" i]) body main h1{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-price,:root:is(.vr-pdp,.vr-pdp-b) body .vr-price *,
+:root:is(.vr-pdp,.vr-pdp-b) body main [class*="price" i],:root:is(.vr-pdp,.vr-pdp-b) body main [class*="price" i] *,
+:root:has(meta[property="og:type"][content="product" i]) body main [class*="price" i]{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main del,:root:is(.vr-pdp,.vr-pdp-b) body main s{color:var(--vrp-mu)!important;-webkit-text-fill-color:var(--vrp-mu)!important}
+/* dark containers found by pdp-b.js (computed background) are lifted to ivory */
+:root body .vr-lift{background:var(--vrp-bg)!important;background-image:none!important;color:var(--vrp-ink)!important;box-shadow:none!important}
+:root body .vr-lift-ink{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+
+/* 3. gallery: sand frame, the photo keeps its own colour (dark only inside the image) */
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-gallery{background:var(--vrp-bg2)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-gallery img{background:var(--vrp-bg2)!important;filter:none!important}
+
+/* 4. secondary text, rules, add to cart */
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-desc{color:#2b2621!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main hr{border-color:var(--vrp-ln)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-atc{background:var(--vrp-ink)!important;color:var(--vrp-bg)!important;border-color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-atc:hover{background:transparent!important;color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body #vr-guarantee{background:#fbf8f3!important;color:var(--vrp-ink)!important;border:1px solid rgba(168,133,74,.45)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body #vr-guarantee *{color:inherit}
+
+/* add-to-cart found by text (when product.js has not tagged it) */
+:root body main .vr-atc-b{background:var(--vrp-ink,#1c1814)!important;color:var(--vrp-bg,#f7f3ec)!important;border:1px solid var(--vrp-ink,#1c1814)!important;border-radius:2px!important;min-height:52px;padding:0 34px!important;font-family:Amiri,serif!important;font-size:17px!important;box-shadow:none!important}
+:root body main .vr-atc-b:hover{background:transparent!important;color:var(--vrp-ink,#1c1814)!important}
+/* 5. quantity / inputs keep a light field */
+:root:is(.vr-pdp,.vr-pdp-b) body main input,:root:is(.vr-pdp,.vr-pdp-b) body main select{background:#fff!important;color:var(--vrp-ink)!important;border-color:var(--vrp-ln)!important}
+
+/* 6. trust row under add to cart (inserted by pdp-b.js; fixed height => CLS 0) */
+#vr-pdp-trust{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:30px;margin:14px 0 4px;font-family:Amiri,serif;font-size:14px;color:var(--vrp-mu,#6b6259)}
+#vr-pdp-trust span,#vr-pdp-trust a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:30px}
+#vr-pdp-trust .d{width:6px;height:6px;transform:rotate(45deg);background:var(--vrp-gold,#a8854a)}
+#vr-pdp-trust a{color:var(--vrp-ink,#1c1814);border-bottom:1px solid rgba(168,133,74,.5)}
+#vr-pdp-trust .wa-dot{width:8px;height:8px;border-radius:50%;background:#25d366}
+/* ==== VERITE B · phase 3 (product pages) END ==== */
+/* VERITE B: breadcrumb stays on one line (it wrapped while the product name was being shortened => CLS 0.28 on mobile PDP) */
+html:root body section.px-4.py-6>.theme-container>nav>ol{flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
+html:root body section.px-4.py-6>.theme-container>nav>ol>li:last-child{min-width:0;overflow:hidden}
+html:root body section.px-4.py-6>.theme-container>nav>ol>li:last-child>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
