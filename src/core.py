@@ -400,7 +400,7 @@ def footer(site,nav):
     leg=" · ".join(f'<a href="{h}">{n}</a>' for h,n in legal) if legal else ''
     links="".join(f'<a href="{h}">{n}</a>' for h,n in nav)
     def u(x): return x+('' if L=='ar' else 'en/')
-    grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)
+    grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)+f'<a href="{u(HOLD)}careers">{t("Join us","انضم إلينا")}</a>'
     return f'''<footer><div class="wrap">
 <div class="foot">
 <div>{logo("logo--md",site["sub"])}<p>{t("Riyadh · Kingdom of Saudi Arabia","الرياض · المملكة العربية السعودية")}</p></div>
