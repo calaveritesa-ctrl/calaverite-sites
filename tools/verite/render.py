@@ -154,5 +154,134 @@ def main(bdir, outdir):
             made.append(out)
     print(json.dumps(made, ensure_ascii=False))
 
+# ---------------------------------------------------------------------------
+# Cinematic 9:16 video (2026 short-video standard): built on the REAL product
+# photo (cutout) with moving amber light, slow push-in, deep-black/amber grade,
+# light grain. One file per scene, then ffmpeg concat. Text = approved copy only.
+# Usage: python3 render.py --video <bottle_cutout.png> <out.mp4> <beats.json>
+# beats.json: {"palette": "aurum", "scenes": [{"dur": 3, "light": [x0, x1],
+#   "zoom": [z0, z1], "reveal": [r0, r1], "shadow": [s0, s1], "text": "...",
+#   "font": "ar|lat", "end": false}, ...]}
+#   light  = horizontal position of the light band (0..1) at scene start/end
+#   reveal = bottle visibility (0 dark .. 1 fully lit); shadow = shadow length
+# ---------------------------------------------------------------------------
+W, H, FPS = 1080, 1920, 30
+
+def _overlay(text, font, pw, w=W, h=H, size=None, y=0.80, color='#efe6d6', sub=None):
+    """Render a transparent text layer with Amiri (Arabic) / Cormorant (Latin)."""
+    fam = 'Amiri' if font == 'ar' else 'Corm'
+    size = size or (64 if font == 'ar' else 58)
+    ls = '0' if font == 'ar' else '14px'
+    subhtml = f'<div style="font-family:Corm;font-size:30px;letter-spacing:6px;color:#9d927f;margin-top:26px">{sub}</div>' if sub else ''
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS_FONTS}
+    html,body{{margin:0;background:transparent;width:{w}px;height:{h}px;overflow:hidden}}
+    .t{{position:absolute;top:{int(h*y)}px;width:100%;text-align:center;font-family:{fam};font-weight:400;
+       font-size:{size}px;letter-spacing:{ls};color:{color};direction:{'rtl' if font=='ar' else 'ltr'}}}
+    </style></head><body><div class="t">{text}{subhtml}</div></body></html>"""
+    import tempfile
+    from PIL import Image as _I
+    f = tempfile.NamedTemporaryFile(suffix='.html', delete=False, mode='w'); f.write(html); f.close()
+    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=1)
+    pg.goto('file://' + f.name); pg.wait_for_timeout(400)
+    png = f.name + '.png'; pg.screenshot(path=png, omit_background=True); b.close()
+    return _I.open(png).convert('RGBA')
+
+def _ease(t):
+    return t * t * (3 - 2 * t)
+
+def cine(bottle_png, out_mp4, beats):
+    import numpy as np, tempfile
+    from playwright.sync_api import sync_playwright
+    p = PAL.get(beats.get('palette', 'set'), PAL['set'])
+    hexrgb = lambda c: np.array([int(c[i:i+2], 16) for i in (1, 3, 5)], np.float32)
+    amber = hexrgb(p['gold'])
+    bot = Image.open(bottle_png).convert('RGBA')
+    bh = int(H * 0.52); bot = bot.resize((int(bot.width * bh / bot.height), bh), Image.LANCZOS)
+    B = np.asarray(bot).astype(np.float32) / 255.0
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    base = np.zeros((H, W, 3), np.float32) + hexrgb(p['bg2']) / 255.0
+    vign = np.clip(1.15 - (((xx - W/2) / (W*0.75))**2 + ((yy - H*0.45) / (H*0.62))**2), 0, 1)[..., None]
+    floor_y = int(H * 0.72)
+    rng = np.random.default_rng(7)
+    tmpd = tempfile.mkdtemp()
+    parts = []
+    with sync_playwright() as pw:
+        for si, sc in enumerate(beats['scenes']):
+            ov = None
+            if sc.get('end'):
+                ov = _overlay('VÉRITÉ', 'lat', pw, size=88, y=0.44, color=p['gold'], sub='verite-sa.com')
+            elif sc.get('text'):
+                ov = _overlay(sc['text'], sc.get('font', 'ar'), pw)
+            O = np.asarray(ov).astype(np.float32) / 255.0 if ov is not None else None
+            n = int(sc['dur'] * FPS)
+            seg = os.path.join(tmpd, f's{si:02d}.mp4')
+            ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                                   '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast',
+                                   '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS), seg], stdin=subprocess.PIPE)
+            for i in range(n):
+                t = _ease(i / max(1, n - 1))
+                lerp = lambda k, d: d[0] + (d[1] - d[0]) * t if k in sc else None
+                lx = lerp('light', sc.get('light', [0.5, 0.5])) or 0.5
+                z = lerp('zoom', sc.get('zoom', [1, 1])) or 1.0
+                rv = sc.get('reveal', [1, 1]); rv = rv[0] + (rv[1] - rv[0]) * t
+                sh = sc.get('shadow', [0.15, 0.15]); sh = sh[0] + (sh[1] - sh[0]) * t
+                f = base.copy()
+                # soft amber light band (warm side light), moving horizontally
+                band = np.exp(-((xx - lx * W) / (W * 0.20))**2) * np.exp(-((yy - H*0.45) / (H*0.40))**2)
+                f += band[..., None] * (amber / 255.0) * 0.55
+                f *= vign
+                if not sc.get('end'):
+                    # floor hairline
+                    f[floor_y:floor_y+1] += (amber / 255.0) * 0.25 * np.exp(-((xx[0] - W/2) / (W*0.35))**2)[:, None]
+                    # bottle (real photo, only uniformly scaled: no warping)
+                    zb = bot.resize((int(bot.width * z), int(bot.height * z)), Image.LANCZOS)
+                    Z = np.asarray(zb).astype(np.float32) / 255.0
+                    x0 = W//2 - zb.width//2; y0 = floor_y - zb.height
+                    # cast shadow on the floor (lengthens with `shadow`)
+                    sl = int(H * sh); sx0 = max(0, x0 - 20); sx1 = min(W, x0 + zb.width + int(W*0.25*sh))
+                    if sl > 2:
+                        g = np.linspace(0.55, 0, sl)[:, None, None]
+                        f[floor_y:floor_y+sl, sx0:sx1] *= (1 - g * 0.9)
+                    # lighting on the bottle: reveal + side light from the band position
+                    lit = rv * (0.35 + 0.65 * np.exp(-((np.arange(zb.width) + x0 - lx * W) / (W*0.45))**2))[None, :, None]
+                    ys, ye = max(0, y0), min(H, y0 + zb.height); xs, xe = max(0, x0), min(W, x0 + zb.width)
+                    Zc = Z[ys-y0:ye-y0, xs-x0:xe-x0]; a = Zc[..., 3:4]
+                    f[ys:ye, xs:xe] = f[ys:ye, xs:xe] * (1 - a) + Zc[..., :3] * lit[:, xs-x0:xe-x0] * a
+                    # faint reflection
+                    rh = min(int(zb.height * 0.30), H - floor_y - 1)
+                    R = Z[::-1][:rh]; ra = R[..., 3:4] * np.linspace(0.12, 0, rh)[:, None, None] * rv
+                    Rc = R[:, xs-x0:xe-x0]; rac = ra[:, xs-x0:xe-x0]
+                    f[floor_y:floor_y+rh, xs:xe] = f[floor_y:floor_y+rh, xs:xe] * (1 - rac) + Rc[..., :3] * rac
+                if O is not None:  # text fades in over the first 0.6 s, out over the last 0.3 s
+                    al = min(1, i / (0.6 * FPS)) * min(1, (n - i) / (0.3 * FPS) if not sc.get('end') else 1)
+                    oa = O[..., 3:4] * al
+                    f = f * (1 - oa) + O[..., :3] * oa
+                # grade: lift amber in highlights, keep blacks deep; light grain
+                f = np.clip(f, 0, 1) ** 1.08
+                f += rng.normal(0, 0.012, (H, W, 1)).astype(np.float32)
+                ff.stdin.write((np.clip(f, 0, 1) * 255).astype(np.uint8).tobytes())
+            ff.stdin.close(); ff.wait()
+            parts.append(seg)
+    lst = os.path.join(tmpd, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{s}'\n" for s in parts))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', str(FPS), '-pix_fmt', 'yuv420p',
+                    '-movflags', '+faststart', '-an', out_mp4], check=True)
+    return out_mp4
+
+# Approved AURUM script (verite-mkt-20261206-content, names without numbers per Sultan 7 Dec 2026).
+AURUM_BEATS = {"palette": "aurum", "scenes": [
+    {"dur": 3, "light": [-0.15, 0.30], "reveal": [0.05, 0.35], "zoom": [1.00, 1.02], "shadow": [0.05, 0.08]},
+    {"dur": 4, "light": [0.30, 0.42], "reveal": [0.35, 0.75], "zoom": [1.02, 1.08], "shadow": [0.08, 0.12], "text": "AURUM", "font": "lat"},
+    {"dur": 4, "light": [0.42, 0.20], "reveal": [0.75, 0.85], "zoom": [1.08, 1.10], "shadow": [0.10, 0.22], "text": "ضوء العصر، في زجاجة."},
+    {"dur": 4, "light": [0.50, 0.52], "reveal": [0.90, 0.95], "zoom": [1.00, 1.00], "shadow": [0.15, 0.15], "text": "50 مل · للجنسين"},
+    {"dur": 3, "light": [0.52, 0.58], "reveal": [0.95, 0.95], "zoom": [1.00, 1.03], "shadow": [0.15, 0.16], "text": "عيّنة مع كل طلب."},
+    {"dur": 2, "light": [0.50, 0.50], "end": True},
+]}
+
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == '--video':
+        beats = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else AURUM_BEATS
+        print(cine(sys.argv[2], sys.argv[3], beats))
+    else:
+        main(sys.argv[1], sys.argv[2])
