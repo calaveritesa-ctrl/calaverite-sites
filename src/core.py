@@ -385,20 +385,30 @@ window.addEventListener('load',function(){if(matchMedia('(prefers-reduced-motion
  }}catch(e){}
 });
 """
+def clean(h,lang=None):
+    """رابط داخلي نظيف: services.html → /services (أو /en/services)، index.html → / — بلا قفزة تحويل (tech-20261206-redirects)."""
+    if not h or h.startswith(('http','#','/','mailto:')): return h
+    lang=lang or L
+    base,_,frag=h.partition('#')
+    if base.startswith('en/'): lang='en'; base=base[3:]
+    elif base.startswith('../'): lang='ar'; base=base[3:]
+    pre='/' if lang=='ar' else '/en/'
+    slug='' if base in ('index.html','') else base[:-5] if base.endswith('.html') else base
+    return pre+slug+('#'+frag if frag else '')
 def header(site,nav,active,fname):
-    links="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{n}</a>' for h,n in nav)
-    other=(f'en/{fname}' if L=='ar' else f'../{fname}')
+    links="".join(f'<a href="{clean(h)}"{" aria-current=\"page\"" if h==active else ""}>{n}</a>' for h,n in nav)
+    other=clean(f'en/{fname}' if L=='ar' else f'../{fname}')
     lang=t(f'<a class="lang" href="{other}" lang="ar" hreflang="ar">العربية</a>',f'<a class="lang" href="{other}" lang="en" hreflang="en">English</a>')
     return f'''<header class="site-header"><div class="wrap">
-<a href="index.html" aria-label="{t("Home","الرئيسية")}">{logo("logo--nav",site["sub"])}</a>
+<a href="{clean('index.html')}" aria-label="{t("Home","الرئيسية")}">{logo("logo--nav",site["sub"])}</a>
 <nav aria-label="{t("Main","القائمة الرئيسية")}">{links}</nav>
 <div style="display:flex;gap:8px;align-items:center">{lang}<button class="burger" aria-label="{t("Menu","القائمة")}"><span></span><span></span></button></div>
 </div><div class="mnav">{links}</div></header>'''
 def footer(site,nav):
     from data import SECTORS
     legal=site.get('legal_links',[])
-    leg=" · ".join(f'<a href="{h}">{n}</a>' for h,n in legal) if legal else ''
-    links="".join(f'<a href="{h}">{n}</a>' for h,n in nav)
+    leg=" · ".join(f'<a href="{clean(h)}">{n}</a>' for h,n in legal) if legal else ''
+    links="".join(f'<a href="{clean(h)}">{n}</a>' for h,n in nav)
     def u(x): return x+('' if L=='ar' else 'en/')
     grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)+f'<a href="{u(HOLD)}careers">{t("Join us","انضم إلينا")}</a>'
     return f'''<footer><div class="wrap">
