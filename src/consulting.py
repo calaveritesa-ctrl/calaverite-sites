@@ -1,10 +1,10 @@
-import core, shutil, os
+import core, shutil, os, json
 from core import t, logo, page, finish, md, money, phero, zoho_form
 from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
 SITE=dict(S); SITE['images']=['consulting.jpg','riyadh-mono.jpg']; SITE['body_class']='st-advisory'
 MAIL='consulting@calaverite.sa'
-def nav(): return [('index.html',t('Home','الرئيسية')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('approach.html',t('Our approach','منهجيتنا')),('about.html',t('About us','عن الشركة')),('contact.html',t('Contact','تواصل'))]
+def nav(): return [('index.html',t('Home','الرئيسية')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('approach.html',t('Our approach','منهجيتنا')),('about.html',t('About us','عن الشركة')),('insights.html',t('Decision Brief','موجز القرار')),('contact.html',t('Contact','تواصل'))]
 def img(n): return ('img/' if core.L=='ar' else '../img/')+n
 HOME=lambda:('index.html',t('Home','الرئيسية'))
 SERV=lambda:('services.html',t('Services','الخدمات'))
@@ -412,18 +412,52 @@ def contact():
 {booking_form()}</div></section>'''
     page(SITE,'contact.html',t('Contact — CALAVERITE Consulting','تواصل — كالافيريت للاستشارات'),t('Contact CALAVERITE Management Consulting.','تواصل مع كالافيريت للاستشارات الإدارية.'),'contact.html',body,nav())
 
+# «موجز القرار» — أرشيف الأعداد المعتمدة فقط (webdev-20261207-insights، قرار consult-20261207-newsletter).
+# أضف كل عدد بعد اعتماد سلطان له: dict(month='2027-01', title=(en,ar), summary=(en,ar), href='insights/2027-01').
+ISSUES=[]
+def insights():
+    if ISSUES:
+        cards="".join(f'''<article class="card"><div class="k">{i["month"]}</div><h3>{t(*i["title"])}</h3><p>{t(*i["summary"])}</p><a class="more" href="{i["href"]}">{t("Read the issue","اقرأ العدد")} {go()}</a></article>''' for i in ISSUES)
+        archive=f'<div class="grid3">{cards}</div>'
+    else:
+        archive=f'''<div class="card" style="text-align:center"><div class="k">{t("Archive","الأرشيف")}</div><h3>{t("The first issue is on its way.","العدد الأول قيد الإعداد.")}</h3><p>{t("Issues appear here on the first Sunday of each month. Subscribe below to receive each one by email.","تُنشر الأعداد هنا أول أحد من كل شهر. اشترك أدناه ليصلك كل عدد بالبريد.")}</p></div>'''
+    sec=[(t("The bottom line in two lines","الخلاصة في سطرين"),t("The core idea before the detail.","الفكرة الأساسية قبل التفاصيل.")),
+         (t("The number that matters","الرقم الذي يهمك"),t("Two or three figures from official sources, each linked to its source.","رقمان أو ثلاثة من مصادر رسمية، كل رقم برابط مصدره.")),
+         (t("What it means for your business","ماذا يعني لمنشأتك"),t("Three practical implications for decision-makers.","ثلاث نتائج عملية لصاحب القرار.")),
+         (t("Questions for your leadership team","أسئلة لفريقك القيادي"),t("Three questions to raise at your next meeting.","ثلاثة أسئلة تطرحها في اجتماعك القادم."))]
+    secs="".join(f'<div class="card"><div class="k">0{n}</div><h3>{a}</h3><p>{b}</p></div>' for n,(a,b) in enumerate(sec,1))
+    subj=t("Subscribe — Calaverite Decision Brief","اشتراك — موجز القرار")
+    form=f'''<form class="form" id="sub-form" novalidate>
+<label>{t("Work email","البريد الرسمي")}<input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+<label>{t("Organisation","اسم الجهة")}<input type="text" name="org" required autocomplete="organization"></label>
+<label class="consent"><input type="checkbox" name="consent" required><span>{t('I agree to receive the Calaverite Decision Brief by email and to the processing of my email and organisation name for this purpose, as set out in the <a href="privacy" target="_blank">Privacy Notice</a>. I can unsubscribe at any time.','أوافق على استلام «موجز القرار» بالبريد، وعلى معالجة بريدي واسم جهتي لهذا الغرض وفق <a href="privacy" target="_blank">إشعار الخصوصية</a>، ويمكنني إلغاء الاشتراك متى شئت.')}</span></label>
+<button class="btn btn--ac" type="submit">{t("Subscribe","اشترك")}</button>
+<p class="note" id="sub-msg" role="status" style="margin:0">{t("Submitting opens your email app with a ready message to ","يفتح الإرسال تطبيق البريد برسالة جاهزة إلى ")}{mail_visible()}{t(". Nothing is stored on this site.",". لا يُحفظ أي شيء في هذا الموقع.")}</p>
+</form>
+<script>(function(){{var f=document.getElementById('sub-form');if(!f)return;f.addEventListener('submit',function(e){{e.preventDefault();var m=document.getElementById('sub-msg');var em=f.email.value.trim(),og=f.org.value.trim();
+if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(em)||!og){{m.textContent={json.dumps(t("Please enter a valid email and your organisation name.","أدخل بريدًا صحيحًا واسم الجهة."),ensure_ascii=False)};return;}}
+if(!f.consent.checked){{m.textContent={json.dumps(t("Please tick the consent box to subscribe.","حدّد خانة الموافقة لإتمام الاشتراك."),ensure_ascii=False)};return;}}
+var b={json.dumps(t("Please subscribe me to the Calaverite Decision Brief.","أرغب في الاشتراك في «موجز القرار».")+chr(10),ensure_ascii=False)}+{json.dumps(t("Email: ","البريد: "),ensure_ascii=False)}+em+'\\n'+{json.dumps(t("Organisation: ","الجهة: "),ensure_ascii=False)}+og+'\\n'+{json.dumps(t("Consent: I agree to receive the brief by email as set out in the Privacy Notice.","الموافقة: أوافق على استلام الموجز بالبريد وفق إشعار الخصوصية."),ensure_ascii=False)};
+location.href='mailto:{MAIL}?subject='+encodeURIComponent({json.dumps(subj,ensure_ascii=False)})+'&body='+encodeURIComponent(b);
+m.textContent={json.dumps(t("Your email app should now open. Send the message to complete your subscription.","يُفترض أن يفتح تطبيق البريد الآن. أرسل الرسالة لإتمام اشتراكك."),ensure_ascii=False)};}});}})();</script>'''
+    body=f'''{phero([HOME(),(None,t("Decision Brief","موجز القرار"))],t("Monthly · Free","شهري · مجاني"),t("Decision Brief","موجز القرار"),t("One issue a month that matters to Saudi business leaders, in five minutes.","قضية واحدة كل شهر تشغل قادة الأعمال في المملكة، تقرؤها في خمس دقائق."))}
+<section class="band" style="padding-top:10px"><div class="wrap"><div class="head"><p class="eyebrow">{t("Issues","الأعداد")}</p><h2>{t("Published issues","الأعداد المنشورة")}</h2></div>{archive}</div></section>
+<section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("In every issue","في كل عدد")}</p><h2>{t("Built for decisions.","مكتوب ليُبنى عليه قرار.")}</h2></div><div class="grid2">{secs}</div></div></section>
+<section class="band" id="subscribe"><div class="wrap split"><div><p class="eyebrow">{t("Subscribe","الاشتراك")}</p><h2>{t("Receive each issue by email.","يصلك كل عدد بالبريد.")}</h2><p class="sub">{t("Free, once a month. We send only to subscribers who have given explicit consent.","مجاني، مرة في الشهر، ولا نرسله إلا لمن وافق صراحة على استلامه.")}</p></div>{form}</div></section>'''
+    page(SITE,'insights.html',t('Decision Brief — CALAVERITE Consulting','موجز القرار — كالافيريت للاستشارات'),t('A free monthly brief for Saudi business leaders: one issue that matters, in five minutes.','نشرة شهرية مجانية لقادة الأعمال في المملكة: قضية واحدة تهمك، تقرؤها في خمس دقائق.'),'insights.html',body,nav())
+
 def legal(fname,title_ar,title_en,src):
     note='' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'
     body=f'''{phero([HOME(),(None,t(title_en,title_ar))],t("Legal","قانوني"),t(title_en,title_ar))}
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{note}{md(open(os.path.join(core.SRC,src),encoding='utf-8').read())}</div></section>'''
     page(SITE,fname,t(title_en,title_ar)+' — '+t('CALAVERITE Consulting','كالافيريت للاستشارات'),t(title_en,title_ar),None,body,nav())
 
-PAGES=['index.html','services.html','advisory.html','diagnostic.html','membership.html','transformation.html','expertise.html','approach.html','about.html','contact.html','terms.html','privacy.html']
+PAGES=['index.html','services.html','advisory.html','diagnostic.html','membership.html','transformation.html','expertise.html','approach.html','about.html','contact.html','insights.html','terms.html','privacy.html']
 def build():
     for lang in ('ar','en'):
         core.L=lang
         SITE['legal_links']=[('terms.html',t('Terms','الشروط والأحكام')),('privacy.html',t('Privacy','الخصوصية'))]
-        index();services();advisory();diagnostic();membership();transformation();expertise();approach();about();contact()
+        index();services();advisory();diagnostic();membership();transformation();expertise();approach();about();contact();insights()
         legal('terms.html','الشروط والأحكام','Terms and Conditions','terms_ar.txt')
         legal('privacy.html','إشعار الخصوصية','Privacy Notice','privacy_ar.txt')
     finish(SITE,PAGES)
