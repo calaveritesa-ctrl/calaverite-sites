@@ -6,5 +6,4 @@ html:root body{background-color:#f7f3ec!important}
 html:root body .vr-404{background:#f7f3ec!important;color:#1c1814!important}
 html:root body .vr-404 :is(h1,h2,h3,p,span,div){color:#1c1814!important}
 html:root body .vr-404 a{color:#1c1814!important;border-color:rgba(28,24,20,.35)!important}
-html:root body .vr-404 img{filter:none!important}
 /* ==== VERITE B · phase 4 END ==== */
