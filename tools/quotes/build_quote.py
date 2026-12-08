@@ -2,10 +2,12 @@
 
 Usage: python3 tools/quotes/build_quote.py client.json [out_dir]
   client.json: ref, email, company{ar,en}, contact{ar,en}, date{ar,en}, need{ar,en}
+  optional issued: YYYY-MM-DD (default: today in Riyadh time). Valid until = issued + 14 days.
   BANK_LETTER=/path/bank_letter.pdf appends the official bank letter as page 2.
 Rules: every quote carries the client's name and details; a VAT invoice is sent after the transfer arrives.
 """
-import os, re, subprocess
+import os, re, subprocess, datetime
+from zoneinfo import ZoneInfo
 from pypdf import PdfReader, PdfWriter
 from playwright.sync_api import sync_playwright
 
@@ -20,18 +22,30 @@ OLD = os.environ.get('BANK_LETTER', '')  # official bank letter PDF; never commi
 logo = open(os.path.join(SRC, 'logo.svg')).read()
 logo = re.sub(r'<svg ', '<svg class="logo" ', logo, count=1)
 RIYAL = open(os.path.join(SRC, 'riyal_path.txt')).read().strip()
+# Unified profile (templates/brand_profile_master) — copied character for character; do not edit here.
+NAP = dict(
+ name_ar='كالافيريت للاستشارات الإدارية', name_en='Calaverite Consulting',
+ line_ar='أحد قطاعات كالافيريت القابضة', line_en='A division of Calaverite Holding',
+ legal_ar='شركة كالافيريت القابضة', legal_en='Calaverite Holding Company',
+ addr_ar='كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية',
+ addr_en='COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia',
+ cr='7050541080', vat='313093608700003')
+VALID_DAYS = 14
+MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+fmt_date = lambda d, L: f'{d.day} {MONTHS_AR[d.month-1]} {d.year}' if L == 'ar' else f'{d.day} {d.strftime("%B")} {d.year}'
+
 sar = f'<svg class="sar" viewBox="0 -960 916 1024"><path transform="scale(1,-1)" d="{RIYAL}"/></svg>'
 
 T = {
- 'ar': dict(dir='rtl', lang='ar', doc='عرض سعر', ref='المرجع: {REF}', issued='التاريخ: 7 ديسمبر 2026',
+ 'ar': dict(dir='rtl', lang='ar', doc='عرض سعر', ref='المرجع: {REF}', issued='التاريخ: {D}', valid='صالح حتى: {D}',
    sub='شركة قابضة',
    title='الجلسة الاستشارية الأولى',
-   lead='جلسة مركّزة مدتها ساعة مع مستشار من كالافيريت للاستشارات، في موضوع واحد تختارونه: قضية تشغلكم أو قرار أمامكم.',
+   lead='جلسة مركّزة مدتها ساعة مع مستشار من كالافيريت للاستشارات الإدارية، في موضوع واحد تختارونه: قضية تشغلكم أو قرار أمامكم.',
    pf='مقدّم إلى:', pd='الموعد المقترح:',
    th=['الخدمة','الأتعاب (شاملة الضريبة)','قبل الضريبة','الضريبة 15%','المدة'],
    row=['الجلسة الاستشارية الأولى','750','652.17','97.83','60 دقيقة'],
    rowsub='جلسة واحدة عن بُعد',
-   note='لا رسوم إضافية. تُصدر شركة كالافيريت القابضة فاتورة ضريبية إلكترونية وتُرسل لكم فور وصول التحويل. صلاحية العرض 14 يومًا من تاريخه.',
+   note='لا رسوم إضافية. تُصدر شركة كالافيريت القابضة فاتورة ضريبية إلكترونية وتُرسل لكم فور وصول التحويل. صلاحية العرض 14 يومًا من تاريخ إصداره.',
    val_h='ماذا تحصلون عليه من الجلسة',
    val_for='موضوع جلستكم كما فهمناه من رسالتكم:',
    val=[('رأي مستشار في موضوع واحد','تحددون في الاستبيان المسبق القضية أو القرار الأهم لكم الآن، وتتركز الجلسة عليه وحده.'),
@@ -62,17 +76,17 @@ T = {
        'بين 24 و48 ساعة: تغيير الموعد مجانًا دون استرداد.',
        'أقل من 24 ساعة: تغيير الموعد مرة واحدة دون استرداد.'],
    terms='يخضع هذا العرض للشروط والأحكام المنشورة في calaverite.sa/terms',
-   f1='كالافيريت للاستشارات الإدارية، أحد قطاعات شركة كالافيريت القابضة · السجل الموحد 7050541080 · الرقم الضريبي 313093608700003',
-   f2='COLABS النرجس، طريق عثمان بن عفان، الرياض 13324 · calaverite.sa'),
- 'en': dict(dir='ltr', lang='en', doc='Quotation', ref='Ref: {REF}', issued='Issued: 7 December 2026',
+   f1=f"{NAP['name_ar']}، {NAP['line_ar']} · عرض سعر — ليس فاتورة ضريبية · السجل الموحد {NAP['cr']} · الرقم الضريبي {NAP['vat']}",
+   f2=f"{NAP['addr_ar']} · calaverite.sa"),
+ 'en': dict(dir='ltr', lang='en', doc='Quotation', ref='Ref: {REF}', issued='Issued: {D}', valid='Valid until: {D}',
    sub='HOLDING COMPANY',
    title='First Advisory Session',
-   lead='A focused one-hour session with a CALAVERITE Advisors consultant on one topic you choose: an issue on your mind or a decision in front of you.',
+   lead='A focused one-hour session with a Calaverite Consulting consultant on one topic you choose: an issue on your mind or a decision in front of you.',
    pf='Prepared for:', pd='Proposed session date:',
    th=['Service','Fee (incl. VAT)','Before VAT','VAT 15%','Duration'],
    row=['First Advisory Session','750','652.17','97.83','60 minutes'],
    rowsub='One remote session',
-   note='No additional fees. CALAVERITE Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days.',
+   note='No additional fees. Calaverite Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days from its issue date.',
    val_h='What you get from the session',
    val_for='Your session topic, as we understood it from your message:',
    val=[('An adviser’s view on one topic','You choose the issue or decision that matters most right now in the pre-session questionnaire; the session focuses on it alone.'),
@@ -96,51 +110,53 @@ T = {
        'Once the payment arrives, we send your VAT invoice, the booking confirmation and the meeting link.'],
    cr_h='Credited to your first service',
    cr='The session fee (SAR 750) is deducted from the first service you engage us for within 14 days of the session — Diagnostic & Assessment or Membership.',
-   pay_h='Payment by bank transfer to CALAVERITE Holding Company — Bank AlJazira',
+   pay_h='Payment by bank transfer to Calaverite Holding Company — Bank AlJazira',
    pay='Account number and IBAN are in the official bank letter on the next page. We never ask for card details and accept transfers to no other account.',
    cn_h='Cancellation policy',
    cn=['More than 48 hours before: full refund within 5 business days, or a free reschedule.',
        '24–48 hours before: a free reschedule, no refund.',
        'Under 24 hours: one reschedule, no refund.'],
    terms='This quotation is subject to the Terms published at calaverite.sa/en/terms',
-   f1='CALAVERITE Management Consulting, a sector of CALAVERITE Holding Company · Unified CR 7050541080 · VAT No. 313093608700003',
-   f2='COLABS Narjis, Uthman Ibn Affan Rd, Riyadh 13324 · calaverite.sa'),
+   f1=f"{NAP['name_en']}, {NAP['line_en']} · Quotation — not a tax invoice · Unified CR {NAP['cr']} · VAT No. {NAP['vat']}",
+   f2=f"{NAP['addr_en']} · calaverite.sa"),
 }
 
-def html(L, C):
+def html(L, C, issued):
     t = T[L]
+    valid = issued + datetime.timedelta(days=VALID_DAYS)
     fontface = ''.join(f"@font-face{{font-family:'Plex Ar';font-weight:{w};src:url('file://{FONT}/ibm-plex-sans-arabic-arabic-{w}-normal.woff2')}}" for w in (400,600,700))
+    fontface += ''.join(f"@font-face{{font-family:'Plex Sans';font-weight:{w};src:url('file://{FONT}/ibm-plex-sans-latin-{w}-normal.woff2')}}" for w in (400,600,700))
     li = lambda xs, tag: f'<{tag}>' + ''.join(f'<li>{x}</li>' for x in xs) + f'</{tag}>'
     r = t['row']
     return f'''<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8"><style>
 {fontface}
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}}
-body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:10.5px;line-height:1.5}}
-body{{font-size:10px}} .pg{{width:210mm;height:297mm;padding:10mm 15mm 12mm;position:relative}}
+body{{margin:0;font-family:{"'Plex Ar'," if L=='ar' else ''}'Plex Sans',Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:11px;line-height:1.4}}
+.pg{{width:210mm;height:297mm;padding:8mm 12mm 12mm;position:relative}}
 .top{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B3A5C;padding-bottom:10px}}
 .brand{{direction:ltr}} .logo{{width:150px;height:auto;display:block}} .logo path{{fill:#1d1d1f}}
-.brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:Helvetica,Arial,sans-serif}} .secof{{display:block;font-size:8.5px;color:#1B3A5C;margin-top:1px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
+.brand small.sec{{display:block;letter-spacing:6px;font-size:9px;font-weight:700;color:#1B3A5C;margin-top:6px;font-family:'Plex Sans',Helvetica,Arial,sans-serif}} .secof{{display:block;font-size:8.5px;color:#1B3A5C;margin-top:1px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}} .secname{{display:block;font-size:9px;color:#6e6e73;margin-top:2px;direction:{t['dir']};text-align:{'right' if L=='ar' else 'left'}}}
 .meta{{text-align:{'left' if L=='ar' else 'right'};font-size:9px;color:#6e6e73}} .meta b{{color:#1d1d1f;font-size:10px}}
-h1{{font-size:22px;margin:12px 0 2px;font-weight:700}}
-.lead{{color:#6e6e73;margin:0 0 10px;font-size:11px}}
-.fill{{display:flex;gap:24px;margin-bottom:10px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
+h1{{font-size:22px;margin:10px 0 2px;font-weight:700}}
+.lead{{color:#6e6e73;margin:0 0 8px;font-size:11px}}
+.fill{{display:flex;gap:24px;margin-bottom:8px}} .fill div{{flex:1;border-bottom:1px solid #c7c7cc;padding-bottom:8px;color:#6e6e73;font-size:9px}} .fill b{{display:block;color:#1d1d1f;font-size:12px;margin-top:2px}} .fill span{{display:block;font-size:9px}}
 table{{width:100%;border-collapse:collapse;margin-top:4px}}
-th{{background:#1B3A5C;color:#fff;font-weight:600;font-size:9px;padding:9px 10px;text-align:start}}
-td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
+th{{background:#1B3A5C;color:#fff;font-weight:600;font-size:9px;padding:7px 10px;text-align:start}}
+td{{padding:6px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;color:#6e6e73;font-size:8.5px}}
 .fee{{font-weight:700;font-size:14px;white-space:nowrap}} .sar{{height:.82em;width:auto;vertical-align:-.05em;fill:currentColor;margin-inline-end:3px}}
-.credit{{background:#1B3A5C;color:#fff;padding:7px 12px;margin:-4px 0 10px;font-size:9.5px}} .credit b{{color:#fff}} .note{{font-size:8.5px;color:#6e6e73;margin:5px 0 9px}}
-.val{{border:1.5px solid #1B3A5C;padding:10px 14px;margin:0 0 10px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:9.5px}} .roi{{margin:8px 0 0;font-weight:600;color:#1B3A5C;font-size:10px}} .ex{{margin:8px 0 0;padding-top:6px;border-top:1px dashed #c7c7cc;font-size:9.5px;color:#4a4a4f}} .ex b{{color:#1d1d1f}} .ex ul{{margin:3px 0 0;padding-inline-start:16px}} .goals{{margin:10px 0 0;padding-top:8px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}}
-.box{{border:1px solid #d2d2d7;padding:10px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
-.box ul,.box ol{{margin:0;padding-inline-start:16px}} .box li{{margin-bottom:3px}}
-.band{{background:#f2f2f2;padding:9px 14px;margin-bottom:10px}} .band p{{margin:0;color:#6e6e73}}
+.credit{{background:#1B3A5C;color:#fff;padding:6px 12px;margin:-4px 0 8px;font-size:9.5px}} .credit b{{color:#fff}} .note{{font-size:9.5px;color:#6e6e73;margin:5px 0 9px}}
+.val{{border:1.5px solid #1B3A5C;padding:8px 14px;margin:0 0 8px}} .val h3{{margin:0 0 8px;font-size:12px}} .vg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}} .vg b{{display:block;font-size:10.5px}} .vg p{{margin:0;color:#4a4a4f;font-size:10.5px}} .roi{{margin:6px 0 0;font-weight:600;color:#1B3A5C;font-size:10px}} .ex{{margin:6px 0 0;padding-top:5px;border-top:1px dashed #c7c7cc;font-size:9.5px;color:#4a4a4f}} .ex b{{color:#1d1d1f}} .ex ul{{margin:3px 0 0;padding-inline-start:16px}} .goals{{margin:8px 0 0;padding-top:6px;border-top:1px solid #d2d2d7}} .goals b{{font-size:10px}} .goals ul{{margin:4px 0 0;padding-inline-start:16px}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}}
+.box{{border:1px solid #d2d2d7;padding:8px 14px}} .box h3,.band h3{{margin:0 0 6px;font-size:11px}}
+.box ul,.box ol{{margin:0;padding-inline-start:16px}} .box li{{margin-bottom:2px}}
+.band{{background:#f2f2f2;padding:8px 14px;margin-bottom:8px}} .band p{{margin:0;color:#6e6e73}}
 .band.dark{{padding:8px 14px;background:#1B3A5C;color:#fff}} .band.dark p{{color:#d2d2d7}}
-.cn p{{margin:0}} .terms{{font-size:8.5px;color:#6e6e73;margin-top:6px}}
-.foot{{position:absolute;bottom:6mm;left:15mm;right:15mm;border-top:1px solid #d2d2d7;padding-top:5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;line-height:1.4;color:#6e6e73}}
+.cn p{{margin:0}} .terms{{font-size:9.5px;color:#6e6e73;margin-top:6px}}
+.foot{{position:absolute;bottom:6mm;left:12mm;right:12mm;border-top:1px solid #d2d2d7;padding-top:5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:8.5px;line-height:1.5;color:#6e6e73}}
 </style></head><body><div class="pg">
-<div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{'CALAVERITE Management Consulting' if L=='en' else 'كالافيريت للاستشارات الإدارية'}</span><span class="secof">{"A sector of CALAVERITE Holding Company" if L=='en' else 'أحد قطاعات شركة كالافيريت القابضة'}</span></div>
-<div class="meta"><b>{t['doc']}</b><br>{t['ref'].format(REF=C['ref'])}<br>{t['issued']}</div></div>
+<div class="top"><div class="brand">{logo}<small class="sec">CONSULTING</small><span class="secname">{NAP['name_'+L]}</span><span class="secof">{NAP['line_'+L]}</span></div>
+<div class="meta"><b>{t['doc']}</b><br>{t['ref'].format(REF=C['ref'])}<br>{t['issued'].format(D=fmt_date(issued, L))}<br>{t['valid'].format(D=fmt_date(valid, L))}</div></div>
 <h1>{t['title']}</h1><p class="lead">{t['lead']}</p>
 <div class="fill"><div>{t['pf']}<b>{C['company'][L]}</b><span>{C['contact'][L]} · {C['email']}</span></div><div>{t['pd']}<b>{C['date'][L]}</b><span>{C['need'][L]}</span></div></div>
 <table><tr>{''.join(f'<th>{h}</th>' for h in t['th'])}</tr>
@@ -157,13 +173,30 @@ td{{padding:8px 10px;border-bottom:1px solid #d2d2d7}} td small{{display:block;c
 
 import json, sys
 C = json.load(open(sys.argv[1]))
+TODAY = datetime.datetime.now(ZoneInfo('Asia/Riyadh')).date()
+ISSUED = datetime.date.fromisoformat(C['issued']) if C.get('issued') else TODAY
+if ISSUED != TODAY:
+    print(f'warning: issued {ISSUED} is not today in Riyadh ({TODAY})', file=sys.stderr)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     for L in ('ar','en'):
-        p = os.path.join(Q, f'q_{L}.html'); open(p,'w').write(html(L, C))
+        p = os.path.join(Q, f'q_{L}.html'); open(p,'w').write(html(L, C, ISSUED))
         pg = b.new_page(); pg.goto('file://'+p); pg.wait_for_timeout(400)
+        gap = pg.evaluate("()=>{const f=document.querySelector('.foot');const k=[...document.querySelector('.pg').children].filter(e=>e!==f);return f.getBoundingClientRect().top-Math.max(...k.map(e=>e.getBoundingClientRect().bottom))}")
+        if gap < 8:
+            sys.exit(f'check failed ({L}): content overlaps the footer ({gap:.0f}px); shorten goals')
         pg.pdf(path=os.path.join(Q, f'p1_{L}.pdf'), format='A4', print_background=True)
     b.close()
+
+# Post-build check: one page, issue date and validity printed, NAP identical to the unified profile.
+for L in ('ar','en'):
+    h = open(os.path.join(Q, f'q_{L}.html')).read()
+    n = len(PdfReader(os.path.join(Q, f'p1_{L}.pdf')).pages)
+    want = [fmt_date(ISSUED, L), fmt_date(ISSUED + datetime.timedelta(days=VALID_DAYS), L),
+            NAP['addr_'+L], NAP['name_'+L], NAP['line_'+L]]
+    miss = [w for w in want if w not in h]
+    if n != 1 or miss:
+        sys.exit(f'check failed ({L}): pages={n} missing={miss}')
 
 bank = PdfReader(OLD).pages[-1] if OLD else None
 names = {'ar':f"عرض_سعر_{C['ref']}.pdf",'en':f"Quote-{C['ref']}-EN.pdf"}
@@ -171,6 +204,6 @@ for L in ('ar','en'):
     w = PdfWriter()
     w.add_page(PdfReader(os.path.join(Q, f'p1_{L}.pdf')).pages[0])
     if bank: w.add_page(bank)
-    w.add_metadata({'/Title': 'CALAVERITE — First Advisory Session — Quotation' if L=='en' else 'كالافيريت — عرض سعر الجلسة الاستشارية الأولى'})
+    w.add_metadata({'/Title': 'Calaverite Consulting — First Advisory Session — Quotation' if L=='en' else 'كالافيريت — عرض سعر الجلسة الاستشارية الأولى'})
     w.write(os.path.join(Q, names[L]))
 print('ok')
