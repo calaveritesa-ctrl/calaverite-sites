@@ -125,7 +125,7 @@ section.tintbg{background:var(--acs)}
 .pg i{display:block;height:6px;background:#e3e8ef;border-radius:2px}.pg i.s{width:60%}.pg i.m{width:80%}
 .pg .bars{margin-top:auto;display:flex;align-items:flex-end;gap:6px;height:60px}.pg .bars span{flex:1;background:var(--ac);opacity:.8;border-radius:1px}
 .pg .chk{display:flex;gap:6px;align-items:center}.pg .chk em{width:9px;height:9px;border:1.5px solid var(--ac);border-radius:2px;flex:none}.pg .chk i{flex:1}
-.pg small{font-size:11px;color:var(--muted);margin-top:auto}
+.pg small{font-size:13px;color:var(--muted);margin-top:auto}
 .dlist{margin:0 0 var(--s4);padding:0;list-style:none;font-size:17px}
 .dlist li{padding:12px 0;border-bottom:1px solid #d9e0ea}
 .fine{font-size:14px;color:var(--muted);margin:12px 0 0}
@@ -196,7 +196,6 @@ section.tintbg{background:var(--acs)}
 @media (prefers-reduced-motion:no-preference){
  .lm{animation:lmrise .9s cubic-bezier(.2,.7,.1,1) both}
  .report{animation:lmrise 1s .15s cubic-bezier(.2,.7,.1,1) both}
- .report .shape{transform-origin:260px 215px;animation:lmgrow 1.1s .5s cubic-bezier(.2,.7,.1,1) both}
 }
 @keyframes lmrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes lmgrow{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
@@ -214,7 +213,7 @@ section.tintbg{background:var(--acs)}
 @media (max-width:640px){
  :root{--gut:20px;--s6:56px;--s7:72px}
  .wrap{padding:0 var(--gut)}
- .hdr .wrap{height:62px}.brand svg{width:112px}.brand .bn{font-size:12px;padding-inline-start:10px;white-space:normal;max-width:9em}
+ .hdr .wrap{height:62px}.brand svg{width:112px}.brand .bn{font-size:13px;padding-inline-start:10px;white-space:normal;max-width:9em}
  .hero h1,.phero h1,.cine h1{font-size:38px}
  .hero .tag,.cine .tag{font-size:19px}
  .lead{font-size:18px}
@@ -227,7 +226,7 @@ section.tintbg{background:var(--acs)}
  .report{padding:24px 16px 16px}.report .finding{grid-template-columns:1fr}
  .path{grid-template-columns:1fr}
  .pstep{border-inline-start:0;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
- .pages{gap:10px}.pg{padding:10px;aspect-ratio:auto;min-height:150px}.pg b{font-size:11px}
+ .pages{gap:10px}.pg{padding:10px;aspect-ratio:auto;min-height:150px}.pg b{font-size:13px;line-height:1.3}
  .std4{grid-template-columns:1fr}
  .bookv .meta{grid-template-columns:1fr}
  .register dl{grid-template-columns:1fr 1fr}
@@ -243,6 +242,18 @@ section.tintbg{background:var(--acs)}
  .mail{font-size:19px;overflow-wrap:anywhere}
  section.black p{font-size:26px}
  .tbl{font-size:14px}
+}
+/* committee build review (7 fixes): min 13px, form placeholder and height, register on mobile */
+.memo .pill,.memo-head span,.memo-foot,.fee .vat,.note,.group,.report .rtag,.report header span,.report .finding dt,.zf-wrap p{font-size:13px!important}
+.zf-wrap{position:relative;background:#fff}
+.zf-wrap .zf-load{position:absolute;top:64px;inset-inline:0;text-align:center;color:var(--muted);font-size:15px;margin:0;z-index:0}
+.zf-wrap iframe{position:relative;z-index:1;background:transparent;min-height:900px!important}
+.report svg.rd-m{display:none}
+@media (max-width:640px){
+ .zf-wrap iframe{min-height:820px!important}
+ .register dl>div:nth-child(3),.register dl>div:nth-child(4){grid-column:1/-1;border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line)}
+ .register dd{overflow-wrap:normal;white-space:nowrap}
+ .report svg.rd-d{display:none}.report svg.rd-m{display:block}
 }
 """
 
@@ -353,45 +364,55 @@ def finish2(site, pages, webp=()):
     if site.get('redirects'): open(os.path.join(root, '_redirects'), 'w').write(site['redirects'])
 
 # ---------- code-generated visuals (no stock photography) ----------
-def radar(labels, vals, aria, navy='#1B3A5C'):
-    cx, cy, R = 260, 215, 120
+def radar(labels, vals, aria, navy='#1B3A5C', R=120, fs=18, cls=''):
+    cx, cy = 0, 0
+    lw = max(len(l) for i, l in enumerate(labels) if i not in (0, 3)) * fs * 0.47
+    half = R + 22 + lw + 6
+    top = R + 32 + 2.6 * fs
     def pt(i, r):
         a = -math.pi / 2 + i * math.pi / 3
         return cx + r * math.cos(a), cy + r * math.sin(a)
     g = ''.join('<polygon points="%s" fill="none" stroke="#d5dde8"/>' % ' '.join('%.1f,%.1f' % pt(i, R * l / 5) for i in range(6)) for l in range(1, 6))
-    g += ''.join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="#d5dde8"/>' % ((cx, cy) + pt(i, R)) for i in range(6))
+    g += ''.join('<line x1="0" y1="0" x2="%.1f" y2="%.1f" stroke="#d5dde8"/>' % pt(i, R) for i in range(6))
     shp = ' '.join('%.1f,%.1f' % pt(i, R * v / 5) for i, v in enumerate(vals))
     weak = sorted(range(6), key=lambda i: vals[i])[:2]
     dots = ''.join('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s" stroke="%s" stroke-width="2.5"/>' % (pt(i, R * v / 5) + (('6.5', '#fff') if i in weak else ('4.5', navy)) + (navy,)) for i, v in enumerate(vals))
     txt = ''
     for i, (l, v) in enumerate(zip(labels, vals)):
         x, y = pt(i, R + 22)
-        anc = 'middle' if abs(x - cx) < 5 else ('start' if x > cx else 'end')
-        if anc == 'middle': y = y - 24 if y < cy else y + 30
-        else: y -= 10
-        txt += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anc}" font-size="18" fill="#3a3a3c" font-family="Plex">{l}</text><text x="{x:.1f}" y="{y+22:.1f}" text-anchor="{anc}" font-size="18" font-weight="600" fill="{navy}" font-family="Plex">{v:.1f}</text>'
-    return f'<svg viewBox="0 0 520 440" direction="ltr" role="img" aria-label="{aria}">{g}<polygon class="shape" points="{shp}" fill="rgba(27,58,92,.14)" stroke="{navy}" stroke-width="2.5"/>{dots}{txt}</svg>'
+        anc = 'middle' if abs(x) < 5 else ('start' if x > 0 else 'end')
+        if anc == 'middle': y = y - 1.4 * fs - 6 if y < 0 else y + fs + 8
+        else: y -= fs * 0.55
+        txt += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anc}" font-size="{fs}" fill="#3a3a3c" font-family="Plex">{l}</text><text x="{x:.1f}" y="{y+fs*1.2:.1f}" text-anchor="{anc}" font-size="{fs}" font-weight="600" fill="{navy}" font-family="Plex">{v:.1f}</text>'
+    return f'<svg class="{cls}" viewBox="{-half:.0f} {-top:.0f} {2*half:.0f} {2*top:.0f}" direction="ltr" role="img" aria-label="{aria}"><g class="shape-wrap">{g}<polygon class="shape" points="{shp}" fill="rgba(27,58,92,.14)" stroke="{navy}" stroke-width="2.5"/>{dots}</g>{txt}</svg>'
 
 def facade_svg(aria, w=480, h=600, ink='#1d1d1f'):
-    """واجهة معمارية بزعانف حجرية رأسية وظل مائل، مولّدة بالكود بالأبيض والأسود — بديل برج المملكة وصور المخزون."""
+    """واجهة حجرية بمداميك أفقية (حجر مقصوص بفواصل متناوبة) ونوافذ غائرة وظل جانبي — أحادية اللون ومولّدة بالكود."""
     o=[f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{aria}" preserveAspectRatio="xMidYMid slice"><defs>'
-       '<linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f7f8"/><stop offset="1" stop-color="#e9e9ec"/></linearGradient>'
-       '<linearGradient id="ffin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ececee"/><stop offset="1" stop-color="#b9b9bf"/></linearGradient>'
-       '<linearGradient id="fgap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111"/></linearGradient>'
-       '<linearGradient id="fsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>'
-       f'<rect width="{w}" height="{h}" fill="url(#fsky)"/>']
-    top=70; base=h-40; x0=40; x1=w-40
-    o.append(f'<rect x="{x0}" y="{top}" width="{x1-x0}" height="{base-top}" fill="url(#fgap)"/>')
-    for k in range(1,7):
-        y=top+k*(base-top)/7
-        o.append(f'<rect x="{x0}" y="{y-3:.1f}" width="{x1-x0}" height="6" fill="#d9d9dd"/>')
-    n=11; pitch=(x1-x0)/n
-    for i in range(n+1):
-        x=x0+i*pitch-9
-        o.append(f'<rect x="{x:.1f}" y="{top-14}" width="18" height="{base-top+14}" fill="url(#ffin)"/>')
-    o.append(f'<rect x="{x0-14}" y="{top-26}" width="{x1-x0+28}" height="16" fill="#fff" stroke="#c7c7cc"/>')
-    o.append(f'<rect x="0" y="{base}" width="{w}" height="{h-base}" fill="#dcdce0"/>')
-    o.append(f'<polygon points="{w*0.35:.0f},{h} {w},{h*0.28:.0f} {w},{h}" fill="url(#fsh)"/></svg>')
+       '<linearGradient id="fst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f4f5"/><stop offset="1" stop-color="#dcdcdf"/></linearGradient>'
+       '<linearGradient id="fwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2e"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>'
+       '<linearGradient id="fsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>'
+       f'<rect width="{w}" height="{h}" fill="url(#fst)"/>']
+    ch = 24; y = 0; r = 0
+    while y < h:
+        off = 0 if r % 2 == 0 else 46
+        x = -off
+        while x < w:
+            bw = 92 if (r + int(x)) % 3 else 70
+            o.append(f'<rect x="{x+1:.0f}" y="{y+1}" width="{bw-2}" height="{ch-2}" fill="#000" fill-opacity="{0.015 + 0.03 * ((r * 5 + int(x) // 23) % 3):.3f}"/>')
+            o.append(f'<line x1="{x:.0f}" y1="{y}" x2="{x:.0f}" y2="{y+ch}" stroke="#b9b9be" stroke-width="1"/>')
+            x += bw
+        o.append(f'<line x1="0" y1="{y+ch}" x2="{w}" y2="{y+ch}" stroke="#a9a9ae" stroke-width="1.4"/>')
+        y += ch; r += 1
+    # recessed windows: 3 columns x 4 floors, aligned to courses
+    for fl in range(4):
+        for c in range(3):
+            wx = 66 + c * 128; wy = 72 + fl * 120
+            o.append(f'<rect x="{wx-6}" y="{wy-6}" width="{76+12}" height="{72+12}" fill="#cfcfd3"/>')
+            o.append(f'<rect x="{wx}" y="{wy}" width="76" height="72" fill="url(#fwin)"/>')
+            o.append(f'<polygon points="{wx},{wy} {wx+76},{wy} {wx+64},{wy+12} {wx+12},{wy+12}" fill="#000" fill-opacity=".35"/>')
+            o.append(f'<rect x="{wx-10}" y="{wy+72+4}" width="96" height="8" fill="#ededef" stroke="#a9a9ae"/>')
+    o.append(f'<rect x="{w*0.72:.0f}" y="0" width="{w*0.28:.0f}" height="{h}" fill="url(#fsh)"/></svg>')
     return ''.join(o)
 
 def motif_svg(kind, aria, ink='#1d1d1f', w=600, h=400):

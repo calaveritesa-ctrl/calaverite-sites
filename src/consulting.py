@@ -3,7 +3,7 @@ from core import t, logo, page, finish, md, money, phero, zoho_form
 from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
 SITE=dict(S); SITE['images']=[]; SITE['body_class']='st-advisory'
-SITE.update(brand=('Management Consulting','للاستشارات الإدارية'),brand_full=('Calaverite Management Consulting','كالافيريت للاستشارات الإدارية'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),mail='consulting@calaverite.sa')
+SITE.update(brand=('Management Consulting','للاستشارات الإدارية'),brand_full=('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),mail='consulting@calaverite.sa')
 MAIL='consulting@calaverite.sa'
 def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
 def page(site,fname,title,desc,active,body,navl):
@@ -57,7 +57,7 @@ def booking_form():
     consent=t('By submitting, you agree to the <a href="terms.html" target="_blank">Terms and Conditions</a>, including the cancellation policy, and to the processing of your data as set out in the <a href="privacy.html" target="_blank">Privacy Notice</a>.','بإرسال الطلب توافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> بما فيها سياسة الإلغاء، وعلى معالجة بياناتك وفق <a href="privacy.html" target="_blank">إشعار الخصوصية</a>.')
     if not BOOKING_FORM_URL: return zoho_form(consent)
     title=t("Request your first advisory session — Calaverite","اطلب الجلسة الاستشارية الأولى — كالافيريت")
-    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><p class="zf-note" style="color:var(--muted);font-size:14px;margin:0;padding:14px 16px 0">{consent}</p><iframe title="{title}" aria-label="{title}" src="{BOOKING_FORM_URL}" loading="lazy" style="width:100%;min-height:1180px;border:0;display:block"></iframe>
+    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><p class="zf-note" style="color:var(--muted);font-size:14px;margin:0;padding:14px 16px 0">{consent}</p><p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{BOOKING_FORM_URL}" loading="lazy" style="width:100%;min-height:1180px;border:0;display:block"></iframe>
 <p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{BOOKING_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
 def booking_section(sec_id="book"):
     qs="".join(f"<li>{q}</li>" for q in booking_questions())
@@ -73,18 +73,19 @@ def index():
     AX=[t("Strategy","الاستراتيجية"),t("Finance & cash","المالية والسيولة"),t("Sales & customers","المبيعات والعملاء"),t("Operations","العمليات"),t("Organisation & people","الهيكل والأفراد"),t("Governance & risk","الحوكمة والمخاطر")]
     VALS=[3.2,2.0,3.6,2.8,3.1,1.8]  # منشأة افتراضية — مثال توضيحي فقط
     ill=t("Illustrative example — fictional business","مثال توضيحي لمنشأة افتراضية")
-    rad=ds.radar(AX,VALS,t("Illustration: a fictional business scored across six areas","رسم توضيحي لتقييم منشأة افتراضية في ستة محاور"))
+    _ra=t("Illustration: a fictional business scored across six areas","رسم توضيحي لتقييم منشأة افتراضية في ستة محاور")
+    rad=ds.radar(AX,VALS,_ra,R=140,cls='rd-d')+ds.radar(AX,VALS,_ra,R=70,fs=24,cls='rd-m')
     assure=''.join(f'<li>{ds.CHECK}{x}</li>' for x in [t("SAR 750 incl. VAT","750 ريالًا شاملة الضريبة"),t("Written recommendation memo within 24 hours","مذكرة توصيات مكتوبة خلال 24 ساعة"),t("Credited to your first engagement within 14 days","تُخصم من أول خدمة تتعاقد عليها خلال 14 يومًا")])
     def stp(k,h,p,rows,href,more):
         dl=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)
         return f'<div class="pstep"><span class="k">{k}</span><h3>{h}</h3><p>{p}</p><dl>{dl}</dl><a class="tlink" href="{href}">{more}</a></div>'
     path=(stp(t("Step 1","الخطوة 1"),t("First Advisory Session","الجلسة الاستشارية الأولى"),t("An executive read of one topic you choose: a decision or a problem in front of you now.","قراءة تنفيذية لموضوع واحد تختاره: قرار أو مشكلة تواجهك الآن."),[(t("Duration","المدة"),t("60 minutes","60 دقيقة")),(t("You receive","تستلم"),t("Recommendation memo within 24 hours","مذكرة توصيات خلال 24 ساعة")),(t("Fee","الأتعاب"),f'{money("750")} {t("incl. VAT","شاملة الضريبة")}')],"advisory.html",t("Session details","تفاصيل الجلسة"))
-         +stp(t("Step 2","الخطوة 2"),t("Diagnostic & Assessment","التشخيص والتقييم"),t("We assess your business across six areas and show the gaps and their value in riyals, before any commitment.","نقيّم منشأتك في ستة محاور، ونبيّن الفجوات وقيمتها بالريال، قبل أي التزام."),[(t("Duration","المدة"),t("Two to three weeks","أسبوعان إلى ثلاثة")),(t("You receive","تستلم"),t("The Diagnostic & Assessment report","تقرير التشخيص والتقييم")),(t("Fee","الأتعاب"),f'{t("From","من")} {money("15,000")} {t("before VAT","قبل الضريبة")}')],"diagnostic.html",t("Diagnostic details","تفاصيل التشخيص"))
-         +stp(t("Step 3","الخطوة 3"),t("Development","التطوير"),t("The annual Advisory Membership with a monthly rhythm, or AI-Driven Operational Transformation for a fixed fee.","العضوية الاستشارية بإيقاع شهري، أو التحوّل التشغيلي بالذكاء الاصطناعي بأتعاب مقطوعة."),[(t("Membership","العضوية"),t("Annual, paid in advance","سنوية، تُدفع مقدمًا")),(t("You receive","تستلم"),t("Monthly indicators and reviews","مؤشرات ومراجعات شهرية")),(t("Fee","الأتعاب"),f'{t("From","من")} {money("48,000")} {t("a year before VAT","سنويًا قبل الضريبة")}')],"membership.html",t("Membership and transformation","العضوية والتحوّل")))
+         +stp(t("Step 2","الخطوة 2"),t("Diagnostic & Assessment","التشخيص والتقييم"),t("We assess your business across six areas and show the gaps and their value in riyals, before any commitment.","نقيّم منشأتك في ستة محاور، ونبيّن الفجوات وقيمتها بالريال، قبل أي التزام."),[(t("Duration","المدة"),t("Two to three weeks","أسبوعان إلى ثلاثة")),(t("You receive","تستلم"),t("The Diagnostic & Assessment report","تقرير التشخيص والتقييم")),(t("Fee","الأتعاب"),f'{t("From","من")} {money("15,000")} {t("excl. VAT","غير شاملة الضريبة")}')],"diagnostic.html",t("Diagnostic details","تفاصيل التشخيص"))
+         +stp(t("Step 3","الخطوة 3"),t("Development","التطوير"),t("The annual Advisory Membership with a monthly rhythm, or AI-Driven Operational Transformation for a fixed fee.","العضوية الاستشارية بإيقاع شهري، أو التحوّل التشغيلي بالذكاء الاصطناعي بأتعاب مقطوعة."),[(t("Membership","العضوية"),t("Annual: mostly upfront, the rest on results","سنوية: معظمها مقدمًا والباقي بالنتائج")),(t("You receive","تستلم"),t("Monthly indicators and reviews","مؤشرات ومراجعات شهرية")),(t("Fee","الأتعاب"),f'{t("From","من")} {money("48,000")} {t("a year, excl. VAT","سنويًا، غير شاملة الضريبة")}')],"membership.html",t("Membership and transformation","العضوية والتحوّل")))
     std=[(t("Independence","الاستقلالية"),t("We take no commission from any supplier we may recommend.","لا نتقاضى عمولة من أي مورد قد نوصي به.")),(t("Confidentiality","السرية"),t("Your information is used only to deliver the service, under the Personal Data Protection Law.","تُستخدم معلوماتك لتقديم الخدمة فقط، وفق نظام حماية البيانات الشخصية.")),(t("Written scope","نطاق مكتوب"),t("Scope, deliverables and fees are agreed in writing before work begins.","نتفق كتابيًا على النطاق والمخرجات والأتعاب قبل بدء العمل.")),(t("Limits of expertise","حدود الاختصاص"),t("We provide management consulting and refer legal and accounting matters to specialists.","نقدم الاستشارات الإدارية، ونوجّه المسائل القانونية والمحاسبية إلى المختصين."))]
     qs=''.join(f'<li>{q}</li>' for q in booking_questions())
     body=f'''<section class="hero"><div class="wrap split2">
-<div><p class="kicker">{t("Calaverite Management Consulting, a division of Calaverite Holding","كالافيريت للاستشارات الإدارية، أحد قطاعات كالافيريت القابضة")}</p>
+<div><p class="kicker">{t("Calaverite Consulting, a division of Calaverite Holding","كالافيريت للاستشارات الإدارية، أحد قطاعات كالافيريت القابضة")}</p>
 <h1 class="lm">{t("Clearer decisions.<br>Leaner operations.<br>Disciplined growth.","قرارات أوضح.<br>تشغيل أكفأ.<br>نمو منضبط.")}</h1>
 <p class="lead">{t("We work with business owners and growing companies to diagnose what holds them back and turn it into measurable results.","نعمل مع أصحاب المنشآت والشركات النامية على تشخيص ما يعيقها، وتحويله إلى نتائج قابلة للقياس.")}</p>
 <div class="ctas"><a class="btn btn--ac" href="#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><a class="btn btn--ghost2" href="#how">{t("How we work","كيف نعمل")}</a></div>
@@ -111,7 +112,7 @@ def index():
 <div class="meta"><div>{t("Session hours","مواعيد الجلسات")}<b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div><div>{t("Prefer email?","تفضّل البريد؟")}<b>{mail_visible()}</b></div></div></div>
 <div><p style="margin:0 0 8px;color:#fff;font-weight:500">{t("What the form asks","ما يسألك عنه النموذج")}</p><ol class="qs">{qs}</ol></div></div>
 <div style="margin-top:var(--s5)">{booking_form()}</div></div></section>'''
-    page(SITE,'index.html',t('Calaverite Management Consulting','كالافيريت للاستشارات الإدارية'),t('Calaverite Consulting helps business owners and growing companies make clearer decisions on profitability, operations and governance. Riyadh, Saudi Arabia.','كالافيريت للاستشارات الإدارية: نساعد أصحاب المنشآت والشركات النامية على قرارات أوضح في الربحية والتشغيل والحوكمة. الرياض.'),'index.html',body,nav())
+    page(SITE,'index.html',t('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),t('Calaverite Consulting helps business owners and growing companies make clearer decisions on profitability, operations and governance. Riyadh, Saudi Arabia.','كالافيريت للاستشارات الإدارية: نساعد أصحاب المنشآت والشركات النامية على قرارات أوضح في الربحية والتشغيل والحوكمة. الرياض.'),'index.html',body,nav())
 
 def services():
     rows=[(t("Purpose","الغرض"),t("A quick question, one decision, or a first conversation","استشارة سريعة، أو قرار واحد، أو تعارف أول"),t("Measuring your business before any commitment","قياس منشأتك قبل أي التزام"),t("Ongoing senior advice and a programme with targets","مشورة تنفيذية مستمرة وبرنامج بأهداف"),t("Redesigning how the whole business operates","إعادة تصميم طريقة عمل المنشأة بالكامل")),
@@ -415,7 +416,7 @@ def approach():
 
 def about():
     who=[(t("Entrepreneurs","رواد الأعمال"),t("Founding a business and making its first structural decisions.","يؤسسون منشآتهم ويتخذون قراراتها التأسيسية الأولى.")),(t("Small and growing businesses","المنشآت الصغيرة والناشئة"),t("Organising operations and preparing for growth.","تنظّم عملياتها وتستعد للنمو.")),(t("Medium and family businesses","المنشآت المتوسطة والعائلية"),t("Building governance, management systems and continuity.","تبني الحوكمة وأنظمة الإدارة والاستمرارية.")),(t("Content creators","صنّاع المحتوى"),t("Turning a personal brand into a structured business.","يحوّلون العلامة الشخصية إلى نشاط تجاري منظم."))]
-    body=f'''{phero([HOME(),(None,t("About us","من نحن"))],t("About us","من نحن"),t("Management consulting measured by results.","استشارات إدارية تُقاس بالنتائج."),t("Calaverite Management Consulting is the advisory arm of Calaverite Holding, based in Riyadh.","كالافيريت للاستشارات الإدارية هي الذراع الاستشارية لكالافيريت القابضة، ومقرها الرياض."))}
+    body=f'''{phero([HOME(),(None,t("About us","من نحن"))],t("About us","من نحن"),t("Management consulting measured by results.","استشارات إدارية تُقاس بالنتائج."),t("Calaverite Consulting is the advisory arm of Calaverite Holding, based in Riyadh.","كالافيريت للاستشارات الإدارية هي الذراع الاستشارية لكالافيريت القابضة، ومقرها الرياض."))}
 <section class="band"><div class="wrap grid2">
 <div><p class="eyebrow">{t("Mission","رسالتنا")}</p><h2>{t("Better decisions, better-run businesses.","قرارات أفضل، ومنشآت تُدار بشكل أفضل.")}</h2></div>
 <div><p class="sub" style="margin-top:0">{t("We help business owners and growing companies diagnose where they stand, make better decisions and achieve measurable results.","نساعد أصحاب المنشآت والشركات النامية على معرفة أين تقف، واتخاذ قرارات أفضل، وتحقيق نتائج قابلة للقياس.")}</p><p class="sub">{t("Every engagement has a written scope, written deliverables and published fees, under the governance of Calaverite Holding.","لكل تكليف نطاق مكتوب ومخرجات مكتوبة وأتعاب معلنة، ضمن إطار حوكمة كالافيريت القابضة.")}</p></div></div></section>
@@ -424,7 +425,7 @@ def about():
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Values","قيمنا")}</p><h2>{t("What guides our work.","ما يوجّه عملنا.")}</h2></div>
 <div class="pillars"><div><div class="n">01</div><h3>{t("Integrity","النزاهة")}</h3><p>{t("We say what we believe is right, even when it is not what the client hopes to hear.","نقول ما نراه صوابًا، حتى إن لم يكن ما يتوقعه العميل.")}</p></div><div><div class="n">02</div><h3>{t("Discipline","الانضباط")}</h3><p>{t("Clear scope, clear timelines, written outputs.","نطاق واضح، وجداول زمنية واضحة، ومخرجات مكتوبة.")}</p></div><div><div class="n">03</div><h3>{t("Partnership","الشراكة")}</h3><p>{t("We measure our work by the client's results.","نقيس عملنا بنتائج العميل.")}</p></div></div></div></section>
 {cta_band()}'''
-    page(SITE,'about.html',t('About us — Calaverite Consulting','من نحن — كالافيريت للاستشارات'),t('Calaverite Management Consulting, the advisory arm of Calaverite Holding.','كالافيريت للاستشارات الإدارية، الذراع الاستشارية لكالافيريت القابضة.'),'about.html',body,nav())
+    page(SITE,'about.html',t('About us — Calaverite Consulting','من نحن — كالافيريت للاستشارات'),t('Calaverite Consulting, the advisory arm of Calaverite Holding.','كالافيريت للاستشارات الإدارية، الذراع الاستشارية لكالافيريت القابضة.'),'about.html',body,nav())
 
 def contact():
     body=f'''{phero([HOME(),(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Let us discuss your requirement.","لنناقش احتياجك."),t("Submit your request and our proposal, including fees and payment details, will follow by email.","أرسل طلبك، ويصلك عرضنا متضمنًا الأتعاب وبيانات الدفع عبر البريد الإلكتروني."))}
@@ -435,7 +436,7 @@ def contact():
 <div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div>
 <div><span>{t("First Advisory Session","الجلسة الاستشارية الأولى")}</span><b><a href="advisory.html#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {booking_form()}</div></section>'''
-    page(SITE,'contact.html',t('Contact — Calaverite Consulting','تواصل — كالافيريت للاستشارات'),t('Contact Calaverite Management Consulting.','تواصل مع كالافيريت للاستشارات الإدارية.'),'contact.html',body,nav())
+    page(SITE,'contact.html',t('Contact — Calaverite Consulting','تواصل — كالافيريت للاستشارات'),t('Contact Calaverite Consulting.','تواصل مع كالافيريت للاستشارات الإدارية.'),'contact.html',body,nav())
 
 def legal(fname,title_ar,title_en,src):
     note='' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'

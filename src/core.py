@@ -439,7 +439,7 @@ def zoho_form(note="",sector=None):
     url=ZOHO_FORM_URL+(f"?sector={sector}" if sector else "")
     title=t("Contact form — CALAVERITE","نموذج التواصل — كالافيريت")
     n=f'<p class="zf-note" style="color:var(--muted);font-size:14px;margin:0 0 12px">{note}</p>' if note else ''
-    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
+    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
 <p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{url}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
 
 def ld_json(site):
