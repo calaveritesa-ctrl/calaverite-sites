@@ -346,6 +346,14 @@ section.dark>.wrap{position:relative}
 .org .top .logo svg{fill:#fff}.org .top .logo small{color:rgba(255,255,255,.7)}.org .top{padding:20px 30px}
 .org .kids a .logo{margin-bottom:10px}.org .kids a .logo svg{width:112px}
 @media (max-width:640px){.lwall{grid-template-columns:1fr 1fr}.lwall a{padding:30px 10px}.lwall .logo svg{width:120px}}
+.soc{display:flex;gap:16px;margin-top:14px}.soc a{color:#6e6e73;display:inline-flex;transition:color .2s}.soc a:hover,.soc a:focus-visible{color:#1d1d1f}
+/* design-20261207-1: IBM Plex Sans Arabic (approved identity font) */
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+html[lang="en"] body{font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,html[lang="ar"] section.black p,html[lang="ar"] .marquee span{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-weight:700}
+html[lang="ar"] .btn{font-weight:500}
+html[lang="ar"] .eyebrow,html[lang="ar"] .cine .eyebrow,html[lang="ar"] .st-luxe .eyebrow,html[lang="ar"] .st-invest .eyebrow,html[lang="ar"] .st-advisory .eyebrow,html[lang="ar"] .step .n,html[lang="ar"] .svc .n,html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] .btn{letter-spacing:0}
 """
 JS=r"""
 document.querySelectorAll('.burger').forEach(b=>b.onclick=()=>document.querySelector('.mnav').classList.toggle('open'));
@@ -411,9 +419,13 @@ def footer(site,nav):
     links="".join(f'<a href="{clean(h)}">{n}</a>' for h,n in nav)
     def u(x): return x+('' if L=='ar' else 'en/')
     grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)+f'<a href="{u(HOLD)}careers">{t("Join us","انضم إلينا")}</a>'
+    # design-20261207-4: official accounts in the footer (holding + consulting first; LinkedIn after the page exists)
+    soc=''
+    if site['key'] in ('holding','consulting'):
+        soc=f'''<div class="soc"><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank" aria-label="{t("CALAVERITE on X","كالافيريت على إكس")}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>'''
     return f'''<footer><div class="wrap">
 <div class="foot">
-<div>{logo("logo--md",site["sub"])}<p>{t("Riyadh · Kingdom of Saudi Arabia","الرياض · المملكة العربية السعودية")}</p></div>
+<div>{logo("logo--md",site["sub"])}<p>{t("Riyadh · Kingdom of Saudi Arabia","الرياض · المملكة العربية السعودية")}</p>{soc}</div>
 <nav class="col" aria-label="{t("This site","روابط الموقع")}"><b>{t("This site","هذا الموقع")}</b>{links}</nav>
 <nav class="col" aria-label="{t("The Group","المجموعة")}"><b>{t("The Group","المجموعة")}</b>{grp}</nav>
 <div class="col reg"><b>{t("CALAVERITE Holding Company","شركة كالافيريت القابضة")}</b><p>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} 7050541080</p><p>{t("VAT No.","الرقم الضريبي:")} 313093608700003</p><p>{t("Collabs Al Narjis, Othman bin Affan Rd, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</p></div>
@@ -448,8 +460,8 @@ def page(site,fname,title,desc,active,body,nav):
 <link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta name="theme-color" content="{ac}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{site['url']}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{'ar_SA' if L=='ar' else 'en_US'}"><meta property="og:site_name" content="CALAVERITE"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site['url']}img/og.png"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{ld_json(site)}</script>
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}styles.css?v=20261206a"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css"><style>:root{{--ac:{ac};--ac2:{ac2};--acs:{acs}}}</style></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}styles.css?v=20261208a"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css"><style>:root{{--ac:{ac};--ac2:{ac2};--acs:{acs}}}</style></head>
 <body class="{('has-cine ' if '<section class="cine">' in body else '')+site.get('body_class','')}"><div class="progress" aria-hidden="true"></div>{header(site,nav,active,fname)}<main>{body}</main>{footer(site,nav)}<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script defer src="{pre}main.js?v=20261205a"></script>{site.get("extra_js","")}</body></html>'''
     sub='' if L=='ar' else 'en'
     p=os.path.join(OUT,site['key'],sub); os.makedirs(p,exist_ok=True)

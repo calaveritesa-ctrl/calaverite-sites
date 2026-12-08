@@ -4,7 +4,7 @@ from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
 SITE=dict(S); SITE['images']=['consulting.jpg','riyadh-mono.jpg']; SITE['body_class']='st-advisory'
 MAIL='consulting@calaverite.sa'
-def nav(): return [('index.html',t('Home','الرئيسية')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('approach.html',t('Our approach','منهجيتنا')),('about.html',t('About us','عن الشركة')),('contact.html',t('Contact','تواصل'))]
+def nav(): return [('index.html',t('Home','الرئيسية')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('approach.html',t('Our approach','منهجيتنا')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
 def img(n): return ('img/' if core.L=='ar' else '../img/')+n
 HOME=lambda:('index.html',t('Home','الرئيسية'))
 SERV=lambda:('services.html',t('Services','الخدمات'))
@@ -389,7 +389,7 @@ def approach():
 
 def about():
     who=[(t("Entrepreneurs","رواد الأعمال"),t("Founding a business and making its first structural decisions.","يؤسسون منشآتهم ويتخذون قراراتها التأسيسية الأولى.")),(t("Small and growing businesses","المنشآت الصغيرة والناشئة"),t("Organising operations and preparing for growth.","تنظّم عملياتها وتستعد للنمو.")),(t("Medium and family businesses","المنشآت المتوسطة والعائلية"),t("Building governance, management systems and continuity.","تبني الحوكمة وأنظمة الإدارة والاستمرارية.")),(t("Content creators","صنّاع المحتوى"),t("Turning a personal brand into a structured business.","يحوّلون العلامة الشخصية إلى نشاط تجاري منظم."))]
-    body=f'''{phero([HOME(),(None,t("About us","عن الشركة"))],t("About us","عن الشركة"),t("Management consulting measured by results.","استشارات إدارية تُقاس بالنتائج."),t("CALAVERITE Management Consulting is the advisory arm of CALAVERITE Holding, based in Riyadh.","كالافيريت للاستشارات الإدارية هي الذراع الاستشارية لكالافيريت القابضة، ومقرها الرياض."))}
+    body=f'''{phero([HOME(),(None,t("About us","من نحن"))],t("About us","من نحن"),t("Management consulting measured by results.","استشارات إدارية تُقاس بالنتائج."),t("CALAVERITE Management Consulting is the advisory arm of CALAVERITE Holding, based in Riyadh.","كالافيريت للاستشارات الإدارية هي الذراع الاستشارية لكالافيريت القابضة، ومقرها الرياض."))}
 <div class="zoomwrap"><div class="banner" style="background-image:url({img('riyadh-mono.jpg')})"></div></div>
 <section class="band"><div class="wrap grid2">
 <div><p class="eyebrow">{t("Mission","رسالتنا")}</p><h2>{t("Better decisions, better-run businesses.","قرارات أفضل، ومنشآت تُدار بشكل أفضل.")}</h2></div>
@@ -399,7 +399,7 @@ def about():
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Values","قيمنا")}</p><h2>{t("What guides our work.","ما يوجّه عملنا.")}</h2></div>
 <div class="pillars"><div><div class="n">01</div><h3>{t("Integrity","النزاهة")}</h3><p>{t("We say what we believe is right, even when it is not what the client hopes to hear.","نقول ما نراه صوابًا، حتى إن لم يكن ما يتوقعه العميل.")}</p></div><div><div class="n">02</div><h3>{t("Discipline","الانضباط")}</h3><p>{t("Clear scope, clear timelines, written outputs.","نطاق واضح، وجداول زمنية واضحة، ومخرجات مكتوبة.")}</p></div><div><div class="n">03</div><h3>{t("Partnership","الشراكة")}</h3><p>{t("We measure our work by the client's results.","نقيس عملنا بنتائج العميل.")}</p></div></div></div></section>
 {cta_band()}'''
-    page(SITE,'about.html',t('About us — CALAVERITE Consulting','عن الشركة — كالافيريت للاستشارات'),t('CALAVERITE Management Consulting, the advisory arm of CALAVERITE Holding.','كالافيريت للاستشارات الإدارية، الذراع الاستشارية لكالافيريت القابضة.'),'about.html',body,nav())
+    page(SITE,'about.html',t('About us — CALAVERITE Consulting','من نحن — كالافيريت للاستشارات'),t('CALAVERITE Management Consulting, the advisory arm of CALAVERITE Holding.','كالافيريت للاستشارات الإدارية، الذراع الاستشارية لكالافيريت القابضة.'),'about.html',body,nav())
 
 def contact():
     body=f'''{phero([HOME(),(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Let us discuss your requirement.","لنناقش احتياجك."),t("Submit your request and our proposal, including fees and payment details, will follow by email.","أرسل طلبك، ويصلك عرضنا متضمنًا الأتعاب وبيانات الدفع عبر البريد الإلكتروني."))}

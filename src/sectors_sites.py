@@ -57,7 +57,7 @@ def build_one(S):
     X=EXTRA[S['key']]
     SITE=dict(S); SITE['images']=[S['img']]
     def nav():
-        n=[('index.html',t('Home','الرئيسية')),('about.html',t('About us','عن الشركة')),('services.html',t('Services','الخدمات'))]
+        n=[('index.html',t('Home','الرئيسية')),('about.html',t('About the sector','عن القطاع')),('services.html',t('Services','الخدمات'))]
         if S['key']=='retail': n.append(('brands.html',t('Our brands','علاماتنا')))
         return n+[('approach.html',t('Our approach','منهجيتنا')),('contact.html',t('Contact','تواصل'))]
     pages=['index.html','about.html','services.html','approach.html','contact.html']+(['brands.html'] if S['key']=='retail' else [])
@@ -86,15 +86,15 @@ def build_one(S):
 <div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{t(*a)}</h3></div>' for i,(a,_) in enumerate(STEPS,1))}</div><a style="display:inline-block;margin-top:26px;font-weight:600;color:var(--ac);text-decoration:none" href="approach.html">{t("Read more about our approach","اعرف المزيد عن منهجيتنا")} ›</a></div></section>
 {cta}'''
         page(SITE,'index.html',full,t(*S['desc']),'index.html',body,nav())
-        body=f'''{phero([H,(None,t("About us","عن الشركة"))],t("About us","عن الشركة"),name,t(*X['tag']))}
+        body=f'''{phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),name,t(*X['tag']))}
 <div class="zoomwrap"><div class="banner" style="background-image:url({img})"></div></div>
-<section class="band"><div class="wrap grid2"><div><p class="eyebrow">{t("Who we are","من نحن")}</p><h2>{t("Part of CALAVERITE Holding.","إحدى شركات كالافيريت القابضة.")}</h2></div><div><p class="sub" style="margin-top:0">{t(*X['about'])}</p><p class="sub">{t("Each CALAVERITE sector operates as an independent company with its own team and accounts, under the Group's governance framework.","يعمل كل قطاع في كالافيريت شركةً مستقلة بفريقها وحساباتها، ضمن إطار حوكمة المجموعة.")}</p></div></div></section>
+<section class="band"><div class="wrap grid2"><div><p class="eyebrow">{t("Who we are","من نحن")}</p><h2>{t("One of CALAVERITE Holding's sectors.","أحد قطاعات كالافيريت القابضة.")}</h2></div><div><p class="sub" style="margin-top:0">{t(*X['about'])}</p><p class="sub">{t("Each CALAVERITE sector runs with a dedicated team and clear accountability, under the Group's governance and commercial registration.","يعمل كل قطاع في كالافيريت بفريق ومسؤوليات واضحة، ضمن إطار حوكمة المجموعة وسجلها التجاري.")}</p></div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Who we work with","مع من نعمل")}</p><h2>{t("Our partners and clients.","شركاؤنا وعملاؤنا.")}</h2></div>
 <div class="pillars">{"".join(f'<div><div class="n">0{i}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for i,(a,d) in enumerate(X["partners"],1))}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Engagement models","نماذج التعاون")}</p><h2>{t("How we partner.","كيف نتشارك.")}</h2></div>
 <div class="grid3">{"".join(f'<div class="card"><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for a,d in MODELS)}</div></div></section>
 {cta}'''
-        page(SITE,'about.html',t('About us','عن الشركة')+' — '+full,t(*X['about']),'about.html',body,nav())
+        page(SITE,'about.html',t('About the sector','عن القطاع')+' — '+full,t(*X['about']),'about.html',body,nav())
         body=f'''{phero([H,(None,t("Services","الخدمات"))],t("Services","الخدمات"),t("Our capabilities.","قدراتنا."),t(*S['desc']))}
 <section class="band" style="padding-top:10px"><div class="wrap">{"".join(f'<div class="svc" id="s{i}"><div><div class="n">{i:02d}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div><div><div class="lbl">{t("What we deliver","ما نقدمه")}</div><ul>{"".join(f"<li>{t(*x)}</li>" for x in xs)}</ul></div></div>' for i,(a,d,xs) in enumerate(X["services"],1))}{note}</div></section>
 {cta}'''
