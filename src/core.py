@@ -439,15 +439,15 @@ def zoho_form(note="",sector=None):
     url=ZOHO_FORM_URL+(f"?sector={sector}" if sector else "")
     title=t("Contact form — CALAVERITE","نموذج التواصل — كالافيريت")
     n=f'<p class="zf-note" style="color:var(--muted);font-size:14px;margin:0 0 12px">{note}</p>' if note else ''
-    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
+    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
 <p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{url}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
 
 def ld_json(site):
     import json as _j
     if site['key']=='holding':
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE Holding","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":s['url']} for s in __import__('data').SECTORS]}
+        d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite Holding Company","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","email":"info@calaverite.sa","vatID":"313093608700003","address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":(HOLD+'sectors/'+s['slug']) if s.get('slug') else s['url']} for s in __import__('data').SECTORS]}
     else:
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"CALAVERITE Holding","url":"https://calaverite.sa/"}}
+        d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"}}
     return _j.dumps(d,ensure_ascii=False)
 def page(site,fname,title,desc,active,body,nav):
     lang_attr='ar' if L=='ar' else 'en'; d='rtl' if L=='ar' else 'ltr'

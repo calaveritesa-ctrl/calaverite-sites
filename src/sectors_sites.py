@@ -4,11 +4,11 @@ from data import SECTORS
 # each service: (title, description, [deliverables])
 EXTRA={
  'retail':dict(style='luxe',
-   tag=("Brands built with intent. Operated with precision.","علامات تُبنى بقصد، وتُدار بدقة."),
+   tag=("Brands built with intent. Operated with precision.","علامات تُبنى بعناية، وتُدار بدقة."),
    words=("We build brands people return to — and run every part of the journey ourselves, from the product to the customer's door.","نبني علامات يعود إليها العملاء، وندير كل مراحل الرحلة بأنفسنا، من المنتج حتى باب العميل."),
    about=("CALAVERITE Retail & Commerce builds and operates consumer brands across product development, digital commerce, store operations and distribution. It owns and operates VÉRITÉ, a luxury fragrance house.","تبني كالافيريت للتجزئة والتجارة العلامات الاستهلاكية وتشغّلها، من تطوير المنتج والتجارة الرقمية إلى تشغيل المتاجر والتوزيع، وتملك وتدير دار العطور الفاخرة VÉRITÉ."),
    services=[(("Brand development","تطوير العلامات التجارية"),("Brands with a clear promise, a consistent identity and a considered position in the market.","علامات بوعد واضح وهوية متسقة وتموضع مدروس في السوق."),[("Brand strategy and positioning","استراتيجية العلامة وتموضعها"),("Visual and verbal identity","الهوية البصرية واللفظية"),("Product and collection development","تطوير المنتجات والتشكيلات")]),
-     (("Store operations","تشغيل المتاجر"),("Disciplined daily operation, from order to customer experience.","تشغيل يومي منضبط، من الطلب إلى تجربة العميل."),[("Order and inventory management","إدارة الطلبات والمخزون"),("Customer service and after-sales","خدمة العملاء وما بعد البيع"),("Performance indicators and reporting","مؤشرات الأداء والتقارير")]),
+     (("Store operations","تشغيل المتاجر"),("Careful daily operation, from order to customer experience.","تشغيل يومي دقيق، من الطلب إلى تجربة العميل."),[("Order and inventory management","إدارة الطلبات والمخزون"),("Customer service and after-sales","خدمة العملاء وما بعد البيع"),("Performance indicators and reporting","مؤشرات الأداء والتقارير")]),
      (("Digital commerce","التجارة الرقمية"),("Online channels that convert, supported by data.","قنوات بيع إلكترونية فعّالة، مدعومة بالبيانات."),[("E-commerce stores and payments","المتاجر الإلكترونية وبوابات الدفع"),("Digital marketing and campaigns","التسويق الرقمي وإدارة الحملات"),("Sales and customer analytics","تحليل المبيعات وسلوك العملاء")]),
      (("Supply & distribution","التوريد والتوزيع"),("A reliable chain from source to customer.","سلسلة موثوقة من المصدر حتى العميل."),[("Sourcing and supplier management","التوريد وإدارة الموردين"),("Packaging and presentation","التعبئة والتغليف"),("Fulfilment and delivery across the Kingdom","التجهيز والتوصيل في أنحاء المملكة")])],
    partners=[(("Brands","العلامات التجارية"),("Seeking an operating or distribution partner in the Kingdom.","الباحثة عن شريك تشغيل أو توزيع في المملكة.")),(("Manufacturers & suppliers","المصنّعون والموردون"),("Looking for a disciplined route to market.","الباحثون عن قناة منضبطة إلى السوق.")),(("Wholesale & distribution","الجملة والتوزيع"),("Retailers and distributors seeking curated products.","تجار التجزئة والموزعون الباحثون عن منتجات منتقاة."))]),
@@ -54,66 +54,46 @@ STEPS=[(("Identify & analyse","التحديد والتحليل"),("We screen eac
 PRIN=[(("Governance","الحوكمة"),("Clear authorities and independent accounts for every sector.","صلاحيات واضحة وحسابات مستقلة لكل قطاع.")),(("Compliance","الامتثال"),("We operate in full compliance with the regulations of the Kingdom.","نعمل بالتزام كامل بأنظمة المملكة.")),(("Long-term partnership","الشراكة طويلة الأمد"),("We choose partners carefully, and keep them.","نختار شركاءنا بعناية، ونحافظ عليهم."))]
 MODELS=[(("Strategic partnership","الشراكة الاستراتيجية"),("A long-term relationship built on shared objectives.","علاقة طويلة الأمد قائمة على أهداف مشتركة.")),(("Joint venture","المشروع المشترك"),("A dedicated vehicle for a specific opportunity.","كيان مخصص لفرصة محددة.")),(("Project engagement","التعاقد على مشروع"),("A defined scope, timeline and deliverables.","نطاق وجدول زمني ومخرجات محددة."))]
 def build_one(S):
+    """موقع التجزئة على نظام التصميم 2026-12 (اتساق الهوية ومراجعة الصور فقط؛ متجر فيريت خارج النطاق)."""
+    import ds
     X=EXTRA[S['key']]
-    SITE=dict(S); SITE['images']=[S['img']]
-    def nav():
-        n=[('index.html',t('Home','الرئيسية')),('about.html',t('About the sector','عن القطاع')),('services.html',t('Services','الخدمات'))]
-        if S['key']=='retail': n.append(('brands.html',t('Our brands','علاماتنا')))
-        return n+[('approach.html',t('Our approach','منهجيتنا')),('contact.html',t('Contact','تواصل'))]
-    pages=['index.html','about.html','services.html','approach.html','contact.html']+(['brands.html'] if S['key']=='retail' else [])
+    SITE=dict(S); SITE['images']=['retail-1440.webp','retail-800.webp']
+    SITE.update(brand=('Retail & Commerce','للتجزئة والتجارة'),brand_full=('Calaverite Retail & Commerce','كالافيريت للتجزئة والتجارة'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),body_class='',
+                redirects='/approach /about 301\n/en/approach /en/about 301\n/approach.html /about 301\n')
+    def nav(): return [('about.html',t('About the sector','عن القطاع')),('services.html',t('Services','الخدمات')),('brands.html',t('Our brands','علاماتنا')),('contact.html',t('Contact','تواصل'))]
+    pages=['index.html','about.html','services.html','brands.html','contact.html']
+    def P(fname,title,desc,active,body): ds.page2(SITE,fname,title,desc,active,body,nav(),cta=(core.clean('contact.html'),t('Contact us','تواصل معنا')))
     for lang in ('ar','en'):
         core.L=lang
-        img=('img/' if lang=='ar' else '../img/')+S['img']
-        SITE['legal_links']=[(core.HOLD+('' if lang=='ar' else 'en/')+'privacy',t('Privacy','الخصوصية'))]
-        SITE['body_class']='st-'+X['style']
+        SITE['legal_links']=[(core.HOLD+('' if lang=='ar' else 'en/')+'privacy',t('Privacy notice','إشعار الخصوصية'))]
         H=('index.html',t('Home','الرئيسية'))
-        name=t(*S['name'])
-        AR={'retail':'كالافيريت للتجزئة والتجارة','realestate':'كالافيريت العقارية','construction':'كالافيريت للإنشاءات','events':'كالافيريت للفعاليات والتجارب','culture':'كالافيريت للثقافة والصناعات الإبداعية'}
-        full=t('CALAVERITE '+S['name'][0],AR[S['key']])
-        go=f'<span class="go" aria-hidden="true">{t("→","←")}</span>'
-        note=f'<p class="note" style="margin-top:26px;font-size:15px;color:var(--ink2)">{t(*X["note"])}</p>' if X.get('note') else ''
-        cta=f'''<section class="band dark"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Work with us","اعمل معنا")}</p><h2>{t("Let us explore it together.","لنستكشفها معًا.")}</h2><p class="sub">{t("We welcome partnership and project opportunities in this sector." if S['key']!='retail' else "For brand partnerships, wholesale and supply.","نرحّب بفرص الشراكة والمشاريع في هذا القطاع." if S['key']!='retail' else "للشراكات بين العلامات، والبيع بالجملة، والتوريد.")}</p></div><div class="btn-row" style="align-self:center;justify-content:flex-end"><a class="btn btn--light" href="contact.html">{t("Contact us","تواصل معنا")}</a><a class="btn btn--ghost" href="services.html">{t("Our services","خدماتنا")}</a></div></div></section>'''
-        brand_card=f'''<section class="band tint"><div class="wrap split"><div><p class="eyebrow">{t("Owned brand","علامة مملوكة")}</p><h2>VÉRITÉ</h2><p class="sub">{t("A luxury fragrance house crafting refined, contemporary scents for a discerning clientele.","دار عطور فاخرة تصنع روائح راقية ومعاصرة لعملاء ذوي ذوق رفيع.")}</p><div class="btn-row" style="margin-top:26px"><a class="btn btn--ac" href="https://verite-sa.com" target="_blank" rel="noopener">{t("Visit the store","زيارة المتجر")} ↗</a></div></div><div class="card" style="text-align:center;padding:64px 32px"><div class="maison">VÉRITÉ</div><p style="margin-top:18px">verite-sa.com</p></div></div></section>'''
-        body=f'''<section class="cine"><div class="bg" style="background-image:url({img})"></div><div class="in-wrap">
-<p class="eyebrow">{t(*S['k'])}</p><h1 class="cine-letters">{name}</h1><p class="tag">{t(*X['tag'])}</p>
-<div class="btn-row"><a class="btn btn--ac" href="services.html">{t("Our services","خدماتنا")}</a><a class="btn btn--line" href="contact.html">{t("Contact us","تواصل معنا")}</a></div>
-</div><span class="scroll-hint" aria-hidden="true"></span></section>
-<section class="black"><div class="wrap"><p class="words">{t(*X['words'])}</p></div></section>
-<section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Services","الخدمات")}</p><h2>{t("What we do.","ما نقدمه.")}</h2><p class="sub">{t(*S['desc'])}</p></div>
-{"".join(f'<a class="linkrow" href="services.html#s{i}"><div><p class="eyebrow" style="margin:0 0 4px">{i:02d}</p><h3>{t(*a)}</h3><p>{t(*d)}</p></div>{go}</a>' for i,(a,d,_) in enumerate(X["services"],1))}{note}</div></section>
-{brand_card if S['key']=='retail' else ''}
-<section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Our approach","منهجيتنا")}</p><h2>{t("Disciplined from the first step.","منضبطون من الخطوة الأولى.")}</h2></div>
-<div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{t(*a)}</h3></div>' for i,(a,_) in enumerate(STEPS,1))}</div><a style="display:inline-block;margin-top:26px;font-weight:600;color:var(--ac);text-decoration:none" href="approach.html">{t("Read more about our approach","اعرف المزيد عن منهجيتنا")} ›</a></div></section>
-{cta}'''
-        page(SITE,'index.html',full,t(*S['desc']),'index.html',body,nav())
-        body=f'''{phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),name,t(*X['tag']))}
-<div class="zoomwrap"><div class="banner" style="background-image:url({img})"></div></div>
-<section class="band"><div class="wrap grid2"><div><p class="eyebrow">{t("Who we are","من نحن")}</p><h2>{t("One of CALAVERITE Holding's sectors.","أحد قطاعات كالافيريت القابضة.")}</h2></div><div><p class="sub" style="margin-top:0">{t(*X['about'])}</p><p class="sub">{t("Each CALAVERITE sector runs with a dedicated team and clear accountability, under the Group's governance and commercial registration.","يعمل كل قطاع في كالافيريت بفريق ومسؤوليات واضحة، ضمن إطار حوكمة المجموعة وسجلها التجاري.")}</p></div></div></section>
-<section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Who we work with","مع من نعمل")}</p><h2>{t("Our partners and clients.","شركاؤنا وعملاؤنا.")}</h2></div>
-<div class="pillars">{"".join(f'<div><div class="n">0{i}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for i,(a,d) in enumerate(X["partners"],1))}</div></div></section>
-<section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Engagement models","نماذج التعاون")}</p><h2>{t("How we partner.","كيف نتشارك.")}</h2></div>
-<div class="grid3">{"".join(f'<div class="card"><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for a,d in MODELS)}</div></div></section>
-{cta}'''
-        page(SITE,'about.html',t('About the sector','عن القطاع')+' — '+full,t(*X['about']),'about.html',body,nav())
-        body=f'''{phero([H,(None,t("Services","الخدمات"))],t("Services","الخدمات"),t("Our capabilities.","قدراتنا."),t(*S['desc']))}
-<section class="band" style="padding-top:10px"><div class="wrap">{"".join(f'<div class="svc" id="s{i}"><div><div class="n">{i:02d}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div><div><div class="lbl">{t("What we deliver","ما نقدمه")}</div><ul>{"".join(f"<li>{t(*x)}</li>" for x in xs)}</ul></div></div>' for i,(a,d,xs) in enumerate(X["services"],1))}{note}</div></section>
-{cta}'''
-        page(SITE,'services.html',t('Services','الخدمات')+' — '+full,t(*S['desc']),'services.html',body,nav())
-        body=f'''{phero([H,(None,t("Our approach","منهجيتنا"))],t("Our approach","منهجيتنا"),t("One methodology across the Group.","منهجية واحدة على مستوى المجموعة."),t("Every opportunity follows the same disciplined sequence, from identification to long-term value management.","تمر كل فرصة بالتسلسل المنضبط نفسه، من تحديدها حتى إدارة قيمتها على المدى الطويل."))}
-<section class="band soft"><div class="wrap"><div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for i,(a,d) in enumerate(STEPS,1))}</div></div></section>
-<section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Principles","المبادئ")}</p><h2>{t("What we hold ourselves to.","ما نلتزم به.")}</h2></div>
-<div class="pillars">{"".join(f'<div><div class="n">0{i}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for i,(a,d) in enumerate(PRIN,1))}</div></div></section>
-{cta}'''
-        page(SITE,'approach.html',t('Our approach','منهجيتنا')+' — '+full,t('One disciplined methodology across the Group.','منهجية منضبطة واحدة على مستوى المجموعة.'),'approach.html',body,nav())
-        if S['key']=='retail':
-            body=f'''{phero([H,(None,t("Our brands","علاماتنا"))],t("Our brands","علاماتنا"),t("Brands we own and operate.","علامات نملكها وندير تشغيلها."))}{brand_card}{cta}'''
-            page(SITE,'brands.html',t('Our brands','علاماتنا')+' — '+full,t('VÉRITÉ, a luxury fragrance house.','VÉRITÉ، دار عطور فاخرة.'),'brands.html',body,nav())
-        body=f'''{phero([H,(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Let us talk.","لنتحدث."),t("For partnership, project and business enquiries.","لاستفسارات الشراكة والمشاريع والأعمال."))}
-<section class="band" style="padding-top:10px"><div class="wrap split"><div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b><a href="mailto:{S['mail']}" style="text-decoration:none">{S['mail']}</a></b></div><div><span>{t("Head office","المقر الرئيسي")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div><div><span>{t("Response time","مدة الرد")}</span><b>{t("Within two business days","خلال يومي عمل")}</b></div></div>
-{zoho_form(sector=S['key'])}</div></section>'''
-        page(SITE,'contact.html',t('Contact','تواصل')+' — '+full,t('Contact us.','تواصل معنا.'),'contact.html',body,nav())
-    finish(SITE,pages)
+        full=t('Calaverite Retail & Commerce','كالافيريت للتجزئة والتجارة')
+        tag=t("Brands built with care. Operated with precision.","علامات تُبنى بعناية، وتُدار بدقة.")
+        about=t("Calaverite Retail & Commerce builds and operates consumer brands across product development, digital commerce and distribution.","تبني كالافيريت للتجزئة والتجارة العلامات الاستهلاكية وتشغّلها، من تطوير المنتج إلى التجارة الرقمية والتوزيع.")
+        alt=t("VÉRITÉ fragrance set in its presentation box","مجموعة عطور VÉRITÉ في علبة العرض")
+        pic=f'<picture><source type="image/webp" srcset="/img/retail-800.webp 800w, /img/retail-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw"><img src="/img/retail-1440.webp" width="1440" height="812" alt="{alt}" decoding="async" style="width:100%;height:auto;border-radius:6px"></picture>'
+        verite=f'<p class="sub">{t("Its brands include","ومن علاماتها")} <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a></p>'
+        svc="".join(f'<div class="svc" id="s{i}"><div><div class="n">{i:02d}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div><div><ul>{"".join(f"<li>{t(*x)}</li>" for x in xs)}</ul></div></div>' for i,(a,d,xs) in enumerate(X["services"],1))
+        req=(f'<section class="blk" id="request" style="background:var(--soft)"><div class="wrap split" style="align-items:start"><div><h2>{t("Partnerships, wholesale and supply","الشراكات والجملة والتوريد")}</h2><p class="sub">{t("Include the following in your request, and we reply within two business days.","اذكر في طلبك ما يلي، ونرد خلال يومي عمل.")}</p>'
+             f'<ul class="need"><li>{t("Request type: brand partnership, wholesale or supply","نوع الطلب: شراكة علامة، أو جملة، أو توريد")}</li><li>{t("Products and expected quantities","المنتجات والكميات المتوقعة")}</li><li>{t("City and sales channel","المدينة وقناة البيع")}</li></ul>'
+             f'<p class="fine">{t("Email","البريد")}: <!--email_off--><a href="mailto:{S["mail"]}">{S["mail"]}</a><!--/email_off--></p></div>{zoho_form(sector=S["key"])}</div></section>')
+        body=(f'<section class="hero"><div class="wrap split2"><div><p class="kicker">{t("A sector of Calaverite Holding","أحد قطاعات كالافيريت القابضة")}</p><h1 class="lm">{t(*S["name"])}</h1><p class="lead">{tag} {about}</p>'
+              f'<div class="ctas"><a class="btn btn--ac" href="#request">{t("Partnerships and wholesale","الشراكات والجملة")}</a><a class="btn btn--ghost2" href="{core.clean("services.html")}">{t("Our services","خدماتنا")}</a></div>{verite}</div><div>{pic}</div></div></section>'
+              f'<section class="blk" style="padding-top:var(--s5)"><div class="wrap"><div class="sh"><h2>{t("What we do","ما نقدمه")}</h2><p>{t(*S["desc"])}</p></div>{svc}</div></section>{req}')
+        P('index.html',full,about,'index.html',body)
+        body=(phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),t(*S['name']),tag)+
+              f'<section class="blk" style="padding-top:0"><div class="wrap split2" style="align-items:start"><div><p class="sub" style="margin-top:0">{about}</p>{verite}<p class="sub">{t("The sector works under the governance and commercial registration of Calaverite Holding.","يعمل القطاع ضمن إطار حوكمة كالافيريت القابضة وسجلها التجاري.")}</p></div>'
+              f'<div class="gov3" style="grid-template-columns:1fr;gap:var(--s4)">{"".join(f"<div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>" for a,d in X["partners"])}</div></div></section>{req}')
+        P('about.html',t('About the sector','عن القطاع')+' — '+full,about,'about.html',body)
+        body=phero([H,(None,t("Services","الخدمات"))],t("Services","الخدمات"),t("What we do","ما نقدمه"),t(*S['desc']))+f'<section class="blk" style="padding-top:0"><div class="wrap">{svc}</div></section>{req}'
+        P('services.html',t('Services','الخدمات')+' — '+full,t(*S['desc']),'services.html',body)
+        body=phero([H,(None,t("Our brands","علاماتنا"))],t("Our brands","علاماتنا"),t("Brands we own and operate","علامات نملكها ونشغّلها"))+f'<section class="blk" style="padding-top:0"><div class="wrap split2"><div><h2 class="en" style="letter-spacing:.08em">VÉRITÉ</h2><p class="sub"><a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">verite-sa.com</a></p></div><div>{pic}</div></div></section>'
+        P('brands.html',t('Our brands','علاماتنا')+' — '+full,t('Brands owned and operated by Calaverite Retail & Commerce.','العلامات التي تملكها كالافيريت للتجزئة والتجارة وتشغّلها.'),'brands.html',body)
+        body=phero([H,(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Contact us","تواصل معنا"),t("For brand partnerships, wholesale and supply.","لشراكات العلامات والجملة والتوريد."))+req
+        P('contact.html',t('Contact','تواصل')+' — '+full,t('Contact Calaverite Retail & Commerce.','تواصل مع كالافيريت للتجزئة والتجارة.'),'contact.html',body)
+    ds.finish2(SITE,pages)
 def build():
+    # القطاعات الأربعة الناشئة صارت صفحات داخل القابضة (holding.sector_page) ونطاقاتها تحويلات 301 (holding.sector_redirects).
     for S in SECTORS:
-        if S['key'] in EXTRA: build_one(S)
+        if S['key']=='retail': build_one(S)
 if __name__=='__main__': build()
