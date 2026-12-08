@@ -422,6 +422,20 @@ def base_css():
     c = c[:c.index('/* design-20261207-1')]
     return c
 
+def notfound(site):
+    """صفحة 404 حقيقية لكل لغة (tech-20261208-site-fixes 2): نص فقط بهوية الموقع، روابط مطلقة، أقل من 30KB.
+    Cloudflare Pages يخدم أقرب 404.html بحالة 404 بدل الرئيسية بحالة 200 (soft-404)."""
+    for L in ('ar', 'en'):
+        core.L = L
+        links = ' · '.join(f'<a href="{core.clean(h)}">{t(*n)}</a>' for h, n in site['nf_links'])
+        html = f'''<!doctype html><html lang="{L}" dir="{'rtl' if L=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{t("Page not found","الصفحة غير موجودة")} — {t(*site['brand_full'])}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}
+.nf{{max-width:640px;padding:var(--s7) var(--gut)}}.nf .c{{font-size:15px;color:var(--muted);margin:0 0 var(--s2);font-feature-settings:"tnum"}}.nf h1{{font-size:40px;margin:0 0 var(--s2)}}.nf p{{color:var(--ink2);margin:0 0 var(--s4)}}.nf nav{{font-size:17px}}.nf nav a{{color:var(--ac);font-weight:500}}</style></head>
+<body><header class="hdr"><div class="wrap"><a class="brand" href="{core.clean('index.html')}" aria-label="{t(*site['brand_full'])}">{logo_svg()}<span class="bn">{t(*site['brand'])}</span></a><a class="lang2" href="{'/en/' if L=='ar' else '/'}" style="font-size:14px;text-decoration:none;color:var(--ink2)">{'English' if L=='ar' else 'العربية'}</a></div></header>
+<main class="wrap nf"><p class="c">404</p><h1>{t("Page not found","الصفحة غير موجودة")}</h1><p>{t("The link you followed is unavailable or has moved.","الرابط الذي فتحته غير متاح أو تغيّر عنوانه.")}</p><nav aria-label="{t("Links","روابط")}">{links}</nav></main>{beacon_tag()}</body></html>'''
+        d = os.path.join(core.OUT, site['key'], '' if L == 'ar' else 'en'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, '404.html'), 'w', encoding='utf-8').write(html)
+
 def finish2(site, pages, webp=()):
     root = os.path.join(core.OUT, site['key'])
     os.makedirs(root, exist_ok=True)
@@ -442,7 +456,9 @@ def finish2(site, pages, webp=()):
     open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
     open(os.path.join(root, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /ev/\nSitemap: {site["url"]}sitemap.xml\n')
     event_pages(root)
-    open(os.path.join(root, '_headers'), 'w').write('/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n')
+    # ترويسات الأمان (tech-20261208-site-fixes 3)؛ HSTS لاحقًا من إعدادات Cloudflare
+    open(os.path.join(root, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n')
+    if site.get('nf_links'): notfound(site)
     if site.get('redirects'): open(os.path.join(root, '_redirects'), 'w').write(site['redirects'])
 
 # ---------- code-generated visuals (no stock photography) ----------
@@ -503,6 +519,27 @@ def facade_svg(aria, w=480, h=600, ink='#1d1d1f'):
             o.append(f'<polygon points="{wx},{wy} {wx+76},{wy} {wx+64},{wy+12} {wx+12},{wy+12}" fill="#000" fill-opacity=".35"/>')
             o.append(f'<rect x="{wx-10}" y="{wy+72+4}" width="96" height="8" fill="#ededef" stroke="#a9a9ae"/>')
     o.append(f'<rect x="{w*0.72:.0f}" y="0" width="{w*0.28:.0f}" height="{h}" fill="url(#fsh)"/></svg>')
+    return ''.join(o)
+
+def logo_pattern_svg(aria, w=480, h=600, uid='lp'):
+    """نقش مشتق من الشعار (site-20261208-sultan-urgent 2أ): الكلمة الشعارية مكررة في مداميك متناوبة بلون خافت،
+    ومدماك واحد بالحبر الكامل — بلا صور مخزون، مولّد بالكود من مسار الشعار نفسه (يُعرَّف مرة واحدة ويُعاد استخدامه)."""
+    lw, lh = int(core.LW), int(core.LH)
+    sc = 0.62; rw = lw * sc; rh = lh * sc; gap = 30
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{aria}" preserveAspectRatio="xMidYMid slice"><defs><symbol id="{uid}" viewBox="0 0 {lw} {lh}"><path d="{core.LPATH}"/></symbol></defs>',
+         f'<rect width="{w}" height="{h}" fill="#f5f5f7"/>']
+    rows = int((h + gap) // (rh + gap)) + 1
+    hi = rows // 2
+    for r in range(rows):
+        y = 28 + r * (rh + gap)
+        off = (w - rw) / 2 if r == hi else -rw * (0.18 if r % 2 == 0 else 0.62)
+        x = off
+        while x < w:
+            fill = '#000' if r == hi and x == off else ('#d8d8dd' if r % 3 == 0 else '#e6e6ea')
+            o.append(f'<use href="#{uid}" x="{x:.1f}" y="{y:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="{fill}"/>')
+            x += rw + 36
+        o.append(f'<line x1="0" y1="{y + rh + gap/2:.1f}" x2="{w}" y2="{y + rh + gap/2:.1f}" stroke="#e3e3e7" stroke-width="1"/>')
+    o.append('</svg>')
     return ''.join(o)
 
 def motif_svg(kind, aria, ink='#1d1d1f', w=600, h=400):

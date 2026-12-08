@@ -6,6 +6,7 @@ SITE=dict(key='holding',url='https://calaverite.sa/',sub='HOLDING COMPANY',ac='#
   brand=('Calaverite Holding','كالافيريت القابضة'),brand_full=('Calaverite Holding Company','شركة كالافيريت القابضة'),mail='info@calaverite.sa',
   images=['sultan-aldalbahi.webp','sultan-aldalbahi.jpg'],
   legal_links=[('privacy.html',None)],
+  nf_links=[('index.html',('Home','الرئيسية')),('sectors.html',('Sectors','القطاعات'))],
   redirects='/advisory https://consulting.calaverite.sa/advisory 301\n/en/advisory https://consulting.calaverite.sa/en/advisory 301\n/advisory.html https://consulting.calaverite.sa/advisory 301\n/terms https://consulting.calaverite.sa/terms 301\n/en/terms https://consulting.calaverite.sa/en/terms 301\n/terms.html https://consulting.calaverite.sa/terms 301\n/governance.html /governance 301\n')
 def nav(): return [('about.html',t('About','من نحن')),('sectors.html',t('Sectors','القطاعات')),('governance.html',t('Governance','الحوكمة')),('leadership.html',t('Leadership','القيادة')),('contact.html',t('Contact','تواصل'))]
 def page(site,fname,title,desc,active,body,navl): ds.page2(site,fname,title,desc,active,body,navl)
@@ -42,7 +43,7 @@ def register(): return f'''<div class="register" aria-label="{t("Company details
 def contact_band(): return f'''<section class="contact2" id="contact"><div class="wrap"><div><h2>{t("Partnerships and investment","الشراكات والاستثمار")}</h2><p>{t("Investors, partners and institutions: send a short profile and the partnership topic.","للمستثمرين والشركاء والمؤسسات: أرسل نبذة عن جهتك وموضوع الشراكة.")}</p></div>
 <div><!--email_off--><a class="mail en" href="mailto:info@calaverite.sa">info@calaverite.sa</a><!--/email_off--></div></div></section>'''
 def index():
-    fac=ds.facade_svg(t("Illustration: a monochrome stone facade","رسم توضيحي: واجهة حجرية أحادية اللون"))
+    fac=ds.logo_pattern_svg(t("Pattern derived from the Calaverite logo","نقش مشتق من شعار كالافيريت"))
     body=f'''<section class="hero" style="padding-bottom:0"><div class="wrap"><div class="split75">
 <div><p class="kicker">{t("Calaverite Holding Company, Riyadh","شركة كالافيريت القابضة، الرياض")}</p>
 <h1 class="lm" style="font-size:clamp(38px,6vw,76px);line-height:1.18">{t("Independent sectors.<br>One standard.","قطاعات مستقلة،<br>بمعيار واحد.")}</h1>
@@ -54,15 +55,13 @@ def index():
 <section class="blk" id="governance" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("How we run the group","كيف ندير المجموعة")}</h2><p>{t("Every sector works to its own plan and indicators; every decision follows written authorities.","كل قطاع يعمل بخطته ومؤشراته، وكل قرار يمر بصلاحيات مكتوبة.")}</p></div>{gov3()}
 <p style="margin-top:var(--s5)"><a class="tlink" style="color:#000" href="{core.clean('governance.html')}">{t("Read the governance framework","اقرأ إطار الحوكمة")}</a></p></div></section>
 {cons_band()}
-<section class="blk" id="leadership"><div class="wrap lgrid"><picture><source type="image/webp" srcset="{img('sultan-aldalbahi.webp')}"><img src="{img('sultan-aldalbahi.jpg')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy" decoding="async"></picture>
-<div><p class="role">{t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</p><p class="name">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
-<p style="margin:0 0 var(--s3);display:flex;gap:14px;align-items:baseline"><b style="font-size:40px;font-weight:600;line-height:1" class="num">{t("12+","+12")}</b><span style="color:var(--ink2)">{t("years of executive experience, since 2014","عامًا من الخبرة التنفيذية، منذ 2014")}</span></p>
-<a class="tlink" style="color:#000" href="{core.clean('leadership.html')}">{t("Full biography and memberships","السيرة الكاملة والعضويات")}</a></div></div></section>
+<section class="blk" id="leadership"><div class="wrap"><p class="role" style="font-size:16px;color:var(--muted);margin:0 0 8px">{t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</p><p class="name" style="font-size:34px;font-weight:600;margin:0 0 var(--s3)">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
+<a class="tlink" style="color:#000" href="{core.clean('leadership.html')}">{t("Leadership","القيادة")}</a></div></section>
 {contact_band()}'''
     page(SITE,'index.html',t('Calaverite Holding','كالافيريت القابضة'),t('Calaverite Holding is a Riyadh-based Saudi group with sectors in consulting, retail, real estate, events, culture and construction.','كالافيريت القابضة مجموعة سعودية في الرياض تدير قطاعات الاستشارات والتجزئة والعقار والفعاليات والثقافة والإنشاءات.'),None,body,nav())
 def about():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('About','من نحن'))],t("About","من نحن"),t("A Saudi group of specialised sectors.","مجموعة سعودية من القطاعات المتخصصة."),t("Riyadh, Kingdom of Saudi Arabia","الرياض، المملكة العربية السعودية"))}
-<section class="blk" style="padding-top:0"><div class="wrap split57"><figure class="art" style="aspect-ratio:4/5">{ds.facade_svg(t("Illustration: a monochrome stone facade","رسم توضيحي: واجهة حجرية أحادية اللون"))}</figure>
+<section class="blk" style="padding-top:0"><div class="wrap split57"><figure class="art" style="aspect-ratio:4/5">{ds.logo_pattern_svg(t("Pattern derived from the Calaverite logo","نقش مشتق من شعار كالافيريت"))}</figure>
 <div><p class="sub" style="margin-top:0">{t("Calaverite Holding is a Saudi group headquartered in Riyadh. It builds specialised sectors, each run independently to high professional standards: management consulting, retail and brands, real estate, events and experiences, culture and creative industries, and construction.","كالافيريت القابضة مجموعة سعودية مقرها الرياض، تبني قطاعات متخصصة تعمل كل منها باستقلالية وبمعايير مهنية عالية: الاستشارات الإدارية، والتجزئة والعلامات، والعقار، والفعاليات والتجارب، والثقافة والصناعات الإبداعية، والإنشاءات.")}</p>
 <p class="sub">{t("Each sector works to its own plan and indicators, under one management and one governance framework.","يعمل كل قطاع بخطته ومؤشراته، تحت إدارة واحدة وإطار حوكمة واحد.")}</p></div></div></section>
 <section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Our sectors","قطاعات المجموعة")}</h2></div>{sector_index()}</div></section>
@@ -77,11 +76,11 @@ def governance():
 <section class="blk"><div class="wrap"><div class="sh"><h2>{t("How we assess opportunities","كيف نقيّم الفرص")}</h2><p>{t("Five steps, from first screening to regular review.","خمس خطوات، من الفحص الأول حتى المراجعة الدورية.")}</p></div>
 <div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(steps,1))}</div></div></section>
 {contact_band()}'''
-    page(SITE,'governance.html',t('Governance — Calaverite Holding','الحوكمة — كالافيريت القابضة'),t('The governance framework of Calaverite Holding: written charter, authority matrix, segregation of duties and conflict-of-interest policy.','إطار حوكمة كالافيريت القابضة: ميثاق مكتوب، ومصفوفة صلاحيات، وفصل بين المهام، وسياسة لتعارض المصالح.'),'governance.html',body,nav())
+    page(SITE,'governance.html',t('Governance — Calaverite Holding','الحوكمة — كالافيريت القابضة'),t('The governance framework of Calaverite Holding: a written charter, a delegation-of-authority matrix, segregation of duties and a conflict-of-interest policy, with a five-step method for assessing every opportunity.','إطار حوكمة كالافيريت القابضة: ميثاق مكتوب، ومصفوفة صلاحيات، وفصل بين المهام، وسياسة لتعارض المصالح، ومنهجية من خمس خطوات لتقييم كل فرصة.'),'governance.html',body,nav())
 def sectors():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Sectors','القطاعات'))],t("Sectors","القطاعات"),t("Our sectors","قطاعات المجموعة"),t("Six sectors, each with its own remit and request route, under one management and one governance framework.","ستة قطاعات، لكل قطاع نطاقه ومسار طلباته، تحت إدارة واحدة وإطار حوكمة واحد."))}
 <section class="blk" style="padding-top:0"><div class="wrap">{sector_index()}</div></section>{cons_band()}'''
-    page(SITE,'sectors.html',t('Sectors — Calaverite Holding','القطاعات — كالافيريت القابضة'),t('The six sectors of Calaverite Holding.','قطاعات كالافيريت القابضة الستة.'),'sectors.html',body,nav())
+    page(SITE,'sectors.html',t('Sectors — Calaverite Holding','القطاعات — كالافيريت القابضة'),t('The six sectors of Calaverite Holding: management consulting, retail and commerce, real estate, construction, events and experiences, and culture and creative industries — each with its own remit and request route under one governance framework.','قطاعات كالافيريت القابضة الستة: الاستشارات الإدارية، والتجزئة والتجارة، والعقار، والإنشاءات، والفعاليات والتجارب، والثقافة والصناعات الإبداعية؛ لكل قطاع نطاقه ومسار طلباته تحت إطار حوكمة واحد.'),'sectors.html',body,nav())
 def leadership():
     # المرحلة 0: الأسماء العربية المعتمدة للشركات السابقة (content-20261205 بند 4)، «سابقة» للعضويات المنتهية، بلا سنة تأسيس لكالافيريت، وبلا سطر «3 مليارات».
     tl=[(t("Present","حاليًا"),t("Calaverite Holding","كالافيريت القابضة"),t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")),
@@ -100,7 +99,7 @@ def leadership():
 {"".join(f'<p style="color:var(--ink2)">{p}</p>' for p in paras)}
 <h2 style="font-size:22px;margin:var(--s5) 0 var(--s2)">{t("Career record","السجل المهني")}</h2><ol class="recl">{"".join(f'<li><span>{a}</span><div><b style="font-weight:600">{b}</b><br><span style="color:var(--ink2)">{c}</span></div></li>' for a,b,c in tl)}</ol>
 <h2 style="font-size:22px;margin:var(--s5) 0 var(--s2)">{t("Memberships","العضويات")}</h2><ul class="need">{"".join(f"<li>{m}</li>" for m in mem)}</ul></div></div></section>'''
-    page(SITE,'leadership.html',t('Leadership — Calaverite Holding','القيادة — كالافيريت القابضة'),t('Leadership of Calaverite Holding.','قيادة كالافيريت القابضة.'),'leadership.html',body,nav())
+    page(SITE,'leadership.html',t('Leadership — Calaverite Holding','القيادة — كالافيريت القابضة'),t('Leadership of Calaverite Holding: the Founding Partner and Chief Executive Officer, with his career record since 2014 and current and former memberships.','قيادة كالافيريت القابضة: الشريك المؤسس والرئيس التنفيذي، وسجله المهني منذ 2014، وعضوياته القائمة والسابقة.'),'leadership.html',body,nav())
 def contact():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Contact','تواصل'))],t("Contact","تواصل"),t("Contact us.","تواصل معنا."),t("For partnership, investment and business development enquiries.","لاستفسارات الشراكة والاستثمار وتطوير الأعمال."))}
 <section class="blk" style="padding-top:0"><div class="wrap split">
@@ -197,7 +196,7 @@ def sector_page(S):
     X=SP[S['key']]; name=t(*S['name'])
     vis=ds.motif_svg(X['motif'],t(f"Illustration for {S['name'][0]}",f"رسم توضيحي لقطاع {S['name'][1]}"))
     note=f'<p class="fine" style="margin-top:var(--s4)">{t(*X["note"])}</p>' if X.get('note') else ''
-    body=f'''<section class="hero"><div class="wrap">{core.crumbs([('index.html',t('Home','الرئيسية')),('sectors.html',t('Sectors','القطاعات')),(None,name)])}<div class="split75" style="align-items:center">
+    body=f'''<section class="hero"><div class="wrap">{core.crumbs([(core.clean('index.html'),t('Home','الرئيسية')),(core.clean('sectors.html'),t('Sectors','القطاعات')),(None,name)])}<div class="split75" style="align-items:center">
 <div><p class="kicker">{t("A sector of Calaverite Holding","أحد قطاعات كالافيريت القابضة")}</p><h1 class="lm">{name}</h1><p class="lead">{t(*X['lead'])}</p>
 <div class="ctas"><a class="btn btn--ac" href="#request">{t(*X['act'])}</a></div></div>
 <figure class="art" style="aspect-ratio:3/2">{vis}</figure></div></div></section>
@@ -208,7 +207,7 @@ def sector_page(S):
 {zoho_form(sector=S['slug'])}</div></section>
 {cons_band()}'''
     full={'realestate':t('Calaverite Real Estate','كالافيريت العقارية'),'construction':t('Calaverite Construction','كالافيريت للإنشاءات'),'events':t('Calaverite Events & Experiences','كالافيريت للفعاليات والتجارب'),'culture':t('Calaverite Culture & Creative Industries','كالافيريت للثقافة والصناعات الإبداعية')}[S['key']]
-    page(SITE,'sectors/'+S['slug']+'.html',full+t(' — Calaverite Holding',' — كالافيريت القابضة'),t(*X['lead']),'sectors.html',body,nav())
+    page(SITE,'sectors/'+S['slug']+'.html',full+t(' — Calaverite Holding',' — كالافيريت القابضة'),full+t(', a sector of Calaverite Holding. ','، أحد قطاعات كالافيريت القابضة. ')+t(*X['lead'])+' '+t('Who we work with: ','مع من نعمل: ')+t(*X['who']),'sectors.html',body,nav())
 def sector_redirects():
     """ملفات _redirects لمشاريع Cloudflare Pages الأربعة: كل مسار في النطاق الفرعي يتحول 301 إلى صفحة القطاع في القابضة."""
     import os

@@ -3,6 +3,7 @@ from core import t, logo, page, finish, md, money, phero, zoho_form
 from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
 SITE=dict(S); SITE['images']=[]; SITE['body_class']='st-advisory'
+SITE['nf_links']=[('index.html',('Home','الرئيسية')),('services.html',('Services','الخدمات')),('index.html#book',('Book a session','احجز جلسة'))]
 SITE.update(brand=('Management Consulting','للاستشارات الإدارية'),brand_full=('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),mail='consulting@calaverite.sa')
 MAIL='consulting@calaverite.sa'
 def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
