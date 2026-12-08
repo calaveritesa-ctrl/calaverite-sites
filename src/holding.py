@@ -34,7 +34,7 @@ def index():
 <div class="stat"><b data-count="12" data-pre="{t('','+')}" data-suf="{t('+','')}">{t("12+","+12")}</b><span>{t("Years of leadership experience in founding and growing companies","عامًا من الخبرة القيادية في تأسيس الشركات وتنميتها")}</span><small style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted)">{t('Since 2014 — see the career record on the <a href="leadership.html">Leadership</a> page.','منذ 2014، وفق السيرة المهنية في صفحة <a href="leadership.html">القيادة</a>.')}</small></div>
 </div></div></section>
 <section class="band cta"><div class="wrap"><p class="eyebrow" style="color:var(--muted)">{t("Contact","تواصل")}</p><h2>{t("Partnership and investment enquiries","استفسارات الشراكة والاستثمار")}</h2><p class="sub">{t("We welcome conversations with investors, partners and institutions that share our long-term view.","نرحّب بالحوار مع المستثمرين والشركاء والمؤسسات التي تشاركنا الرؤية طويلة الأمد.")}</p><div class="btn-row"><a class="btn btn--ac" href="contact.html">{t("Contact us","تواصل معنا")}</a></div></div></section>'''
-    page(SITE,'index.html',t('CALAVERITE — Saudi Diversified Holding Company','كالافيريت — شركة قابضة سعودية متنوعة'),t('CALAVERITE is a Saudi diversified holding company based in Riyadh.','كالافيريت شركة قابضة سعودية متنوعة مقرها الرياض.'),None,body,nav())
+    page(SITE,'index.html',t('CALAVERITE Holding Company — Saudi holding group, Riyadh','شركة كالافيريت القابضة — مجموعة سعودية قابضة في الرياض'),t('CALAVERITE Holding Company (شركة كالافيريت القابضة) is a Saudi diversified holding group based in Riyadh, operating through its own sectors.','شركة كالافيريت القابضة (CALAVERITE Holding) مجموعة سعودية قابضة متنوعة مقرها الرياض، تعمل عبر قطاعاتها.'),None,body,nav())
 GMAP_CSS="""<style>
 .gmap{margin:44px 0 0;display:flex;flex-direction:column;align-items:center}
 .gm-top{background:#1d1d1f;color:#fff;border-radius:18px;padding:20px 34px 16px;text-align:center;box-shadow:0 24px 50px -30px rgba(0,0,0,.55);position:relative;z-index:1}
@@ -90,7 +90,7 @@ def governance():
 def sectors():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Sectors','القطاعات'))],t("Our sectors","قطاعاتنا"),t("Six sectors. One standard.","ستة قطاعات، ومعيار واحد."),t("Each sector operates as an independent business unit with its own leadership and website.","يعمل كل قطاع وحدةَ أعمال مستقلة بقيادتها وموقعها."))}
 <section class="band" style="padding-top:0"><div class="wrap">{"".join(sector_block(s) for s in SECTORS)}</div></section>'''
-    page(SITE,'sectors.html',t('Sectors — CALAVERITE','القطاعات — كالافيريت'),t('CALAVERITE sectors.','قطاعات كالافيريت.'),'sectors.html',body,nav())
+    page(SITE,'sectors.html',t('CALAVERITE Holding sectors','قطاعات كالافيريت القابضة'),t('The sectors of CALAVERITE Holding Company, Riyadh.','قطاعات شركة كالافيريت القابضة في الرياض.'),'sectors.html',body,nav())
 def leadership():
     tl=[("2014 – 2016","Al-Nawafil for Contracting",t("Sales Manager — Prefabricated Housing Sector","مدير المبيعات — قطاع المباني الجاهزة"),t("Led sales operations and business development in the contracting sector.","قاد عمليات المبيعات وتطوير الأعمال في قطاع المقاولات.")),
         ("2016 – 2020","Adhob United Group",t("Co-Founder & Chief Executive Officer","شريك مؤسس ورئيس تنفيذي"),t("Oversaw business expansion and development operations.","أشرف على التوسع في الأعمال وعمليات التطوير.")),

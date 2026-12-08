@@ -85,7 +85,9 @@ def build_one(S):
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Our approach","منهجيتنا")}</p><h2>{t("Disciplined from the first step.","منضبطون من الخطوة الأولى.")}</h2></div>
 <div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{t(*a)}</h3></div>' for i,(a,_) in enumerate(STEPS,1))}</div><a style="display:inline-block;margin-top:26px;font-weight:600;color:var(--ac);text-decoration:none" href="approach.html">{t("Read more about our approach","اعرف المزيد عن منهجيتنا")} ›</a></div></section>
 {cta}'''
-        page(SITE,'index.html',full,t(*S['desc']),'index.html',body,nav())
+        KW={'construction':('construction project management, Riyadh','إدارة مشاريع الإنشاءات في الرياض')}  # mkt-20261207-keywords
+        ttl=full+(' — '+t(*KW[S['key']]) if S['key'] in KW else '')
+        page(SITE,'index.html',ttl,t(*S['desc']),'index.html',body,nav())
         body=f'''{phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),name,t(*X['tag']))}
 <div class="zoomwrap"><div class="banner" style="background-image:url({img})"></div></div>
 <section class="band"><div class="wrap grid2"><div><p class="eyebrow">{t("Who we are","من نحن")}</p><h2>{t("One of CALAVERITE Holding's sectors.","أحد قطاعات كالافيريت القابضة.")}</h2></div><div><p class="sub" style="margin-top:0">{t(*X['about'])}</p><p class="sub">{t("Each CALAVERITE sector runs with a dedicated team and clear accountability, under the Group's governance and commercial registration.","يعمل كل قطاع في كالافيريت بفريق ومسؤوليات واضحة، ضمن إطار حوكمة المجموعة وسجلها التجاري.")}</p></div></div></section>
