@@ -60,9 +60,11 @@ def build_one(S):
     SITE=dict(S); SITE['images']=['retail-1440.webp','retail-800.webp','retail.jpg']
     SITE.update(brand=('Retail & Commerce','للتجزئة والتجارة'),brand_full=('Calaverite Retail & Commerce','كالافيريت للتجزئة والتجارة'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),body_class='',
                 redirects='/approach /about 301\n/en/approach /en/about 301\n/approach.html /about 301\n')
+    SITE['nf_links']=[('index.html',('Home','الرئيسية')),('about.html',('Sector','القطاع'))]
     def nav(): return [('about.html',t('About the sector','عن القطاع')),('services.html',t('Services','الخدمات')),('brands.html',t('Our brands','علاماتنا')),('contact.html',t('Contact','تواصل'))]
     pages=['index.html','about.html','services.html','brands.html','contact.html']
-    def P(fname,title,desc,active,body): ds.page2(SITE,fname,title,desc,active,body,nav(),cta=(core.clean('contact.html'),t('Contact us','تواصل معنا')))
+    RCSS='<style>.rtypes{display:grid;gap:10px;margin:0 0 var(--s3)}.rtype{display:block;border:1px solid var(--line2);border-inline-start:3px solid var(--ac);border-radius:6px;padding:14px 18px;text-decoration:none;color:var(--ink);background:#fff}.rtype:hover{background:var(--acs)}.rtype b{display:block;font-weight:600;font-size:17px}.rtype span{display:block;font-size:15px;color:var(--ink2)}.wd4{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}.wd4 li{display:grid;grid-template-columns:260px 1fr;gap:var(--s3);padding:18px 0;border-bottom:1px solid var(--line2)}.wd4 b{font-weight:600;font-size:19px}.wd4 span{color:var(--ink2)}@media (max-width:640px){.wd4 li{grid-template-columns:1fr;gap:4px}.zf-wrap iframe{height:1120px;min-height:1120px!important}}</style>'
+    def P(fname,title,desc,active,body): ds.page2(SITE,fname,title,desc,active,body,nav(),cta=(core.clean('contact.html'),t('Contact us','تواصل معنا')),extra_head=RCSS)
     for lang in ('ar','en'):
         core.L=lang
         SITE['legal_links']=[(core.HOLD+('' if lang=='ar' else 'en/')+'privacy',t('Privacy notice','إشعار الخصوصية'))]
@@ -77,9 +79,13 @@ def build_one(S):
         req=(f'<section class="blk" id="request" style="background:var(--soft)"><div class="wrap split" style="align-items:start"><div><h2>{t("Partnerships, wholesale and supply","الشراكات والجملة والتوريد")}</h2><p class="sub">{t("Include the following in your request, and we reply within two business days.","اذكر في طلبك ما يلي، ونرد خلال يومي عمل.")}</p>'
              f'<ul class="need"><li>{t("Request type: brand partnership, wholesale or supply","نوع الطلب: شراكة علامة، أو جملة، أو توريد")}</li><li>{t("Products and expected quantities","المنتجات والكميات المتوقعة")}</li><li>{t("City and sales channel","المدينة وقناة البيع")}</li></ul>'
              f'<p class="fine">{t("Email","البريد")}: <!--email_off--><a href="mailto:{S["mail"]}">{S["mail"]}</a><!--/email_off--></p></div>{zoho_form(sector=S["key"])}</div></section>')
-        body=(f'<section class="hero"><div class="wrap split2"><div><p class="kicker">{t("A sector of Calaverite Holding","أحد قطاعات كالافيريت القابضة")}</p><h1 class="lm">{t(*S["name"])}</h1><p class="lead">{tag} {about}</p>'
-              f'<div class="ctas"><a class="btn btn--ac" href="#request">{t("Partnerships and wholesale","الشراكات والجملة")}</a><a class="btn btn--ghost2" href="{core.clean("services.html")}">{t("Our services","خدماتنا")}</a></div>{verite}</div><div>{pic}</div></div></section>'
-              f'<section class="blk" style="padding-top:var(--s5)"><div class="wrap"><div class="sh"><h2>{t("What we do","ما نقدمه")}</h2><p>{t(*S["desc"])}</p></div>{svc}</div></section>{req}')
+        # site-20261208-sultan-urgent 3: العنوان المعتمد وثلاثة أنواع طلب، و«ما نقدمه» في 4 أسطر بدل 12 بطاقة
+        rtypes=[(("Brand partnership","شراكة علامة"),X["partners"][0][1]),(("Wholesale","جملة"),X["partners"][2][1]),(("Supply","توريد"),X["partners"][1][1])]
+        types=''.join(f'<a class="rtype" href="#request"><b>{t(*a)}</b><span>{t(*d)}</span></a>' for a,d in rtypes)
+        lines=''.join(f'<li><b>{t(*a)}</b><span>{t(*d)}</span></li>' for a,d,_ in X["services"])
+        body=(f'<section class="hero"><div class="wrap split2"><div><p class="kicker">{full} · {t("A sector of Calaverite Holding","أحد قطاعات كالافيريت القابضة")}</p><h1 class="lm" style="font-size:clamp(32px,4.4vw,52px)">{t("Consumer brands we build and operate — and supply and wholesale partnerships for retailers and companies","علامات استهلاكية نبنيها ونشغّلها — وشراكات توريد وجملة للمتاجر والشركات")}</h1>'
+              f'<p class="kicker" style="margin:var(--s3) 0 12px">{t("Choose your request type","اختر نوع طلبك")}</p><div class="rtypes">{types}</div>{verite}</div><div>{pic}</div></div></section>'
+              f'<section class="blk" style="padding-top:var(--s5)"><div class="wrap"><div class="sh"><h2>{t("What we do","ما نقدمه")}</h2></div><ul class="wd4">{lines}</ul><p style="margin-top:var(--s4)"><a class="tlink" href="{core.clean("services.html")}">{t("Our services","خدماتنا")}</a></p></div></section>{req}')
         P('index.html',full,about,'index.html',body)
         body=(phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),t(*S['name']),tag)+
               f'<section class="blk" style="padding-top:0"><div class="wrap split2" style="align-items:start"><div><p class="sub" style="margin-top:0">{about}</p>{verite}<p class="sub">{t("The sector works under the governance and commercial registration of Calaverite Holding.","يعمل القطاع ضمن إطار حوكمة كالافيريت القابضة وسجلها التجاري.")}</p></div>'
