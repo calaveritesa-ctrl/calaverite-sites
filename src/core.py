@@ -433,12 +433,14 @@ def footer(site,nav):
 <div class="foot-bottom"><span>© 2026 {t("CALAVERITE. All rights reserved.","كالافيريت. جميع الحقوق محفوظة.")}</span><span>{leg}</span><span>{t("Saudi Arabia","السعودية")}</span></div>
 </div></footer>'''
 ZOHO_FORM_URL="https://forms.zoho.com/sultancalav1/form/Untitled/formperma/wwh3JuNwXO-XubRnVViKw6kSsGOtlzAgW2nFTNuw7OY"
-def zoho_form(note=""):
-    """Shared Zoho contact form (approved by Sultan 5 Dec 2026). Submissions notify sultan@calaverite.sa."""
+def zoho_form(note="",sector=None):
+    """Shared Zoho contact form «نموذج التواصل — كالافيريت» (approved by Sultan 5 Dec 2026). Submissions notify sultan@calaverite.sa.
+    sector: يملأ الحقل المخفي sector في النموذج (اسم بديل sector) ليُعرف الموقع الذي جاء منه الطلب."""
+    url=ZOHO_FORM_URL+(f"?sector={sector}" if sector else "")
     title=t("Contact form — CALAVERITE","نموذج التواصل — كالافيريت")
     n=f'<p class="zf-note" style="color:var(--muted);font-size:14px;margin:0 0 12px">{note}</p>' if note else ''
-    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<iframe title="{title}" aria-label="{title}" src="{ZOHO_FORM_URL}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
-<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{ZOHO_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+    return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
+<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{url}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
 
 def ld_json(site):
     import json as _j
