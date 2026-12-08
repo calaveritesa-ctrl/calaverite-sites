@@ -7,8 +7,15 @@ from core import t
 
 FONT_DIR = os.path.join(core.SRC, 'fonts')
 FACES = json.load(open(os.path.join(FONT_DIR, 'faces.json')))
-# Cloudflare Web Analytics: ضع الرمز (token) هنا إن فُعّل يدويًا؛ إن فُعّل من مشروع Pages نفسه يُحقن تلقائيًا ولا حاجة له.
+# ===== القياس (site-20261208-sultan-urgent البند 1أ) =====
+# Cloudflare Web Analytics: الصق هنا قيمة "token" من Cloudflare ← Web Analytics ← Add a site ← (JS snippet: data-cf-beacon='{"token": "..."}')
+# ثم ادفع إلى main. فارغ = لا قياس ولا أحداث. عند تعبئته:
+#  • يُحمَّل beacon.min.js في كل صفحات المواقع المبنية بهذا النظام.
+#  • تُسجَّل أحداث النقر كصفحات افتراضية في اللوحة نفسها: /ev/book-click (نقر «اطلب الجلسة الأولى»)
+#    و/ev/form-open (ظهور نموذج الحجز للزائر). صفحات /ev/ لا تُفهرس (noindex + robots).
+#  • إن فُعّل Cloudflare Zaraz على النطاق تُرسل الأحداث نفسها أيضًا عبر zaraz.track.
 CF_BEACON_TOKEN = ''
+EVENTS = ('book-click', 'form-open')
 VER = '20261208ds'
 
 def font_css():
@@ -255,6 +262,40 @@ section.tintbg{background:var(--acs)}
  .register dd{overflow-wrap:normal;white-space:nowrap}
  .report svg.rd-d{display:none}.report svg.rd-m{display:block}
 }
+/* site-20261208-sultan-urgent: mobile booking bar, «what happens next», «prepare your session», form loaded state */
+.zf-wrap.ld .zf-load{display:none}
+.mbar{display:none}
+@media (max-width:760px){
+ .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35);transition:transform .25s ease,visibility .25s}
+ .mbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:4px;background:var(--ac);color:#fff;text-decoration:none;font-size:16px;font-weight:600;text-align:center}
+ .mbar.off{transform:translateY(120%);visibility:hidden}
+ body.has-mbar{padding-bottom:74px}
+}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+.nexth{font-size:15px;font-weight:600;margin:0 0 14px}
+.next4{list-style:none;margin:0 0 var(--s4);padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);counter-reset:n}
+.next4 li{counter-increment:n;border-top:2px solid var(--ac);padding-top:12px;font-size:16px;line-height:1.6;color:var(--ink2)}
+.next4 li::before{content:counter(n);display:block;font-size:14px;font-weight:600;color:var(--ac);font-feature-settings:"tnum";margin-bottom:4px}
+.bookv .nexth{color:#fff}
+.bookv .next4 li{border-top-color:rgba(255,255,255,.55);color:#dfe6ef}
+.bookv .next4 li::before{color:#fff}
+.prep{max-width:860px}
+.prep ol{list-style:none;margin:0;padding:0;counter-reset:p;border-top:1px solid var(--line2)}
+.prep li{counter-increment:p;padding:18px 0;border-bottom:1px solid var(--line2)}
+.prep label{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.prep label::before{content:counter(p) ". ";color:var(--ac);font-feature-settings:"tnum"}
+.prep textarea{width:100%;min-height:72px;border:1px solid var(--line2);border-radius:4px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+.prep textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.prep .ctas{margin-top:var(--s4)}
+.prep .perr{color:#b42318;font-size:15px;margin:12px 0 0}
+.prepbox{background:#fff;color:var(--ink);border:1px solid var(--line);border-inline-start:3px solid var(--ac);border-radius:var(--r);padding:20px 22px;margin:0 0 var(--s3)}
+.prepbox h3{font-size:18px;margin:0 0 6px}.prepbox p{margin:0 0 12px;font-size:15px;color:var(--ink2)}
+.prepbox pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.7;background:var(--soft);border-radius:4px;padding:12px 14px;margin:0 0 14px;max-height:240px;overflow:auto}
+.prepbox .ctas .btn{height:44px;font-size:15px}
+.prepbox .ctas .btn,.bookv .prepbox .btn{margin-top:0}.bookv .prepbox .btn--ac{background:var(--ac);color:#fff;border-color:var(--ac)}.bookv .prepbox .btn--ghost2{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+@media (max-width:1000px){.next4{grid-template-columns:1fr 1fr}}
+.split .next4{grid-template-columns:1fr 1fr}
+@media (max-width:640px){.next4,.split .next4{grid-template-columns:1fr;gap:14px}}
 """
 
 JS2 = r"""
@@ -263,6 +304,36 @@ document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('subm
  f.querySelectorAll('[name]').forEach(el=>{if(el.type==='checkbox')return;const lab=el.closest('label');const k=lab?lab.firstChild.textContent.trim():el.name;if(el.value)body+=k+': '+el.value+'\n';});
  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subj+(fd.get('name')?' — '+fd.get('name'):''))+'&body='+encodeURIComponent(body);}));
 document.querySelectorAll('.mm a').forEach(a=>a.addEventListener('click',()=>{const d=a.closest('details');if(d)d.open=false}));
+/* site-20261208-sultan-urgent: measurement, mobile booking bar, form loaded state, «prepare your session» */
+(function(){
+ var B=document.body,ON=B.getAttribute('data-ev')==='1';
+ function track(n,p){try{(window.__calEv=window.__calEv||[]).push([n,p||{},Date.now()]);
+  if(window.zaraz&&typeof window.zaraz.track==='function')window.zaraz.track(n.replace(/-/g,'_'),p||{});
+  if(!ON)return;var f=document.createElement('iframe');f.hidden=true;f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.title='ev';f.src='/ev/'+n;B.appendChild(f);setTimeout(function(){f.remove()},15000);}catch(e){}}
+ window.calTrack=track;
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#book"]');if(a)track('book-click',{src:a.getAttribute('data-src')||'link'});});
+ var book=document.getElementById('book'),form=book&&book.querySelector('.zf-wrap'),bar=document.querySelector('.mbar');
+ if(bar&&book)bar.querySelector('a').setAttribute('href','#book');
+ if('IntersectionObserver' in window){
+  var seen=false;
+  if(form)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;track('form-open',{})}})},{threshold:.2}).observe(form);
+  if(bar&&book)new IntersectionObserver(function(es){es.forEach(function(x){bar.classList.toggle('off',x.isIntersecting)})},{threshold:0}).observe(book);
+ }
+ document.querySelectorAll('.zf-wrap iframe').forEach(function(f){f.addEventListener('load',function(){var w=f.closest('.zf-wrap');if(w)w.classList.add('ld')})});
+ var pf=document.getElementById('prepf');
+ if(pf)pf.addEventListener('input',function(){var er=pf.querySelector('.perr');if(er)er.hidden=true});
+ if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var out=[];
+  pf.querySelectorAll('textarea').forEach(function(t,i){var v=t.value.trim();if(v)out.push((i+1)+'. '+t.getAttribute('data-q')+'\n'+v)});
+  var er=pf.querySelector('.perr');if(!out.length){if(er)er.hidden=false;return}
+  var txt=out.join('\n\n'),ok=false;try{sessionStorage.setItem('calPrep',txt);ok=sessionStorage.getItem('calPrep')===txt}catch(x){}
+  track('book-click',{src:'prep'});
+  if(ok)location.href=pf.getAttribute('action');else location.href='mailto:'+pf.getAttribute('data-mail')+'?subject='+encodeURIComponent(pf.getAttribute('data-subject'))+'&body='+encodeURIComponent(txt);});
+ var pb=document.querySelector('.prepbox'),saved=null;try{saved=sessionStorage.getItem('calPrep')}catch(x){}
+ if(pb&&saved){pb.hidden=false;pb.querySelector('pre').textContent=saved;
+  var m=pb.querySelector('a[data-mail]');if(m)m.href='mailto:'+m.getAttribute('data-mail')+'?subject='+encodeURIComponent(m.getAttribute('data-subject'))+'&body='+encodeURIComponent(saved);
+  var c=pb.querySelector('button[data-copy]');if(c)c.addEventListener('click',function(){var done=function(){c.textContent=c.getAttribute('data-done')};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(saved).then(done,function(){});else{var r=document.createRange();r.selectNodeContents(pb.querySelector('pre'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(x){}}});}
+})();
 """
 
 # ---------- helpers ----------
@@ -311,7 +382,17 @@ def footer2(site, nav, email):
 <div><h4>{t("Company details","البيانات النظامية")}</h4><ul><li>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} <span class="en">7050541080</span></li><li>{t("VAT No.","الرقم الضريبي:")} <span class="en">313093608700003</span></li><li><!--email_off--><a class="en" href="mailto:{email}">{email}</a><!--/email_off--></li><li><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank">{t("X","إكس")}: <span class="en">@calaverite_sa</span></a></li></ul></div>
 </div><div class="legal2"><span>© 2026 {t("Calaverite Holding Company","شركة كالافيريت القابضة")}</span><span>{legal}</span></div></div></footer>'''
 
-def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head=''):
+def beacon_tag():
+    return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token":"{CF_BEACON_TOKEN}"}}\'></script>' if CF_BEACON_TOKEN else ''
+
+def event_pages(root):
+    """صفحات الأحداث الافتراضية /ev/<name>: يفتحها track() في إطار مخفي فيحسبها Cloudflare Web Analytics صفحةً مستقلة."""
+    d = os.path.join(root, 'ev'); os.makedirs(d, exist_ok=True)
+    for n in EVENTS:
+        open(os.path.join(d, n + '.html'), 'w', encoding='utf-8').write(
+            f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>ev {n}</title></head><body>{beacon_tag()}</body></html>')
+
+def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', after=''):
     L = core.L
     lang_attr = 'ar' if L == 'ar' else 'en'; d = 'rtl' if L == 'ar' else 'ltr'
     slug = '' if fname == 'index.html' else fname[:-5]
@@ -321,14 +402,14 @@ def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head=''):
     pre = '../' * depth
     sub = 'arabic' if L == 'ar' else 'latin'
     pl = ''.join(f'<link rel="preload" href="{pre}fonts/plex-arabic-{sub}-{w}.woff2" as="font" type="font/woff2" crossorigin>' for w in (400, 600))
-    beacon = f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token":"{CF_BEACON_TOKEN}"}}\'></script>' if CF_BEACON_TOKEN else ''
+    beacon = beacon_tag()
     html = f'''<!doctype html><html lang="{lang_attr}" dir="{d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:image" content="{site['url']}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t(*site['brand_full'])}"><meta property="og:locale" content="{'ar_SA' if L=='ar' else 'en_GB'}"><meta property="og:site_name" content="Calaverite"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site['url']}img/og.png"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{core.ld_json(site)}</script>
 {pl}<link rel="stylesheet" href="{pre}styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}</style>{extra_head}</head>
-<body class="{site.get('body_class','')}"><a class="visually-hidden" href="#main">{t('Skip to content','انتقل إلى المحتوى')}</a>{header2(site,nav,active,fname,cta)}<main id="main">{body}</main>{footer2(site,nav,site.get('mail','info@calaverite.sa'))}<script defer src="{pre}main.js?v={VER}"></script>{site.get('extra_js','')}{beacon}</body></html>'''
+<body class="{site.get('body_class','')}{' has-mbar' if after else ''}" data-ev="{'1' if CF_BEACON_TOKEN else ''}"><a class="visually-hidden" href="#main">{t('Skip to content','انتقل إلى المحتوى')}</a>{header2(site,nav,active,fname,cta)}<main id="main">{body}</main>{footer2(site,nav,site.get('mail','info@calaverite.sa'))}{after}<script defer src="{pre}main.js?v={VER}"></script>{site.get('extra_js','')}{beacon}</body></html>'''
     out = os.path.join(core.OUT, site['key'], '' if L == 'ar' else 'en', os.path.dirname(fname))
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, os.path.basename(fname)), 'w', encoding='utf-8').write(html)
@@ -359,7 +440,8 @@ def finish2(site, pages, webp=()):
         slug = '' if f == 'index.html' else f[:-5]
         urls += [site['url'] + slug, site['url'] + 'en/' + slug]
     open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
-    open(os.path.join(root, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {site["url"]}sitemap.xml\n')
+    open(os.path.join(root, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /ev/\nSitemap: {site["url"]}sitemap.xml\n')
+    event_pages(root)
     open(os.path.join(root, '_headers'), 'w').write('/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n')
     if site.get('redirects'): open(os.path.join(root, '_redirects'), 'w').write(site['redirects'])
 

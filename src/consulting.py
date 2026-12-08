@@ -1,4 +1,4 @@
-import core, shutil, os, ds
+import core, shutil, os, ds, json, re
 from core import t, logo, page, finish, md, money, phero, zoho_form
 from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
@@ -6,9 +6,56 @@ SITE=dict(S); SITE['images']=[]; SITE['body_class']='st-advisory'
 SITE.update(brand=('Management Consulting','للاستشارات الإدارية'),brand_full=('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),mail='consulting@calaverite.sa')
 MAIL='consulting@calaverite.sa'
 def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
-def page(site,fname,title,desc,active,body,navl):
+def page(site,fname,title,desc,active,body,navl,extra_head=''):
     # نظام التصميم 2026-12: ترويسة بزر ثابت «اطلب الجلسة الأولى» (committee-20261208-sites-9plus)
-    ds.page2(site,fname,title,desc,active,body,navl,cta=(core.clean('index.html#book'),t('Request your first session','اطلب الجلسة الأولى')))
+    # + شريط الجوال الثابت (site-20261208-sultan-urgent 1ج)
+    ds.page2(site,fname,title,desc,active,body,navl,cta=(core.clean('index.html#book'),t('Request your first session','اطلب الجلسة الأولى')),extra_head=extra_head,after=mbar())
+def mbar():
+    # شريط ثابت على الجوال فقط، يختفي عند ظهور النموذج (JS في ds.JS2)، ويقفز إلى #book في الصفحة إن وُجد
+    return f'<div class="mbar" role="complementary" aria-label="{t("Book","الحجز")}"><a href="{core.clean("index.html#book")}" data-src="mbar">{t("Request your first session · SAR 750","اطلب الجلسة الأولى · 750 ريالًا")}</a></div>'
+
+# ===== الأسئلة الشائعة المعتمدة (site-20261208-improve، النص بالحرف) =====
+def FAQ_MAIN(): return [
+ (t("What does the first session include?","ما الذي تشمله الجلسة الأولى؟"),t("A 60-minute session on one decision or problem you choose, followed by a written recommendation memo within 24 hours. Fee: SAR 750 incl. VAT.","جلسة مدتها 60 دقيقة على موضوع واحد تختاره، قرار أو مشكلة، تليها مذكرة توصيات مكتوبة خلال 24 ساعة. الأتعاب 750 ريالًا شاملة الضريبة.")),
+ (t("How do I pay?","كيف أدفع؟"),t("By bank transfer to the company account once your slot is confirmed; you receive a tax invoice.","بتحويل بنكي إلى حساب الشركة بعد تأكيد الموعد، وتصلك فاتورة ضريبية.")),
+ (t("Is the session fee credited?","هل تُخصم أتعاب الجلسة لاحقًا؟"),t("Yes, against the first service you contract within 14 days.","نعم، تُخصم من أول خدمة تتعاقد عليها خلال 14 يومًا.")),
+ (t("Session vs diagnostic?","ما الفرق بين الجلسة والتشخيص؟"),t("A session covers one decision; the diagnostic scores your business across six dimensions in two to three weeks, from SAR 15,000 excl. VAT.","الجلسة لقرار واحد. التشخيص يقيّم منشأتك في ستة محاور خلال أسبوعين إلى ثلاثة، وأتعابه من 15,000 ريال غير شاملة الضريبة.")),
+ (t("Do you serve businesses outside Riyadh?","هل تخدمون منشآت خارج الرياض؟"),t("Yes, inside and outside Saudi Arabia.","نعم، نخدم المنشآت داخل المملكة وخارجها.")),
+ (t("What don't you do?","ما الذي لا تقدمونه؟"),t("Legal and accounting advice; we refer those to specialists.","لا نقدّم الاستشارات القانونية والمحاسبية، ونوجّه هذه المسائل إلى المختصين."))]
+def faq_html(items): return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in items)
+def _ld(d): return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>'
+def _plain(s): return re.sub(r'<[^>]+>','',s)
+def ld_faq(items):
+    return _ld({"@context":"https://schema.org","@type":"FAQPage","inLanguage":core.L,"mainEntity":[{"@type":"Question","name":_plain(q),"acceptedAnswer":{"@type":"Answer","text":_plain(a)}} for q,a in items]})
+def ld_service():
+    # ProfessionalService + Offer بالأسعار المعتمدة فقط: الجلسة 750 شاملة الضريبة، والتشخيص 15,000/30,000/50,000 غير شاملة
+    base=SITE['url']+('' if core.L=='ar' else 'en/')
+    def price(p,vat): return {"@type":"UnitPriceSpecification","price":p,"priceCurrency":"SAR","valueAddedTaxIncluded":vat}
+    def offer(name,p,vat,url,desc=None):
+        o={"@type":"Offer","name":name,"price":p,"priceCurrency":"SAR","priceSpecification":price(p,vat),"url":url,"availability":"https://schema.org/InStock","itemOffered":{"@type":"Service","name":name}}
+        if desc: o["description"]=desc
+        return o
+    diag=t("Diagnostic & Assessment","التشخيص والتقييم")
+    offers=[offer(t("First Advisory Session","الجلسة الاستشارية الأولى"),"750",True,base+'advisory',t("A 60-minute session on one decision or problem, followed by a written recommendation memo within 24 hours.","جلسة مدتها 60 دقيقة على قرار أو مشكلة واحدة، تليها مذكرة توصيات مكتوبة خلال 24 ساعة.")),
+            offer(diag+t(" — micro or small business"," — منشأة متناهية الصغر أو صغيرة"),"15000",False,base+'diagnostic'),
+            offer(diag+t(" — medium business"," — منشأة متوسطة"),"30000",False,base+'diagnostic'),
+            offer(diag+t(" — large or multi-activity"," — كبيرة أو متعددة الأنشطة"),"50000",False,base+'diagnostic')]
+    return _ld({"@context":"https://schema.org","@type":"ProfessionalService","@id":SITE['url']+'#service',"name":t("Calaverite Consulting","كالافيريت للاستشارات الإدارية"),
+        "alternateName":t("كالافيريت للاستشارات الإدارية","Calaverite Consulting"),"description":t("Calaverite Consulting helps executive teams make clearer decisions on profitability, operations and governance.","كالافيريت للاستشارات الإدارية: نساعد الإدارات التنفيذية على قرارات أوضح في الربحية والتشغيل والحوكمة."),
+        "url":base,"email":MAIL,"logo":SITE['url']+"img/icon.png","image":SITE['url']+"img/og.png","inLanguage":core.L,
+        "address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},
+        "parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"},
+        "makesOffer":offers})
+
+# ===== «ماذا يحدث بعد الإرسال» (1د) =====
+def next_steps():
+    st=[t("We reply within 4 business hours with two available slots","نرد خلال 4 ساعات عمل بموعدين متاحين"),t("Slot confirmation, invoice and bank transfer","تأكيد الموعد والفاتورة والتحويل"),t("The 60-minute session","الجلسة 60 دقيقة"),t("Your written memo within 24 hours","المذكرة المكتوبة خلال 24 ساعة")]
+    return f'<p class="nexth">{t("What happens after you submit","ماذا يحدث بعد الإرسال")}</p><ol class="next4">{"".join(f"<li>{s}</li>" for s in st)}</ol>'
+# ===== صندوق إجابات «جهّز جلستك» فوق نموذج الحجز (1هـ) — يظهر فقط إن أرسل الزائر إجاباته =====
+def prep_box():
+    subj=t("Session preparation answers","إجابات تحضير الجلسة")
+    return f'''<div class="prepbox" hidden><h3>{t("Your «Prepare your session» answers are ready","إجابات «جهّز جلستك» جاهزة")}</h3><p>{t("Copy them into the form below, or email them with your name so they are attached to your request.","انسخها في النموذج أدناه، أو أرسلها بالبريد مع اسمك لتُرفق بطلبك.")}</p><pre></pre>
+<div class="ctas"><button type="button" class="btn btn--ac" data-copy data-done="{t("Copied","نُسخت")}">{t("Copy answers","انسخ الإجابات")}</button><a class="btn btn--ghost2" data-mail="{MAIL}" data-subject="{subj}" href="mailto:{MAIL}">{t("Email them","أرسلها بالبريد")}</a></div></div>'''
 def img(n): return ('img/' if core.L=='ar' else '../img/')+n
 HOME=lambda:('index.html',t('Home','الرئيسية'))
 SERV=lambda:('services.html',t('Services','الخدمات'))
@@ -67,7 +114,7 @@ def booking_section(sec_id="book"):
 <div class="card" style="margin-top:22px"><div class="k">{t("What the form asks","ما يسألك عنه النموذج")}</div><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">{qs}</ol></div>
 <p class="note" style="margin-top:16px;font-size:14px">{t("The session covers one topic. It does not include a financial review, a full diagnostic of the business, or implementation and follow-up; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية، ولا تشخيصًا شاملًا للمنشأة، ولا تنفيذًا أو متابعة؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="kv" style="margin-top:22px"><div><span>{t("Prefer email?","تفضّل البريد؟")}</span><b>{mail_visible()}</b></div><div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div></div></div>
-{booking_form()}</div></section>'''
+<div>{prep_box()}{next_steps()}{booking_form()}</div></div></section>'''
 
 def index():
     AX=[t("Strategy","الاستراتيجية"),t("Finance & cash","المالية والسيولة"),t("Sales & customers","المبيعات والعملاء"),t("Operations","العمليات"),t("Organisation & people","الهيكل والأفراد"),t("Governance & risk","الحوكمة والمخاطر")]
@@ -105,14 +152,15 @@ def index():
 <section class="blk"><div class="wrap"><div class="sh"><h2>{t("How we work with clients","كيف نعمل مع عملائنا")}</h2></div>
 <div class="std4">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a,b in std)}</div>
 <div class="regline"><span>{t("Calaverite Holding Company, Unified CR","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري")} <b class="en">7050541080</b></span><span>{t("VAT No.","الرقم الضريبي")} <b class="en">313093608700003</b></span><span>{t("Payment by bank transfer to the company account only","الدفع بتحويل بنكي إلى حساب الشركة فقط")}</span><span>{t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</span></div></div></section>
+<section class="blk" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sh" style="margin-bottom:var(--s4)"><h2>{t("Frequently asked questions","الأسئلة الشائعة")}</h2></div>{faq_html(FAQ_MAIN())}</div></section>
 <section class="blk bookv" id="book"><div class="wrap"><div class="bkgrid"><div>
 <h2>{t("Request your first session","اطلب الجلسة الأولى")}</h2><p>{t("Answer six short questions and we reply with your quote within 4 business hours.","أجب عن ستة أسئلة قصيرة، ونرد خلال 4 ساعات عمل بعرضك.")}</p>
 <ul class="assure">{assure}</ul>
 <p class="scope">{t("The session covers one topic. It does not include a financial review, a full diagnostic or implementation; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية ولا تشخيصًا شاملًا ولا تنفيذًا؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="meta"><div>{t("Session hours","مواعيد الجلسات")}<b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div><div>{t("Prefer email?","تفضّل البريد؟")}<b>{mail_visible()}</b></div></div></div>
 <div><p style="margin:0 0 8px;color:#fff;font-weight:500">{t("What the form asks","ما يسألك عنه النموذج")}</p><ol class="qs">{qs}</ol></div></div>
-<div style="margin-top:var(--s5)">{booking_form()}</div></div></section>'''
-    page(SITE,'index.html',t('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),t('Calaverite Consulting helps business owners and growing companies make clearer decisions on profitability, operations and governance. Riyadh, Saudi Arabia.','كالافيريت للاستشارات الإدارية: نساعد أصحاب المنشآت والشركات النامية على قرارات أوضح في الربحية والتشغيل والحوكمة. الرياض.'),'index.html',body,nav())
+<div style="margin-top:var(--s5)">{prep_box()}{next_steps()}{booking_form()}</div></div></section>'''
+    page(SITE,'index.html',t('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),t('Calaverite Consulting helps business owners and growing companies make clearer decisions on profitability, operations and governance. Riyadh, Saudi Arabia.','كالافيريت للاستشارات الإدارية: نساعد أصحاب المنشآت والشركات النامية على قرارات أوضح في الربحية والتشغيل والحوكمة. الرياض.'),'index.html',body,nav(),extra_head=ld_service()+ld_faq(FAQ_MAIN()))
 
 def services():
     rows=[(t("Purpose","الغرض"),t("A quick question, one decision, or a first conversation","استشارة سريعة، أو قرار واحد، أو تعارف أول"),t("Measuring your business before any commitment","قياس منشأتك قبل أي التزام"),t("Ongoing senior advice and a programme with targets","مشورة تنفيذية مستمرة وبرنامج بأهداف"),t("Redesigning how the whole business operates","إعادة تصميم طريقة عمل المنشأة بالكامل")),
@@ -274,9 +322,10 @@ def diagnostic():
 <div><ul class="rlist">{"".join(f"<li><b>{a}</b>{b}</li>" for a,b in [(t("A score for each dimension","درجة لكل محور"),t("Where you stand today, in one view.","أين تقف اليوم، في نظرة واحدة.")),(t("The gaps that cost you most","الفجوات الأكثر كلفة عليك"),t("Ranked by priority, with their impact in riyals.","مرتبة بالأولوية، مع أثرها بالريال.")),(t("A twelve-month roadmap","خارطة طريق لاثني عشر شهرًا"),t("Measurable targets and who does what.","أهداف قابلة للقياس، ومن يفعل ماذا.")),(t("A clear recommendation","توصية واضحة"),t("The development path that fits you — or none, if you do not need one.","مسار التطوير المناسب لك، أو لا شيء إن لم تكن بحاجة إليه."))])}</ul></div></div></div></section>
 <section class="band soft" id="fees"><div class="wrap"><div class="head"><p class="eyebrow">{t("Fees","الأتعاب")}</p><h2>{t("A fixed fee by business size.","أتعاب ثابتة حسب حجم المنشأة.")}</h2><p class="sub">{t("Fees exclude 15% VAT. Half is deducted from any development engagement agreed within 30 days.","الأتعاب غير شاملة ضريبة القيمة المضافة 15٪، ويُخصم نصفها من أي تطوير يُتعاقد عليه خلال 30 يومًا.")}</p></div>
 <div class="fees grid3">{"".join(f'<div class="fee{" feat" if ft else ""}"><div class="sz">{d}</div><h3>{n}</h3><div class="amt">{money(a)}</div><div class="vat">{t("Fixed fee · excl. VAT","أتعاب ثابتة · غير شاملة الضريبة")}</div><a class="btn {"btn--ac" if ft else "btn--line"}" href="#request">{t("Request a diagnostic","اطلب التشخيص")}</a></div>' for n,d,a,ft in fees)}</div></div></section>
-<section class="band"><div class="wrap faq"><div class="head"><p class="eyebrow">{t("FAQ","الأسئلة الشائعة")}</p><h2>{t("Before you start","قبل أن تبدأ")}</h2></div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}</div></section>
+<section class="band" id="faq"><div class="wrap faq"><div class="head"><p class="eyebrow">{t("FAQ","الأسئلة الشائعة")}</p><h2>{t("Before you start","قبل أن تبدأ")}</h2></div>{faq_html(FAQ_MAIN())}
+<h3 style="font-size:20px;margin:var(--s5) 0 0">{t("Before you start the diagnostic","قبل أن تبدأ التشخيص")}</h3>{faq_html(faq)}</div></section>
 <section class="band dark" id="request"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Request a diagnostic","اطلب التشخيص")}</p><h2>{t("Start by measuring.","ابدأ بالقياس.")}</h2><p class="sub">{t("Tell us about your business and its size; we will send the engagement letter and the list of data we need.","حدّثنا عن منشأتك وحجمها، ونرسل لك خطاب الارتباط وقائمة البيانات المطلوبة.")}</p></div>{contact_form(1)}</div></section>'''
-    page(SITE,'diagnostic.html',t('Diagnostic & Assessment — Calaverite Consulting','التشخيص والتقييم — كالافيريت للاستشارات'),t('Your business diagnosed and scored across six dimensions in two to three weeks, with the gaps, their cost and a roadmap. From 15,000 SAR excl. VAT.','تشخيص منشأتك وتقييمها في ستة محاور خلال أسبوعين إلى ثلاثة، مع الفجوات وكلفتها وخارطة طريق. من 15,000 ريال غير شاملة الضريبة.'),'services.html',body,nav())
+    page(SITE,'diagnostic.html',t('Diagnostic & Assessment — Calaverite Consulting','التشخيص والتقييم — كالافيريت للاستشارات'),t('Your business diagnosed and scored across six dimensions in two to three weeks, with the gaps, their cost and a roadmap. From 15,000 SAR excl. VAT.','تشخيص منشأتك وتقييمها في ستة محاور خلال أسبوعين إلى ثلاثة، مع الفجوات وكلفتها وخارطة طريق. من 15,000 ريال غير شاملة الضريبة.'),'services.html',body,nav(),extra_head=ld_service()+ld_faq(FAQ_MAIN()+faq))
 
 def membership():
     tiers=MEM_TIERS()
@@ -368,6 +417,13 @@ def membership():
 <section class="band dark" id="join"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Request membership","اطلب العضوية")}</p><h2>{t("Start with a conversation about your business.","ابدأ بحديث عن منشأتك.")}</h2><p class="sub">{t("Tell us about your business; we will recommend the level and term that fit, and send the membership proposal by email.","حدّثنا عن منشأتك، ونقترح عليك المستوى والمدة المناسبين، ويصلك عرض العضوية عبر البريد الإلكتروني.")}</p></div>{contact_form(2)}</div></section>'''
     page(SITE,'membership.html',t('Advisory Membership — Calaverite Consulting','عضوية كالافيريت الاستشارية — كالافيريت للاستشارات'),t('A senior adviser in your business all year. Three annual membership levels from 48,000 SAR excl. VAT, with part of the fee linked to results.','مستشار تنفيذي في منشأتك طوال السنة. ثلاثة مستويات عضوية سنوية تبدأ من 48,000 ريال غير شاملة الضريبة، وجزء من الأتعاب مرتبط بالنتائج.'),'services.html',body,nav())
 
+def prep_section():
+    # «جهّز جلستك» (site-20261208-sultan-urgent 1هـ، المرحلة أ من الابتكار): ستة أسئلة تُرفق إجاباتها بطلب الجلسة، بلا نتيجة مجانية.
+    # تحل محل «قيّم جاهزية منشأتك» (مؤشر وباقة استرشادية). الأسئلة هي أسئلة نموذج الحجز نفسها (booking_questions).
+    qs="".join(f'<li><label for="pq{i}">{q}</label><textarea id="pq{i}" name="q{i}" rows="2" data-q="{q}"></textarea></li>' for i,q in enumerate(booking_questions(),1))
+    return f'''<section class="band" id="prep"><div class="wrap"><div class="head"><p class="eyebrow">{t("Before your first session","قبل جلستك الأولى")}</p><h2>{t("Prepare your session","جهّز جلستك")}</h2><p class="sub">{t("Six questions whose answers are attached to your first-session request. There is no score or result here; the reading happens in the session.","ستة أسئلة تُرفق إجاباتها بطلب الجلسة الأولى. لا نتيجة ولا تقييم هنا؛ القراءة تتم في الجلسة.")}</p></div>
+<form class="prep" id="prepf" action="{core.clean('index.html#book')}" data-mail="{MAIL}" data-subject="{t("Session preparation answers","إجابات تحضير الجلسة")}" novalidate><ol>{qs}</ol><p class="perr" role="alert" hidden>{t("Answer at least one question.","أجب عن سؤال واحد على الأقل.")}</p>
+<div class="ctas"><button class="btn btn--ac" type="submit">{t("Attach to my session request","أرفقها بطلب الجلسة")}</button></div>{reassure()}<p class="fine">{t("Your answers stay in this browser until you send them with your request.","تبقى إجاباتك في متصفحك حتى ترسلها مع طلبك.")}</p></form></div></section>'''
 def transformation():
     pairs=[(t("Management absorbed in daily follow-up","الإدارة مستغرقة في المتابعة اليومية"),t("Management time returns to strategic decisions","وقت الإدارة يعود إلى القرارات الاستراتيجية")),(t("Requests and correspondence delayed or lost","طلبات ومراسلات تتأخر أو تضيع"),t("Every request tracked through to closure","كل طلب يُتابَع حتى إغلاقه")),(t("Performance visible only at month-end","الأداء لا يتضح إلا نهاية الشهر"),t("A clear view of performance every day","رؤية واضحة للأداء يوميًا")),(t("Bookkeeping lags; costs unclear","الحسابات متأخرة والتكاليف غير واضحة"),t("Accounts current and costs transparent","حسابات محدّثة وتكاليف واضحة")),(t("Staff tied up in repetitive tasks","الفريق منشغل بالمهام المتكررة"),t("The team focused on higher-value work","الفريق متفرغ للعمل الأعلى قيمة")),(t("Inconsistencies across figures and documents","تناقضات بين الأرقام والمستندات"),t("Fewer errors and reliable numbers","أخطاء أقل وأرقام موثوقة")),(t("Concern about losing control","القلق من فقدان السيطرة"),t("Oversight and approvals remain with you","الرقابة والاعتماد يبقيان بيدك")),(t("Growth means proportional hiring and cost","النمو يعني توظيفًا وتكلفة بالقدر نفسه"),t("Growth with a leaner team and lower cost","نمو بفريق أصغر وتكلفة أقل"))]
     steps=[(t("Diagnostic","التشخيص"),t("We assess how the business operates and where management time is consumed.","نقيّم طريقة عمل المنشأة وأين يُستهلك وقت الإدارة.")),(t("Design","التصميم"),t("We design the target operating model and its controls.","نصمّم نموذج التشغيل المستهدف وضوابطه.")),(t("Pilot","التشغيل التجريبي"),t("We run it in one part of the business and measure results.","نشغّله في جزء من المنشأة ونقيس النتائج.")),(t("Roll-out","التعميم"),t("We extend it across the business.","نعمّمه على بقية المنشأة.")),(t("Handover","التسليم والتمكين"),t("We train your team and hand over with a 30-day warranty.","ندرّب فريقك ونسلّم مع ضمان لمدة 30 يومًا."))]
@@ -378,7 +434,7 @@ def transformation():
 <h1 class="cine-letters">{t("AI-Driven Operational Transformation","التحوّل التشغيلي بالذكاء الاصطناعي")}</h1>
 <p class="tag">{t("From managing details to managing decisions.","من إدارة التفاصيل إلى إدارة القرارات.")}</p>
 <p class="lead">{t("We redesign your operating model — or build it from day one — so the business runs more efficiently at lower cost, while oversight stays with you.","نعيد تصميم نموذج التشغيل في منشأتك، أو نبنيه من اليوم الأول، لتعمل بكفاءة أعلى وتكلفة أقل، مع بقاء الرقابة بيدك.")}</p>
-<div class="btn-row"><a class="btn btn--ac" href="#check">{t("Assess your readiness","قيّم جاهزية منشأتك")}</a><a class="btn btn--line" href="#fees">{t("Fees","الأتعاب")}</a></div>
+<div class="btn-row"><a class="btn btn--ac" href="#prep">{t("Prepare your session","جهّز جلستك")}</a><a class="btn btn--line" href="#fees">{t("Fees","الأتعاب")}</a></div>
 <ul class="facts"><li>{t("Fixed one-off fee","أتعاب مقطوعة لمرة واحدة")}</li><li>{t("A dedicated consultant","مستشار مسؤول عن منشأتك")}</li><li>{t("30-day post-handover warranty","ضمان 30 يومًا بعد التسليم")}</li></ul></div>
 <div class="memo"><span class="pill">{t("Outcomes","النتائج")}</span>
 <div class="memo-head"><b>{t("A business run on decisions","منشأة تُدار بالقرارات")}</b><span>{t("After transformation","بعد التحوّل")}</span></div>
@@ -392,7 +448,7 @@ def transformation():
 <section class="band tint"><div class="wrap"><div class="head"><p class="eyebrow">{t("What changes","ما الذي يتغير")}</p><h2>{t("From today's constraints to a calmer operation.","من قيود اليوم إلى تشغيل أكثر هدوءًا.")}</h2></div>
 <div class="pairs-head"><div>{t("Today","الوضع الحالي")}</div><div></div><div>{t("After transformation","بعد التحوّل")}</div></div>
 <div class="pairs">{"".join(f'<div class="pair"><div class="was">{a}</div><div class="arw">{ARW}</div><div class="now">{b}</div></div>' for a,b in pairs)}</div></div></section>
-<section class="band" id="check"><div class="wrap"><div class="head center"><p class="eyebrow">{t("Two-minute assessment","تقييم في دقيقتين")}</p><h2>{t("Assess your business's readiness","قيّم جاهزية منشأتك")}</h2><p class="sub">{t("Ten questions give you an operational pressure score, where management time is lost, and the indicative package. Your answers stay on your device.","عشرة أسئلة تمنحك مؤشر الضغط التشغيلي، ومواضع استهلاك وقت الإدارة، والباقة الاسترشادية. تبقى إجاباتك على جهازك.")}</p></div><div class="quiz" id="quiz"></div></div></section>
+{prep_section()}
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Delivery","التنفيذ")}</p><h2>{t("Five stages, one accountable consultant.","خمس مراحل، ومستشار واحد مسؤول.")}</h2></div>
 <div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(steps,1))}</div></div></section>
 <section class="band" id="fees"><div class="wrap"><div class="head"><p class="eyebrow">{t("Fees","الأتعاب")}</p><h2>{t("Fixed fees by business size.","أتعاب مقطوعة حسب حجم المنشأة.")}</h2><p class="sub">{t("Fees exclude 15% VAT.","الأتعاب غير شاملة ضريبة القيمة المضافة 15٪.")}</p></div>
@@ -401,9 +457,7 @@ def transformation():
 <div class="terms3"><div><b>{t("Payment schedule","جدول الدفع")}</b>{t("50% on signing · 30% after the pilot · 20% on handover, by bank transfer against an e-invoice.","50٪ عند التوقيع · 30٪ بعد التشغيل التجريبي · 20٪ عند التسليم، بتحويل بنكي مقابل فاتورة إلكترونية.")}</div><div><b>{t("Warranty","الضمان")}</b>{t("30 days after handover to remedy any defect at no charge.","30 يومًا بعد التسليم لمعالجة أي خلل دون رسوم.")}</div><div><b>{t("Third-party costs","تكاليف الأطراف الأخرى")}</b>{t("Any software subscriptions required are disclosed before work begins.","أي اشتراكات برمجية لازمة نوضحها قبل بدء العمل.")}</div></div></div></section>
 <section class="band soft"><div class="wrap faq"><div class="head"><p class="eyebrow">{t("FAQ","الأسئلة الشائعة")}</p><h2>{t("Before you begin","قبل أن تبدأ")}</h2></div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}</div></section>
 {cta_band()}'''
-    SITE['extra_js']=f'<script src="{"" if core.L=="ar" else "../"}quiz.js?v=20261206a"></script>'
     page(SITE,'transformation.html',t('AI-Driven Operational Transformation — Calaverite Consulting','التحوّل التشغيلي بالذكاء الاصطناعي — كالافيريت للاستشارات'),t('From managing details to managing decisions. For entrepreneurs and small and growing businesses.','من إدارة التفاصيل إلى إدارة القرارات. لرواد الأعمال والمنشآت الصغيرة والناشئة.'),'services.html',body,nav())
-    SITE['extra_js']=''
 
 def expertise():
     body=f'''{phero([HOME(),(None,t("Expertise","مجالات الخبرة"))],t("Expertise","مجالات الخبرة"),t("Eight areas of management expertise.","ثمانية مجالات في الاستشارات الإدارية."),t("Each area is covered by all our services — from a single session to the full membership programme. Below are examples of the questions we help clients resolve.","تغطي خدماتنا كلها هذه المجالات، من الجلسة الواحدة إلى برنامج العضوية. وفيما يلي أمثلة للأسئلة التي نساعد عملاءنا في حسمها."))}
