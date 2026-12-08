@@ -23,16 +23,21 @@ def AREAS(): return [
  (t("Talent & content creators","إدارة المواهب وصناع المحتوى"),t("Turning a personal brand into a structured business, with sound commercial terms and the right team behind it.","تحويل العلامة الشخصية إلى نشاط تجاري منظم، بشروط تعاقدية سليمة وفريق مناسب."),[t("How should brand collaborations be priced and contracted?","كيف تُسعَّر التعاونات مع العلامات التجارية وتُدار عقودها؟"),t("When is the right time to establish a company and hire a manager?","متى يكون التوقيت المناسب لتأسيس كيان وتعيين مدير أعمال؟")])]
 
 def contact_form(service_default=0):
-    # Shared Zoho form (approved 5 Dec 2026); service selected inside the form
+    # كل طلب في موقع الاستشارات يمر عبر نموذج «اطلب الجلسة الاستشارية الأولى» (bd-20261206-booking)
+    return booking_form()
     return zoho_form(t('By submitting, you agree to the <a href="terms.html" target="_blank">Terms and Conditions</a>, including the cancellation policy, and the <a href="privacy.html" target="_blank">Privacy Notice</a>.','بإرسال الطلب فإنك توافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> بما فيها سياسة الإلغاء، و<a href="privacy.html" target="_blank">إشعار الخصوصية</a>.'))
 
 def cta_band(h=None):
     return f'''<section class="band dark"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Next step","الخطوة التالية")}</p><h2>{h or t("Start with a conversation.","ابدأ بمحادثة.")}</h2><p class="sub">{t("Tell us about your business and the decision in front of you. We will propose the engagement that fits.","حدّثنا عن منشأتك والقرار الذي أمامك، ونقترح عليك نموذج التعاقد المناسب.")}</p></div>
-<div class="btn-row" style="align-self:center;justify-content:flex-end"><a class="btn btn--light" href="advisory.html#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><a class="btn btn--ghost" href="services.html">{t("Explore services","استعرض الخدمات")}</a></div></div></section>'''
+<div style="align-self:center"><div class="btn-row" style="justify-content:flex-end"><a class="btn btn--light" href="advisory.html#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><a class="btn btn--ghost" href="services.html">{t("Explore services","استعرض الخدمات")}</a></div>{reassure()}</div></div></section>'''
 
 # نموذج «اطلب الجلسة الاستشارية الأولى» (bd-20261206-booking، موافقة سلطان 6 ديسمبر 2026).
 # ضع رابط formperma لنموذج Zoho الجديد هنا بعد إنشائه؛ حتى ذلك يُعرض النموذج المشترك الحالي.
-BOOKING_FORM_URL=None
+BOOKING_FORM_URL="https://forms.zohopublic.com/sultancalav1/form/CalaveriteFirstSession/formperma/jZ9x2qTtKOlKX37RR6JkfD0sfcjuNSI88n2DaJRmXh4"
+def reassure(center=False):
+    # سطر الطمأنة تحت زر الحجز (committee-20261208-sites-review مقترح 2، اعتماد سلطان 8 ديسمبر 2026)
+    al="text-align:center;" if center else ""
+    return f'<p class="reassure" style="{al}font-size:13px;opacity:.82;margin:12px 0 0">{t("SAR 750 incl. VAT · Written recommendations memo within 24 hours · Credited to your first engagement within 14 days","750 ريالًا شاملة الضريبة · مذكرة توصيات مكتوبة خلال 24 ساعة · تُخصم من أول خدمة تتعاقد عليها خلال 14 يومًا")}</p>'
 def mail_visible(m=None):
     m=m or MAIL
     # email_off يمنع Cloudflare من إخفاء البريد خلف «[email protected]»
@@ -66,6 +71,7 @@ def index():
 <h1 class="cine-letters">{t("Clearer decisions. Leaner operations. Disciplined growth.","قرارات أوضح. تشغيل أكفأ. نمو منضبط.")}</h1>
 <p class="tag">{t("We work with business owners and growing companies to diagnose what holds them back, and to turn it into measurable results.","نعمل مع أصحاب المنشآت والشركات النامية على تشخيص ما يعيقها، وتحويله إلى نتائج قابلة للقياس.")}</p>
 <div class="btn-row"><a class="btn btn--ac" href="#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><a class="btn btn--line" href="services.html">{t("Our services","خدماتنا")}</a></div>
+{reassure(True)}
 </div><span class="scroll-hint" aria-hidden="true"></span></section>
 <section class="black"><div class="wrap"><p class="words">{t("The quality of a decision makes the difference. A business run on a clear system grows with confidence.","جودة القرار تصنع الفارق، والمنشأة التي تُدار بنظام واضح تنمو بثقة.")}</p></div></section>
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Services","الخدمات")}</p><h2>{t("Start with a session. Diagnose. Develop.","نبدأ بجلسة، نشخّص، ثم نطوّر.")}</h2><p class="sub">{t("Every engagement starts with a first advisory session; your consultant then recommends the path that fits — a Diagnostic & Assessment, membership, or nothing more for now.","تبدأ كل علاقة بجلسة استشارية أولى، يوصي بعدها المستشار بالمسار المناسب: التشخيص والتقييم، أو العضوية، أو لا شيء الآن.")}</p></div>
@@ -76,7 +82,7 @@ def index():
 <div class="card"><div class="k">{t("Transformation","التحوّل")}</div><h3>{t("AI-Driven Operational Transformation","التحوّل التشغيلي بالذكاء الاصطناعي")}</h3><p>{t("We redesign your operating model — or build it from day one — so the business runs on decisions, not details.","نعيد تصميم نموذج التشغيل في منشأتك، أو نبنيه من اليوم الأول، لتُدار بالقرارات لا بالتفاصيل.")}</p><ul><li>{t("Begins with the Diagnostic & Assessment","يبدأ بالتشخيص والتقييم")}</li><li>{t("Fixed one-off fee; no subscription","أتعاب مقطوعة تُدفع مرة واحدة دون اشتراك")}</li></ul><a class="more" href="transformation.html">{t("Learn more","اعرف المزيد")} ›</a></div>
 </div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Why CALAVERITE","لماذا كالافيريت")}</p><h2>{t("Executive experience, applied.","خبرة تنفيذية، في موضع التطبيق.")}</h2></div>
-<div class="pillars"><div><div class="n">01</div><h3>{t("Practitioners, not theorists","ممارسون لا منظّرون")}</h3><p>{t("Our consultants have founded and led companies in telecoms, real estate, construction and commerce.","أسّس مستشارونا شركات وقادوها في الاتصالات والعقار والمقاولات والتجارة.")}</p></div>
+<div class="pillars"><div><div class="n">01</div><h3>{t("Practitioners, not theorists","ممارسون لا منظّرون")}</h3><p>{t("CALAVERITE's lead consultant has founded and led companies in telecoms, real estate, construction and commerce.","أسّس مستشار كالافيريت الرئيس شركات وقادها في الاتصالات والعقار والمقاولات والتجارة.")}</p></div>
 <div><div class="n">02</div><h3>{t("Outputs you can act on","مخرجات قابلة للتنفيذ")}</h3><p>{t("Every engagement ends in writing: the decision, the recommendation, the action plan and the risks.","ينتهي كل تكليف بوثيقة مكتوبة: القرار، والتوصية، وخطة العمل، والمخاطر.")}</p></div>
 <div><div class="n">03</div><h3>{t("Confidential and transparent","سرية وشفافية")}</h3><p>{t("Strict confidentiality, a defined scope and published fees.","سرية تامة، ونطاق عمل محدد، وأتعاب معلنة.")}</p></div></div></div></section>
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Expertise","مجالات الخبرة")}</p><h2>{t("Eight areas of management expertise.","ثمانية مجالات في الاستشارات الإدارية.")}</h2></div>
@@ -111,7 +117,7 @@ def advisory():
     faq=[(t("Who is the session for?","لمن الجلسة؟"),t("It is the starting point for every new client. You leave with advice on your decision and a written recommendation of the right next step: a Diagnostic & Assessment, membership, or nothing more for now.","هي نقطة البداية لكل عميل جديد. تخرج منها بمشورة في قرارك وتوصية مكتوبة بالخطوة التالية المناسبة: التشخيص والتقييم، أو العضوية، أو لا شيء الآن.")),
      (t("Does the session fee count towards the next service?","هل تُحتسب رسوم الجلسة من الخدمة التالية؟"),t("Yes. If you engage us for a Diagnostic & Assessment or a membership within 14 days of your session, the session fee is deducted from it.","نعم. إذا تعاقدت على التشخيص والتقييم أو العضوية خلال 14 يومًا من جلستك، تُخصم رسوم الجلسة من أتعابها.")),
      (t("Is a single session sufficient?","هل تكفي جلسة واحدة؟"),t("For one well-defined decision, yes — the pre-session questionnaire ensures the hour is used fully.","نعم لقرار واحد محدد المعالم، إذ يضمن الاستبيان التحضيري الاستفادة الكاملة من الجلسة.")),
-     (t("Who will advise me?","من المستشار الذي سأعمل معه؟"),t("A CALAVERITE management consultant with direct executive experience in founding and leading companies.","أحد مستشاري كالافيريت للاستشارات الإدارية، بخبرة تنفيذية مباشرة في تأسيس الشركات وقيادتها.")),
+     (t("Who will advise me?","من المستشار الذي سأعمل معه؟"),t("CALAVERITE's lead consultant, with direct executive experience in founding and leading companies.","مستشار كالافيريت الرئيس، بخبرة تنفيذية مباشرة في تأسيس الشركات وقيادتها.")),
      (t("Are sessions held in person?","هل الجلسات حضورية؟"),t("Sessions are held remotely via a private link issued with your confirmation.","تُعقد الجلسات عن بُعد عبر رابط خاص يصلك مع تأكيد الموعد.")),
      (t("What is the rescheduling policy?","ما سياسة تغيير الموعد؟"),t("More than 48 hours before the session: full refund or free rescheduling. Between 24 and 48 hours: free rescheduling without refund. Less than 24 hours: one rescheduling without refund.","قبل الجلسة بأكثر من 48 ساعة: استرداد كامل أو تغيير الموعد دون رسوم. بين 24 و48 ساعة: تغيير الموعد دون رسوم ودون استرداد. أقل من 24 ساعة: تغيير الموعد مرة واحدة دون استرداد.")),
      (t("Will I receive a tax invoice?","هل أحصل على فاتورة ضريبية؟"),t("Yes. A tax invoice is issued by CALAVERITE Holding Company, which is VAT-registered.","نعم، تصدر الفاتورة الضريبية باسم شركة كالافيريت القابضة المسجلة في ضريبة القيمة المضافة.")),
@@ -121,6 +127,7 @@ def advisory():
 <h1 class="cine-letters">{t("Executive advice for the decisions that matter.","مشورة تنفيذية لقراراتك المهمة.")}</h1>
 <p class="lead" style="margin-top:18px">{t("The first step for entrepreneurs, business owners, executives and content creators. A short questionnaire before the session, advice during it, and within 24 hours a one-page memo with an initial read and the recommended path.","الخطوة الأولى لرواد الأعمال وأصحاب المنشآت والتنفيذيين وصنّاع المحتوى: استبيان قصير قبل الجلسة، ومشورة خلالها، وخلال 24 ساعة مذكرة من صفحة واحدة فيها قراءة مبدئية والمسار الموصى به.")}</p>
 <div class="btn-row"><a class="btn btn--ac" href="#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><a class="btn btn--line" href="#fees">{t("Engagement options","خيارات التعاقد")}</a></div>
+{reassure()}
 <ul class="facts"><li>{money("750")} {t("incl. VAT","شاملة الضريبة")}</li><li>{t("One 60-minute remote session","جلسة واحدة 60 دقيقة عن بُعد")}</li><li>{t("Sun–Thu, 2–4 pm","الأحد–الخميس، 2–4 مساءً")}</li></ul></div>
 <div class="memo"><span class="pill">{t("Illustrative example","نموذج توضيحي")}</span>
 <div class="memo-head"><b>{t("Recommendations memo","مذكرة توصيات")}</b><span>{t("Issued within 24 hours","تصدر خلال 24 ساعة")}</span></div>

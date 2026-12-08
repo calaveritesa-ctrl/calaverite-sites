@@ -110,7 +110,7 @@ def build_one(S):
             page(SITE,'brands.html',t('Our brands','علاماتنا')+' — '+full,t('VÉRITÉ, a luxury fragrance house.','VÉRITÉ، دار عطور فاخرة.'),'brands.html',body,nav())
         body=f'''{phero([H,(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Let us talk.","لنتحدث."),t("For partnership, project and business enquiries.","لاستفسارات الشراكة والمشاريع والأعمال."))}
 <section class="band" style="padding-top:10px"><div class="wrap split"><div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b><a href="mailto:{S['mail']}" style="text-decoration:none">{S['mail']}</a></b></div><div><span>{t("Head office","المقر الرئيسي")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div><div><span>{t("Response time","مدة الرد")}</span><b>{t("Within two business days","خلال يومي عمل")}</b></div></div>
-{zoho_form()}</div></section>'''
+{zoho_form(sector=S['key'])}</div></section>'''
         page(SITE,'contact.html',t('Contact','تواصل')+' — '+full,t('Contact us.','تواصل معنا.'),'contact.html',body,nav())
     finish(SITE,pages)
 def build():

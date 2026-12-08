@@ -29,6 +29,8 @@ def index():
 <section class="band"><div class="wrap"><div class="head center"><p class="eyebrow" style="color:var(--muted)">{t("Group sectors","قطاعات المجموعة")}</p><h2>{t("One identity. Six sectors.","هوية واحدة، وستة قطاعات.")}</h2></div>
 <div class="lwall">{"".join(f'<a href="{ext(x)}" style="--ac:{x["ac"]}" aria-label="{t(*x["name"])}">{logo("logo--md",x["sub"])}<span>{t(*x["name"])}</span></a>' for x in SECTORS)}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>{t("Our sectors.","قطاعاتنا.")}</h2><p class="sub">{t("Six sectors, each with its own team, leadership and website.","ستة قطاعات، لكل منها فريقه وقيادته وموقعه.")}</p></div>{secs}</div></section>
+<section class="band dark"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("CALAVERITE Management Consulting","كالافيريت للاستشارات الإدارية")}</p><p class="sub" style="margin-top:8px;font-size:20px;line-height:1.7">{t("Looking for advice for your business? Start with a first advisory session with Calaverite Consulting: 60 minutes, SAR 750 incl. VAT.","تبحث عن استشارة لمنشأتك؟ ابدأ بالجلسة الاستشارية الأولى مع كالافيريت للاستشارات الإدارية: 60 دقيقة، 750 ريالًا شاملة الضريبة.")}</p></div>
+<div class="btn-row" style="align-self:center;justify-content:flex-end"><a class="btn btn--light" href="https://consulting.calaverite.sa/{'' if core.L=='ar' else 'en/'}#book">{t("Book your first session ›","اطلب الجلسة الأولى ›")}</a></div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><h2>{t("In numbers.","بالأرقام.")}</h2></div>
 <style>.stats.two{{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){{.stats.two{{grid-template-columns:1fr}}}}</style><div class="stats two"><div class="stat"><b data-count="6">6</b><span>{t("Sectors, each run as an independent business unit","قطاعات، يُدار كل منها وحدةَ أعمال مستقلة")}</span></div>
 <div class="stat"><b data-count="12" data-pre="{t('','+')}" data-suf="{t('+','')}">{t("12+","+12")}</b><span>{t("Years of leadership experience in founding and growing companies","عامًا من الخبرة القيادية في تأسيس الشركات وتنميتها")}</span><small style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted)">{t('Since 2014 — see the career record on the <a href="leadership.html">Leadership</a> page.','منذ 2014، وفق السيرة المهنية في صفحة <a href="leadership.html">القيادة</a>.')}</small></div>
@@ -121,7 +123,7 @@ def contact():
 <div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</b></div>
 <div><span>{t("Response time","مدة الرد")}</span><b>{t("Within two business days","خلال يومي عمل")}</b></div>
 <div style="border-top:1px solid var(--line);padding-top:18px"><span>{t("Looking for a sector service?","تبحث عن خدمة قطاع؟")}</span><b><a href="sectors.html" style="text-decoration:none">{t("Visit our sector websites","زر مواقع قطاعاتنا")} ↗</a></b></div></div>
-{zoho_form()}
+{zoho_form(sector='holding')}
 </div></section>'''
     page(SITE,'contact.html',t('Contact — CALAVERITE','تواصل — كالافيريت'),t('Contact CALAVERITE Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
 # صفحة «انضم إلينا» (hr-20261206-careers، طلب سلطان 6 ديسمبر 2026).
