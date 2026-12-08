@@ -74,7 +74,7 @@ def index():
     VALS=[3.2,2.0,3.6,2.8,3.1,1.8]  # منشأة افتراضية — مثال توضيحي فقط
     ill=t("Illustrative example — fictional business","مثال توضيحي لمنشأة افتراضية")
     _ra=t("Illustration: a fictional business scored across six areas","رسم توضيحي لتقييم منشأة افتراضية في ستة محاور")
-    rad=ds.radar(AX,VALS,_ra,R=140,cls='rd-d')+ds.radar(AX,VALS,_ra,R=70,fs=24,cls='rd-m')
+    rad=ds.radar(AX,VALS,_ra,R=140,fs=21,cls='rd-d',wrap=True)+ds.radar(AX,VALS,_ra,R=96,fs=24,cls='rd-m',wrap=True)
     assure=''.join(f'<li>{ds.CHECK}{x}</li>' for x in [t("SAR 750 incl. VAT","750 ريالًا شاملة الضريبة"),t("Written recommendation memo within 24 hours","مذكرة توصيات مكتوبة خلال 24 ساعة"),t("Credited to your first engagement within 14 days","تُخصم من أول خدمة تتعاقد عليها خلال 14 يومًا")])
     def stp(k,h,p,rows,href,more):
         dl=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)
@@ -196,9 +196,15 @@ def _radar(cur,tgt,labels,cap_cur,cap_tgt):
     dots=''.join(f'<circle class="dt" cx="{pt(i,v)[0]:.1f}" cy="{pt(i,v)[1]:.1f}" r="5"/>' for i,v in enumerate(cur))
     labs=''
     for i,l in enumerate(labels):
-        x,y=pt(i,5,R+30); anc='middle' if abs(x-cx)<20 else ('start' if x>cx else 'end')
-        labs+=f'<text x="{x:.1f}" y="{y+6:.1f}" text-anchor="{anc}">{l} · {cur[i]}</text>'
-    return (f'<svg class="radar" viewBox="-60 0 640 500" role="img" aria-label="{cap_cur}"><g class="grid">{rings}{spokes}</g>'
+        x,y=pt(i,5,R+30); right=x>cx
+        # في RTL يبدأ النص من اليمين، فنعكس الارتكاز كي يمتد الوسم بعيدًا عن الرسم
+        anc='middle' if abs(x-cx)<20 else (('end' if right else 'start') if core.L=='ar' else ('start' if right else 'end'))
+        import re as _re
+        parts=[p for p in _re.split(r'(?<=&) | (?=و)',l) if p]+[f'{cur[i]}/5']
+        n=len(parts); y0=y+6-(n-1)*18 if y<cy-R else (y+6-(n-1)*9 if y<cy+R else y+6)
+        labs+=f'<text x="{x:.1f}" y="{y0:.1f}" text-anchor="{anc}">'+''.join(f'<tspan x="{x:.1f}" dy="{0 if k==0 else 1.15}{"" if k==0 else "em"}"{" class=sc" if k==n-1 else ""}>{p}</tspan>' for k,p in enumerate(parts))+'</text>'
+    alt=t("Illustrative example: business scores across six dimensions out of 5 — ","مثال توضيحي: درجات المنشأة في ستة محاور من 5 — ")+t("; ","؛ ").join(f"{l} {cur[i]} ({cap_tgt}: {tgt[i]})" for i,l in enumerate(labels))
+    return (f'<svg class="radar" viewBox="-85 0 690 500" role="img" aria-label="{alt}"><g class="grid">{rings}{spokes}</g>'
             f'<polygon class="tg" points="{tp}"/><polygon class="cu" points="{cp}"/>{dots}<g class="lb">{labs}</g></svg>'
             f'<div class="rlegend"><span><i class="k1"></i>{cap_cur}</span><span><i class="k2"></i>{cap_tgt}</span></div>')
 
@@ -230,6 +236,8 @@ CHART_CSS="""<style>
 .rlegend i{display:inline-block;width:26px;height:4px;vertical-align:middle;margin-inline-end:8px;background:var(--ac)}.rlegend i.k2{background:#8A6A2E}
 .rlist{list-style:none;padding:0;margin:18px 0 0}.rlist li{padding:14px 0;border-top:1px solid rgba(0,0,0,.08);font-size:17px;line-height:1.6}.rlist li b{display:block;color:var(--ac)}
 @media(max-width:860px){.rwrap{grid-template-columns:1fr}}
+@media(max-width:520px){.radar .lb text{font-size:23px}}
+.radar .lb .sc{fill:var(--ac)}
 @media (prefers-reduced-motion:reduce){.flow:before{transform:none}.flow .nd{opacity:1;transform:none}.radar .cu{transform:none;opacity:1}.radar .tg,.radar .dt{opacity:1}}
 </style>"""
 

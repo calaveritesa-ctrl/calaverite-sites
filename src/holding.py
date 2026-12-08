@@ -4,7 +4,7 @@ from data import SECTORS
 # نظام التصميم 2026-12 (committee-20261208-sites-9plus، الخيار أ، اعتماد سلطان 8 ديسمبر 2026 و«اعملها الان»)
 SITE=dict(key='holding',url='https://calaverite.sa/',sub='HOLDING COMPANY',ac='#000000',ac2='#000000',acs='#f5f5f7',
   brand=('Calaverite Holding','كالافيريت القابضة'),brand_full=('Calaverite Holding Company','شركة كالافيريت القابضة'),mail='info@calaverite.sa',
-  images=['sultan-aldalbahi.webp'],
+  images=['sultan-aldalbahi.webp','sultan-aldalbahi.jpg'],
   legal_links=[('privacy.html',None)],
   redirects='/advisory https://consulting.calaverite.sa/advisory 301\n/en/advisory https://consulting.calaverite.sa/en/advisory 301\n/advisory.html https://consulting.calaverite.sa/advisory 301\n/terms https://consulting.calaverite.sa/terms 301\n/en/terms https://consulting.calaverite.sa/en/terms 301\n/terms.html https://consulting.calaverite.sa/terms 301\n/governance.html /governance 301\n')
 def nav(): return [('about.html',t('About','من نحن')),('sectors.html',t('Sectors','القطاعات')),('governance.html',t('Governance','الحوكمة')),('leadership.html',t('Leadership','القيادة')),('contact.html',t('Contact','تواصل'))]
@@ -54,7 +54,7 @@ def index():
 <section class="blk" id="governance" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("How we run the group","كيف ندير المجموعة")}</h2><p>{t("Every sector works to its own plan and indicators; every decision follows written authorities.","كل قطاع يعمل بخطته ومؤشراته، وكل قرار يمر بصلاحيات مكتوبة.")}</p></div>{gov3()}
 <p style="margin-top:var(--s5)"><a class="tlink" style="color:#000" href="{core.clean('governance.html')}">{t("Read the governance framework","اقرأ إطار الحوكمة")}</a></p></div></section>
 {cons_band()}
-<section class="blk" id="leadership"><div class="wrap lgrid"><img src="{img('sultan-aldalbahi.webp')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy" decoding="async">
+<section class="blk" id="leadership"><div class="wrap lgrid"><picture><source type="image/webp" srcset="{img('sultan-aldalbahi.webp')}"><img src="{img('sultan-aldalbahi.jpg')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy" decoding="async"></picture>
 <div><p class="role">{t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</p><p class="name">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
 <p style="margin:0 0 var(--s3);display:flex;gap:14px;align-items:baseline"><b style="font-size:40px;font-weight:600;line-height:1" class="num">{t("12+","+12")}</b><span style="color:var(--ink2)">{t("years of executive experience, since 2014","عامًا من الخبرة التنفيذية، منذ 2014")}</span></p>
 <a class="tlink" style="color:#000" href="{core.clean('leadership.html')}">{t("Full biography and memberships","السيرة الكاملة والعضويات")}</a></div></div></section>
@@ -94,7 +94,7 @@ def leadership():
            t("His career has centred on founding, developing and leading businesses in contracting, real estate, business services and commerce: turning opportunities into operating companies, building organisational structures and leading growth.","تركّزت مسيرته على تأسيس الأعمال وتطويرها وقيادتها في المقاولات والعقار وخدمات الأعمال والتجارة: تحويل الفرص إلى شركات قائمة، وبناء الهياكل التنظيمية، وقيادة النمو."),
            t("At Calaverite Holding he leads the development of the Group and its sectors under one governance framework.","يقود في كالافيريت القابضة تطوير المجموعة وقطاعاتها ضمن إطار حوكمة واحد.")]
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Leadership','القيادة'))],t("Leadership","القيادة"),t("Leadership","القيادة"))}
-<section class="blk" style="padding-top:0"><div class="wrap lgrid" style="align-items:start"><img src="{img('sultan-aldalbahi.webp')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" decoding="async">
+<section class="blk" style="padding-top:0"><div class="wrap lgrid" style="align-items:start"><picture><source type="image/webp" srcset="{img('sultan-aldalbahi.webp')}"><img src="{img('sultan-aldalbahi.jpg')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" decoding="async"></picture>
 <div><p class="role">{t("Founding Partner and Chief Executive Officer — Calaverite Holding","الشريك المؤسس والرئيس التنفيذي — كالافيريت القابضة")}</p><p class="name">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
 <p style="margin:0 0 var(--s3);display:flex;gap:14px;align-items:baseline"><b style="font-size:40px;font-weight:600;line-height:1" class="num">{t("12+","+12")}</b><span style="color:var(--ink2)">{t("years of executive experience, since 2014","عامًا من الخبرة التنفيذية، منذ 2014")}</span></p>
 {"".join(f'<p style="color:var(--ink2)">{p}</p>' for p in paras)}
