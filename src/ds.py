@@ -172,7 +172,7 @@ section.tintbg{background:var(--acs)}
 .hband .btn{background:#fff;color:#000;border-color:#fff}
 .hband .fine{color:#a1a1a6}
 .lgrid{display:grid;grid-template-columns:4fr 8fr;gap:var(--s6);align-items:center}
-.lgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.lgrid picture{display:block;min-width:0}.lgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
 .lgrid .role{font-size:16px;color:var(--muted);margin:0 0 8px}
 .lgrid .name{font-size:34px;font-weight:600;margin:0 0 var(--s3)}
 .recl{list-style:none;margin:0 0 var(--s4);padding:0;border-top:1px solid var(--line2)}
@@ -364,9 +364,15 @@ def finish2(site, pages, webp=()):
     if site.get('redirects'): open(os.path.join(root, '_redirects'), 'w').write(site['redirects'])
 
 # ---------- code-generated visuals (no stock photography) ----------
-def radar(labels, vals, aria, navy='#1B3A5C', R=120, fs=18, cls=''):
+def _wrap_label(l):
+    # وسم على سطرين عند « & » أو قبل «و» العطف، ليضيق عرض الرسم ويكبر خطه على الجوال (web-20261204-charts)
+    import re
+    return [p for p in re.split(r'(?<=&) | (?=و)', l) if p]
+
+def radar(labels, vals, aria, navy='#1B3A5C', R=120, fs=18, cls='', wrap=False):
     cx, cy = 0, 0
-    lw = max(len(l) for i, l in enumerate(labels) if i not in (0, 3)) * fs * 0.47
+    lines = [(_wrap_label(l) if wrap else [l]) for l in labels]
+    lw = max(len(p) for i, ls in enumerate(lines) if i not in (0, 3) for p in ls) * fs * 0.47
     half = R + 22 + lw + 6
     top = R + 32 + 2.6 * fs
     def pt(i, r):
@@ -378,12 +384,14 @@ def radar(labels, vals, aria, navy='#1B3A5C', R=120, fs=18, cls=''):
     weak = sorted(range(6), key=lambda i: vals[i])[:2]
     dots = ''.join('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s" stroke="%s" stroke-width="2.5"/>' % (pt(i, R * v / 5) + (('6.5', '#fff') if i in weak else ('4.5', navy)) + (navy,)) for i, v in enumerate(vals))
     txt = ''
-    for i, (l, v) in enumerate(zip(labels, vals)):
+    for i, (ls, v) in enumerate(zip(lines, vals)):
         x, y = pt(i, R + 22)
         anc = 'middle' if abs(x) < 5 else ('start' if x > 0 else 'end')
-        if anc == 'middle': y = y - 1.4 * fs - 6 if y < 0 else y + fs + 8
-        else: y -= fs * 0.55
-        txt += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anc}" font-size="{fs}" fill="#3a3a3c" font-family="Plex">{l}</text><text x="{x:.1f}" y="{y+fs*1.2:.1f}" text-anchor="{anc}" font-size="{fs}" font-weight="600" fill="{navy}" font-family="Plex">{v:.1f}</text>'
+        ex = (len(ls) - 1) * fs * 1.2
+        if anc == 'middle': y = y - 1.4 * fs - 6 - ex if y < 0 else y + fs + 8
+        else: y -= fs * 0.55 + ex / 2
+        txt += ''.join(f'<text x="{x:.1f}" y="{y+k*fs*1.2:.1f}" text-anchor="{anc}" font-size="{fs}" fill="#3a3a3c" font-family="Plex">{p}</text>' for k, p in enumerate(ls))
+        txt += f'<text x="{x:.1f}" y="{y+len(ls)*fs*1.2:.1f}" text-anchor="{anc}" font-size="{fs}" font-weight="600" fill="{navy}" font-family="Plex">{v:.1f}</text>'
     return f'<svg class="{cls}" viewBox="{-half:.0f} {-top:.0f} {2*half:.0f} {2*top:.0f}" direction="ltr" role="img" aria-label="{aria}"><g class="shape-wrap">{g}<polygon class="shape" points="{shp}" fill="rgba(27,58,92,.14)" stroke="{navy}" stroke-width="2.5"/>{dots}</g>{txt}</svg>'
 
 def facade_svg(aria, w=480, h=600, ink='#1d1d1f'):

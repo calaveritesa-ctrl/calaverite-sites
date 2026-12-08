@@ -57,7 +57,7 @@ def build_one(S):
     """موقع التجزئة على نظام التصميم 2026-12 (اتساق الهوية ومراجعة الصور فقط؛ متجر فيريت خارج النطاق)."""
     import ds
     X=EXTRA[S['key']]
-    SITE=dict(S); SITE['images']=['retail-1440.webp','retail-800.webp']
+    SITE=dict(S); SITE['images']=['retail-1440.webp','retail-800.webp','retail.jpg']
     SITE.update(brand=('Retail & Commerce','للتجزئة والتجارة'),brand_full=('Calaverite Retail & Commerce','كالافيريت للتجزئة والتجارة'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),body_class='',
                 redirects='/approach /about 301\n/en/approach /en/about 301\n/approach.html /about 301\n')
     def nav(): return [('about.html',t('About the sector','عن القطاع')),('services.html',t('Services','الخدمات')),('brands.html',t('Our brands','علاماتنا')),('contact.html',t('Contact','تواصل'))]
@@ -71,7 +71,7 @@ def build_one(S):
         tag=t("Brands built with care. Operated with precision.","علامات تُبنى بعناية، وتُدار بدقة.")
         about=t("Calaverite Retail & Commerce builds and operates consumer brands across product development, digital commerce and distribution.","تبني كالافيريت للتجزئة والتجارة العلامات الاستهلاكية وتشغّلها، من تطوير المنتج إلى التجارة الرقمية والتوزيع.")
         alt=t("VÉRITÉ fragrance set in its presentation box","مجموعة عطور VÉRITÉ في علبة العرض")
-        pic=f'<picture><source type="image/webp" srcset="/img/retail-800.webp 800w, /img/retail-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw"><img src="/img/retail-1440.webp" width="1440" height="812" alt="{alt}" decoding="async" style="width:100%;height:auto;border-radius:6px"></picture>'
+        pic=f'<picture><source type="image/webp" srcset="/img/retail-800.webp 800w, /img/retail-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw"><img src="/img/retail.jpg" width="1440" height="812" alt="{alt}" decoding="async" style="width:100%;height:auto;border-radius:6px"></picture>'
         verite=f'<p class="sub">{t("Its brands include","ومن علاماتها")} <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a></p>'
         svc="".join(f'<div class="svc" id="s{i}"><div><div class="n">{i:02d}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div><div><ul>{"".join(f"<li>{t(*x)}</li>" for x in xs)}</ul></div></div>' for i,(a,d,xs) in enumerate(X["services"],1))
         req=(f'<section class="blk" id="request" style="background:var(--soft)"><div class="wrap split" style="align-items:start"><div><h2>{t("Partnerships, wholesale and supply","الشراكات والجملة والتوريد")}</h2><p class="sub">{t("Include the following in your request, and we reply within two business days.","اذكر في طلبك ما يلي، ونرد خلال يومي عمل.")}</p>'
