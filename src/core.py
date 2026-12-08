@@ -5,6 +5,12 @@ svg=open(os.path.join(SRC,'logo.svg')).read()
 LW,LH=re.search(r'viewBox="0 0 (\d+) (\d+)"',svg).groups()
 LPATH=re.search(r'd="([^"]+)"',svg).group(1)
 L='ar'
+
+def bg(u):
+    """خلفية WebP مع JPG احتياطيًا (design-20261207-5): المتصفح الذي لا يفهم image-set يبقى على JPG"""
+    w=u.rsplit('.',1)[0]+'.webp'
+    return f"background-image:url({u});background-image:image-set(url('{w}') type('image/webp'),url('{u}') type('image/jpeg'))"
+
 def t(en,ar): return ar if L=='ar' else en
 def logo(cls,sub):
     return f'<span class="logo {cls}"><svg viewBox="0 0 {LW} {LH}" role="img" aria-label="CALAVERITE"><path d="{LPATH}"/></svg><small>{sub}</small></span>'
@@ -473,7 +479,10 @@ def finish(site,pages):
     fav=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{site["ac"]}"/><text x="32" y="44" font-family="Arial" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">C</text></svg>'
     open(os.path.join(root,'favicon.svg'),'w').write(fav)
     imgd=os.path.join(root,'img'); os.makedirs(imgd,exist_ok=True)
-    for im in site.get('images',[]): shutil.copy(os.path.join(SRC,'img',im),imgd)
+    for im in site.get('images',[]):
+        shutil.copy(os.path.join(SRC,'img',im),imgd)
+        wp=os.path.join(SRC,'img',os.path.splitext(im)[0]+'.webp')
+        if os.path.exists(wp): shutil.copy(wp,imgd)
     shutil.copy(os.path.join(SRC,'img','og-'+site['key']+'.png'),os.path.join(imgd,'og.png')); shutil.copy(os.path.join(SRC,'img','icon-'+site['key']+'.png'),os.path.join(imgd,'icon.png'))
     urls=[]
     for f in pages:

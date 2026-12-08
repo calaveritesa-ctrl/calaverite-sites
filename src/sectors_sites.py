@@ -74,7 +74,7 @@ def build_one(S):
         note=f'<p class="note" style="margin-top:26px;font-size:15px;color:var(--ink2)">{t(*X["note"])}</p>' if X.get('note') else ''
         cta=f'''<section class="band dark"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Work with us","اعمل معنا")}</p><h2>{t("Let us explore it together.","لنستكشفها معًا.")}</h2><p class="sub">{t("We welcome partnership and project opportunities in this sector." if S['key']!='retail' else "For brand partnerships, wholesale and supply.","نرحّب بفرص الشراكة والمشاريع في هذا القطاع." if S['key']!='retail' else "للشراكات بين العلامات، والبيع بالجملة، والتوريد.")}</p></div><div class="btn-row" style="align-self:center;justify-content:flex-end"><a class="btn btn--light" href="contact.html">{t("Contact us","تواصل معنا")}</a><a class="btn btn--ghost" href="services.html">{t("Our services","خدماتنا")}</a></div></div></section>'''
         brand_card=f'''<section class="band tint"><div class="wrap split"><div><p class="eyebrow">{t("Owned brand","علامة مملوكة")}</p><h2>VÉRITÉ</h2><p class="sub">{t("A luxury fragrance house crafting refined, contemporary scents for a discerning clientele.","دار عطور فاخرة تصنع روائح راقية ومعاصرة لعملاء ذوي ذوق رفيع.")}</p><div class="btn-row" style="margin-top:26px"><a class="btn btn--ac" href="https://verite-sa.com" target="_blank" rel="noopener">{t("Visit the store","زيارة المتجر")} ↗</a></div></div><div class="card" style="text-align:center;padding:64px 32px"><div class="maison">VÉRITÉ</div><p style="margin-top:18px">verite-sa.com</p></div></div></section>'''
-        body=f'''<section class="cine"><div class="bg" style="background-image:url({img})"></div><div class="in-wrap">
+        body=f'''<section class="cine"><div class="bg" style="{core.bg(img)}"></div><div class="in-wrap">
 <p class="eyebrow">{t(*S['k'])}</p><h1 class="cine-letters">{name}</h1><p class="tag">{t(*X['tag'])}</p>
 <div class="btn-row"><a class="btn btn--ac" href="services.html">{t("Our services","خدماتنا")}</a><a class="btn btn--line" href="contact.html">{t("Contact us","تواصل معنا")}</a></div>
 </div><span class="scroll-hint" aria-hidden="true"></span></section>
@@ -87,7 +87,7 @@ def build_one(S):
 {cta}'''
         page(SITE,'index.html',full,t(*S['desc']),'index.html',body,nav())
         body=f'''{phero([H,(None,t("About the sector","عن القطاع"))],t("About the sector","عن القطاع"),name,t(*X['tag']))}
-<div class="zoomwrap"><div class="banner" style="background-image:url({img})"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img)}"></div></div>
 <section class="band"><div class="wrap grid2"><div><p class="eyebrow">{t("Who we are","من نحن")}</p><h2>{t("One of CALAVERITE Holding's sectors.","أحد قطاعات كالافيريت القابضة.")}</h2></div><div><p class="sub" style="margin-top:0">{t(*X['about'])}</p><p class="sub">{t("Each CALAVERITE sector runs with a dedicated team and clear accountability, under the Group's governance and commercial registration.","يعمل كل قطاع في كالافيريت بفريق ومسؤوليات واضحة، ضمن إطار حوكمة المجموعة وسجلها التجاري.")}</p></div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Who we work with","مع من نعمل")}</p><h2>{t("Our partners and clients.","شركاؤنا وعملاؤنا.")}</h2></div>
 <div class="pillars">{"".join(f'<div><div class="n">0{i}</div><h3>{t(*a)}</h3><p>{t(*d)}</p></div>' for i,(a,d) in enumerate(X["partners"],1))}</div></div></section>

@@ -61,7 +61,7 @@ def booking_section(sec_id="book"):
 {booking_form()}</div></section>'''
 
 def index():
-    body=f'''<section class="cine"><div class="bg" style="background-image:url({img('consulting.jpg')})"></div><div class="in-wrap">
+    body=f'''<section class="cine"><div class="bg" style="{core.bg(img('consulting.jpg'))}"></div><div class="in-wrap">
 <p class="eyebrow">{t("CALAVERITE Management Consulting","كالافيريت للاستشارات الإدارية")}</p>
 <h1 class="cine-letters">{t("Clearer decisions. Leaner operations. Disciplined growth.","قرارات أوضح. تشغيل أكفأ. نمو منضبط.")}</h1>
 <p class="tag">{t("We work with business owners and growing companies to diagnose what holds them back, and to turn it into measurable results.","نعمل مع أصحاب المنشآت والشركات النامية على تشخيص ما يعيقها، وتحويله إلى نتائج قابلة للقياس.")}</p>
@@ -130,7 +130,7 @@ def advisory():
 <h4>{t("30-day plan","خطة 30 يومًا")}</h4><ol><li>{t("A three-tier rate card for collaborations.","قائمة أسعار للتعاونات من ثلاث فئات.")}</li><li>{t("A standard contract for all brands.","عقد موحّد مع جميع العلامات.")}</li><li>{t("Separate business and personal accounts.","فصل الحساب التجاري عن الشخصي.")}</li></ol>
 <div class="memo-foot">{t("One page: decision, recommendation, plan and risks.","صفحة واحدة: القرار، والتوصية، والخطة، والمخاطر.")}</div></div>
 </div></section>
-<div class="zoomwrap"><div class="banner" style="background-image:url({img('consulting.jpg')})"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img('consulting.jpg'))}"></div></div>
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("How it works","آلية العمل")}</p><h2>{t("The session is one part of a structured engagement.","الجلسة جزء من تكليف منظم قبلها وبعدها.")}</h2></div>
 <div class="grid3">{"".join(f'<div class="card"><div class="k">{w}</div><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for w,h,xs in phases)}</div></div></section>
 <section class="band" id="fees"><div class="wrap"><div class="head"><p class="eyebrow">{t("Engagement options","خيارات التعاقد")}</p><h2>{t("One session. A clear fee.","جلسة واحدة، وأتعاب واضحة.")}</h2><p class="sub">{t("One first session for every new client; the recommended path follows.","جلسة أولى لكل عميل جديد، ثم المسار الموصى به.")}</p></div>
@@ -312,7 +312,7 @@ def membership():
 <h4>{t("Next 30 days","الثلاثون يومًا القادمة")}</h4><ol><li>{t("Branch business case and break-even.","دراسة الفرع ونقطة التعادل.")}</li><li>{t("Job descriptions for the two new roles.","الأوصاف الوظيفية للوظيفتين الجديدتين.")}</li><li>{t("Supplier terms renegotiation.","إعادة التفاوض على شروط الموردين.")}</li></ol>
 <div class="memo-foot">{t("Figures are illustrative.","الأرقام توضيحية.")}</div></div>
 </div></section>
-<div class="zoomwrap"><div class="banner" style="background-image:url({img('riyadh-mono.jpg')})" role="img" aria-label="{t("Riyadh","الرياض")}"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img('riyadh-mono.jpg'))}" role="img" aria-label="{t("Riyadh","الرياض")}"></div></div>
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Who it is for","لمن العضوية")}</p><h2>{t("For owners who carry the business themselves.","للمالك الذي يحمل منشأته بنفسه.")}</h2><p class="sub">{t("Businesses run by their owners, and family businesses, that do not have a strategy or operations lead of their own.","المنشآت التي يديرها مالكوها والشركات العائلية، التي ليس لديها مدير استراتيجية أو عمليات.")}</p></div>
 <div class="grid4">{"".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in common)}</div></div></section>
 <section class="band soft" id="levels"><div class="wrap"><div class="head"><p class="eyebrow">{t("Membership levels","مستويات العضوية")}</p><h2>{t("Three levels. One standard of advice.","ثلاثة مستويات، ومعيار واحد للمشورة.")}</h2><p class="sub">{t("Each level is defined by its scope, meeting rhythm and response time.","كل مستوى يُحدَّد بنطاقه وإيقاع لقاءاته وسرعة الرد.")}</p></div>
@@ -349,7 +349,7 @@ def transformation():
 {"".join(f'<div class="row"><span>{x}</span><b>✓</b></div>' for x in [t("Less time on daily follow-up","وقت أقل في المتابعة اليومية"),t("A daily view of performance","رؤية يومية للأداء"),t("No request or customer overlooked","لا طلب ولا عميل يُغفَل"),t("Growth with a leaner team","نمو بفريق أصغر"),t("Decisions remain with you","القرار يبقى بيدك")])}
 <div class="memo-foot">{t("Outcomes vary by business and are defined at the diagnostic stage.","تختلف النتائج حسب المنشأة، وتتحدد في مرحلة التشخيص.")}</div></div>
 </div></section>
-<div class="zoomwrap"><div class="banner" style="background-image:url({img('riyadh-mono.jpg')})" role="img" aria-label="{t("Riyadh","الرياض")}"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img('riyadh-mono.jpg'))}" role="img" aria-label="{t("Riyadh","الرياض")}"></div></div>
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Who it is for","لمن الخدمة")}</p><h2>{t("For owner-led businesses.","للمنشآت التي يديرها مالكوها.")}</h2><p class="sub">{t("Entrepreneurs and owners of small and growing businesses who still carry the operation themselves.","رواد الأعمال وأصحاب المنشآت الصغيرة والناشئة الذين ما زالوا يحملون عبء التشغيل بأنفسهم.")}</p></div>
 <div class="grid3"><div class="card"><div class="k">{t("Founders","رواد الأعمال")}</div><h3>{t("Establishing a business","يؤسسون منشآتهم")}</h3><p>{t("Build on the right operating model from day one rather than rebuilding later.","البناء على نموذج التشغيل الصحيح من اليوم الأول بدل إعادة البناء لاحقًا.")}</p></div>
 <div class="card"><div class="k">{t("Growing businesses","المنشآت الناشئة")}</div><h3>{t("Preparing to scale","تستعد للتوسع")}</h3><p>{t("Scale without proportional cost, and without the founder becoming the bottleneck.","التوسع دون تضخم التكاليف، ودون أن يصبح المؤسس عنق الزجاجة.")}</p></div>
@@ -390,7 +390,7 @@ def approach():
 def about():
     who=[(t("Entrepreneurs","رواد الأعمال"),t("Founding a business and making its first structural decisions.","يؤسسون منشآتهم ويتخذون قراراتها التأسيسية الأولى.")),(t("Small and growing businesses","المنشآت الصغيرة والناشئة"),t("Organising operations and preparing for growth.","تنظّم عملياتها وتستعد للنمو.")),(t("Medium and family businesses","المنشآت المتوسطة والعائلية"),t("Building governance, management systems and continuity.","تبني الحوكمة وأنظمة الإدارة والاستمرارية.")),(t("Content creators","صنّاع المحتوى"),t("Turning a personal brand into a structured business.","يحوّلون العلامة الشخصية إلى نشاط تجاري منظم."))]
     body=f'''{phero([HOME(),(None,t("About us","من نحن"))],t("About us","من نحن"),t("Management consulting measured by results.","استشارات إدارية تُقاس بالنتائج."),t("CALAVERITE Management Consulting is the advisory arm of CALAVERITE Holding, based in Riyadh.","كالافيريت للاستشارات الإدارية هي الذراع الاستشارية لكالافيريت القابضة، ومقرها الرياض."))}
-<div class="zoomwrap"><div class="banner" style="background-image:url({img('riyadh-mono.jpg')})"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img('riyadh-mono.jpg'))}"></div></div>
 <section class="band"><div class="wrap grid2">
 <div><p class="eyebrow">{t("Mission","رسالتنا")}</p><h2>{t("Better decisions, better-run businesses.","قرارات أفضل، ومنشآت تُدار بشكل أفضل.")}</h2></div>
 <div><p class="sub" style="margin-top:0">{t("We help business owners and growing companies diagnose where they stand, make better decisions and achieve measurable results.","نساعد أصحاب المنشآت والشركات النامية على معرفة أين تقف، واتخاذ قرارات أفضل، وتحقيق نتائج قابلة للقياس.")}</p><p class="sub">{t("Our advice draws on direct executive experience in founding and leading companies — and on the operating discipline of a diversified holding group.","تستند مشورتنا إلى خبرة تنفيذية مباشرة في تأسيس الشركات وقيادتها، وإلى الانضباط التشغيلي لمجموعة قابضة متنوعة.")}</p></div></div></section>

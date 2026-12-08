@@ -12,13 +12,13 @@ def sector_block(s,full=True):
     vis=t('Visit website','زيارة الموقع')
     brand=''
     if s['key']=='retail': brand=f'<div class="brand"><b>VÉRITÉ</b>{t("Owned brand — a luxury fragrance house crafting refined, contemporary scents.","علامة مملوكة — دار عطور فاخرة تصنع روائح راقية ومعاصرة.")} <a href="https://verite-sa.com" target="_blank" rel="noopener">verite-sa.com ↗</a></div>'
-    return f'''<article class="sector"><div class="img" style="background-image:url({img(s['img'])})" role="img" aria-label="{t(*s['name'])}"></div><div class="txt">
+    return f'''<article class="sector"><div class="img" style="{core.bg(img(s['img']))}" role="img" aria-label="{t(*s['name'])}"></div><div class="txt">
 <div class="slogo" style="--ac:{s['ac']}">{logo("logo--md",s["sub"])}</div><div class="k">{t(*s['k'])}</div><h3>{t(*s['name'])}</h3><p>{t(*s['desc'])}</p>
 <div class="btn-row"><a class="btn btn--line" href="{ext(s)}" style="border-color:{s['ac']};color:{s['ac']}">{vis} ↗</a></div>{brand}</div></article>'''
 def index():
     secs="".join(sector_block(s) for s in SECTORS)
     marq="".join(f'<span>{t(*s["name"])}<i>·</i></span>' for s in SECTORS)*2
-    body=f'''<section class="cine"><div class="bg" style="background-image:url({img('riyadh-kingdom.jpg')})"></div><div class="in-wrap">
+    body=f'''<section class="cine"><div class="bg" style="{core.bg(img('riyadh-kingdom.jpg'))}"></div><div class="in-wrap">
 <p class="eyebrow">{t("Saudi Holding Company · Riyadh","شركة قابضة سعودية · الرياض")}</p>
 <h1 style="margin:18px 0 6px"><span class="visually-hidden">{t("CALAVERITE Holding","كالافيريت القابضة")}</span>{logo("logo--hero","HOLDING COMPANY")}</h1>
 <p class="tag cine-letters">{t("Disciplined capital. Direct operation. Long-term value.","رأس مال منضبط. تشغيل مباشر. قيمة تدوم.")}</p>
@@ -65,7 +65,7 @@ def about():
     gm="".join(f'<li style="--c:{x["ac"]};--ac:{x["ac"]}"><a href="{ext(x)}"><em>{i+1:02d}</em><span class="gm-logo" aria-hidden="true">{logo("logo--nav",x["sub"])}</span><b>{t(*x["name"])}</b><span class="gm-host" dir="ltr">{x["host"].replace(".",".<wbr>",1)}<u>&nbsp;↗</u></span></a></li>' for i,x in enumerate(SECTORS))
     org="".join(f'<a href="{ext(x)}" style="--c:{x["ac"]};--ac:{x["ac"]}">{logo("logo--nav",x["sub"])}<b>{t(*x["name"])}</b><span>{x["host"]}</span></a>' for x in SECTORS)
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('About','من نحن'))],t("About","من نحن"),t("A Saudi diversified holding company.","شركة قابضة سعودية متنوعة."),t("Riyadh · Kingdom of Saudi Arabia","الرياض · المملكة العربية السعودية"))}
-<div class="zoomwrap"><div class="banner" style="background-image:url({img('riyadh-kingdom.jpg')});height:460px"></div></div>
+<div class="zoomwrap"><div class="banner" style="{core.bg(img('riyadh-kingdom.jpg'))};height:460px"></div></div>
 <section class="band"><div class="wrap grid2">
 <div><p class="eyebrow" style="color:var(--muted)">{t("Who we are","من نحن")}</p><h2>{t("We build, operate and grow businesses.","نؤسس الأعمال، ونشغّلها، وننمّيها.")}</h2></div>
 <div><p class="sub" style="margin-top:0">{t("CALAVERITE is a Saudi diversified holding company headquartered in Riyadh. It establishes and operates its own businesses, managing each sector as an independent business unit with its own leadership, team and accounts.","كالافيريت شركة قابضة سعودية متنوعة، مقرها الرياض. تؤسس أعمالها وتشغّلها، وتدير كل قطاع وحدةَ أعمال مستقلة بقيادتها وفريقها وحساباتها.")}</p><p class="sub">{t("Our growth is deliberate: we start focused, measure results, and expand on the strength of the numbers.","نمونا مدروس: نبدأ بتركيز، ونقيس النتائج، ونتوسع استنادًا إلى الأرقام.")}</p></div>
@@ -104,7 +104,7 @@ def leadership():
       t("His leadership approach combines strategic thinking with hands-on execution, with a focus on operational discipline, governance, capability building and turning opportunities into sustainable value.","يجمع أسلوبه القيادي بين التفكير الاستراتيجي والتنفيذ المباشر، مع التركيز على الانضباط التشغيلي والحوكمة وبناء القدرات وتحويل الفرص إلى قيمة مستدامة.")]
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Leadership','القيادة'))],t("Leadership","القيادة"),t("Leadership","القيادة"))}
 <section class="band" style="padding-top:0"><div class="wrap person">
-<div class="ph"><img src="{img('sultan-aldalbahi.jpg')}" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy"></div>
+<div class="ph"><picture><source srcset="{img('sultan-aldalbahi.webp')}" type="image/webp"><img src="{img('sultan-aldalbahi.jpg')}" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy"></picture></div>
 <div><div class="role">{t("Co-Founder & Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</div><h2>{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</h2><div class="org">{t("CALAVERITE Holding","كالافيريت القابضة")}</div>
 {"".join(f"<p>{p}</p>" for p in paras)}
 <h3 style="margin:34px 0 12px;font-size:20px">{t("Professional memberships","العضويات المهنية")}</h3><ul style="color:var(--ink2);padding-inline-start:20px">{"".join(f"<li>{m}</li>" for m in mem)}</ul>
