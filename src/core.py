@@ -445,9 +445,9 @@ def zoho_form(note="",sector=None):
 def ld_json(site):
     import json as _j
     if site['key']=='holding':
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE Holding","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":s['url']} for s in __import__('data').SECTORS]}
+        d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite Holding Company","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","email":"info@calaverite.sa","vatID":"313093608700003","address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":(HOLD+'sectors/'+s['slug']) if s.get('slug') else s['url']} for s in __import__('data').SECTORS]}
     else:
-        d={"@context":"https://schema.org","@type":"Organization","name":"CALAVERITE "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"CALAVERITE Holding","url":"https://calaverite.sa/"}}
+        d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"}}
     return _j.dumps(d,ensure_ascii=False)
 def page(site,fname,title,desc,active,body,nav):
     lang_attr='ar' if L=='ar' else 'en'; d='rtl' if L=='ar' else 'ltr'
