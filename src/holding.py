@@ -126,7 +126,7 @@ def contact():
     page(SITE,'contact.html',t('Contact — CALAVERITE','تواصل — كالافيريت'),t('Contact CALAVERITE Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
 # صفحة «انضم إلينا» (hr-20261206-careers، طلب سلطان 6 ديسمبر 2026).
 # ضع رابط formperma لنموذج Zoho للسير الذاتية (إشعار إلى hr@) هنا بعد إنشائه؛ حتى ذلك يظهر مسار البريد.
-CAREERS_FORM_URL=None
+CAREERS_FORM_URL="https://forms.zohopublic.com/sultancalav1/form/CalaveriteCareers/formperma/Q8DjNK3qWNZzOEWOeGilPZRqY6NjLZz4kw3WkyUyXlg"
 HR_MAIL='hr@calaverite.sa'
 def careers():
     fields=[t("Name","الاسم"),t("Email","البريد الإلكتروني"),t("Mobile","الجوال"),t("Field or sector of interest","المجال أو القطاع الذي يهمك"),t("Years of experience","سنوات الخبرة"),t("City","المدينة"),t("CV (PDF)","السيرة الذاتية (PDF)")]
