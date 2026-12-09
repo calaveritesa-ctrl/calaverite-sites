@@ -24,10 +24,11 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
+          TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/src" && cd "$RUNNER_TEMP/src"
-          git init -q && git remote add origin "https://github.com/$REPO.git"
-          git -c http.extraheader="AUTHORIZATION: bearer ${{ github.token }}" fetch -q --depth 1 origin "$SHA"
+          git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/$REPO.git"
+          git fetch -q --depth 1 origin "$SHA"
           git checkout -q FETCH_HEAD -- tools/health/check.py
 
       - name: Ensure dig is available
@@ -39,13 +40,13 @@ jobs:
       - name: Publish report to health-reports branch only
         env:
           REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
         run: |
           set -e
           STAMP=$(date -u +%Y%m%d-%H%M)
           mkdir -p "$RUNNER_TEMP/rep" && cd "$RUNNER_TEMP/rep"
-          git init -q && git remote add origin "https://github.com/$REPO.git"
-          AUTH="AUTHORIZATION: bearer ${{ github.token }}"
-          if git -c http.extraheader="$AUTH" fetch -q --depth 1 origin health-reports; then
+          git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/$REPO.git"
+          if git fetch -q --depth 1 origin health-reports; then
             git checkout -q -B health-reports FETCH_HEAD
           else
             git checkout -q --orphan health-reports
@@ -56,4 +57,4 @@ jobs:
           ls -1 reports | sort | head -n -60 | sed 's#^#reports/#' | xargs -r git rm -q --ignore-unmatch
           git add -A
           git -c user.name="calaverite-health" -c user.email="consulting@calaverite.sa" commit -q -m "health $STAMP"
-          git -c http.extraheader="$AUTH" push -q origin HEAD:refs/heads/health-reports
+          git push -q origin HEAD:refs/heads/health-reports
