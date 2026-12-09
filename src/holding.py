@@ -55,8 +55,9 @@ def index():
 <section class="blk" id="governance" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("How we run the group","كيف ندير المجموعة")}</h2><p>{t("Every sector works to its own plan and indicators; every decision follows written authorities.","كل قطاع يعمل بخطته ومؤشراته، وكل قرار يمر بصلاحيات مكتوبة.")}</p></div>{gov3()}
 <p style="margin-top:var(--s5)"><a class="tlink" style="color:#000" href="{core.clean('governance.html')}">{t("Read the governance framework","اقرأ إطار الحوكمة")}</a></p></div></section>
 {cons_band()}
-<section class="blk" id="leadership"><div class="wrap"><p class="role" style="font-size:16px;color:var(--muted);margin:0 0 8px">{t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</p><p class="name" style="font-size:34px;font-weight:600;margin:0 0 var(--s3)">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
-<a class="tlink" style="color:#000" href="{core.clean('leadership.html')}">{t("Leadership","القيادة")}</a></div></section>
+<section class="blk" id="leadership"><div class="wrap lgrid"><picture><source type="image/webp" srcset="{img('sultan-aldalbahi.webp')}"><img src="{img('sultan-aldalbahi.jpg')}" width="480" height="600" alt="{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}" loading="lazy" decoding="async"></picture>
+<div><p class="role">{t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")}</p><p class="name">{t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي")}</p>
+<a class="tlink" style="color:#000" href="{core.clean('leadership.html')}">{t("Leadership","القيادة")}</a></div></div></section>
 {contact_band()}'''
     page(SITE,'index.html',t('Calaverite Holding','كالافيريت القابضة'),t('Calaverite Holding is a Riyadh-based Saudi group with sectors in consulting, retail, real estate, events, culture and construction.','كالافيريت القابضة مجموعة سعودية في الرياض تدير قطاعات الاستشارات والتجزئة والعقار والفعاليات والثقافة والإنشاءات.'),None,body,nav())
 def about():
