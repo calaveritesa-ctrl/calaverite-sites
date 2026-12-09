@@ -155,7 +155,7 @@ def privacy():
     page(SITE,'privacy.html',t('Privacy — Calaverite','الخصوصية — كالافيريت'),t('Privacy notice.','إشعار الخصوصية.'),None,body,nav())
 
 # ===== صفحات القطاعات الناشئة داخل القابضة (الخيار أ) =====
-# صياغة الإنشاءات والعقار: الصيغة الأحوط المقترحة في legal-20261207-construction-claims (لا ادعاء إشراف هندسي أو مقاولات بلا ترخيص).
+# صياغة الإنشاءات والعقار: الصيغة المحسّنة المعتمدة من سلطان 9/12 في legal-20261207-construction-claims (لا ادعاء إشراف هندسي أو مقاولات بلا ترخيص).
 SP={
  'realestate':dict(motif='realestate',
    lead=("Real estate development and investment for the Group, marketed through licensed brokers and real estate marketers.","تطوير عقاري واستثمار لصالح المجموعة، وتسويق عبر وسطاء ومسوّقين عقاريين مرخّصين."),
@@ -167,7 +167,7 @@ SP={
    need=[("Location of the land or property","موقع الأرض أو العقار"),("Area","المساحة"),("Type of partnership you propose","نوع الشراكة المقترحة"),("Your role (owner, developer, licensed broker)","صفتك (مالك، مطور، وسيط مرخّص)")],
    act=("Send a partnership request","أرسل طلب شراكة")),
  'construction':dict(motif='construction',
-   lead=("Calaverite Construction receives requests for infrastructure, urban and residential projects and coordinates their delivery with classified contractors and licensed engineering offices, under the applicable regulations.","تستقبل كالافيريت للإنشاءات طلبات مشاريع البنية التحتية والتطوير العمراني والسكني، وتنسّق تنفيذها مع مقاولين مصنفين ومكاتب هندسية مرخّصة وفق الأنظمة المعمول بها."),
+   lead=("Calaverite Construction receives requests for infrastructure, urban and residential projects, refers their delivery to classified contractors and licensed engineering offices, and follows it up.","تستقبل كالافيريت للإنشاءات طلبات مشاريع البنية التحتية والتطوير العمراني والسكني، وتُحيل تنفيذها إلى مقاولين مصنفين ومكاتب هندسية مرخّصة وتتابعه."),
    scope=[(("Project coordination for owners","تنسيق المشاريع لصالح الملاك"),("Scope, schedule and cost tracked for the owner, with regular reporting.","متابعة النطاق والجدول والتكلفة لصالح المالك، مع تقارير دورية.")),
           (("Delivery through classified contractors","التنفيذ عبر مقاولين مصنفين"),("Contractor qualification and selection, and follow-up of delivery contracts with classified contractors.","تأهيل المقاولين واختيارهم، ومتابعة عقود التنفيذ مع المقاولين المصنفين.")),
           (("Handover follow-up","متابعة التسليم"),("Delivery and handover followed through licensed engineering supervision offices.","متابعة التنفيذ والتسليم عبر مكاتب إشراف هندسية مرخّصة."))],
