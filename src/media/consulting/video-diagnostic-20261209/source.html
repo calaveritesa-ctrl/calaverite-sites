@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(plex-arabic-arabic-400.woff2);font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-arabic-600.woff2);font-weight:600;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-arabic-700.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-latin-400.woff2);font-weight:400}
+@font-face{font-family:P;src:url(plex-arabic-latin-600.woff2);font-weight:600}
+@font-face{font-family:P;src:url(plex-arabic-latin-700.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.navy{background:#1B3A5C;color:#F6F2EA}.paper{background:#F6F2EA;color:#1B3A5C}
+.l{opacity:0;transform:translateY(30px)}
+h1{font-weight:700;font-size:92px;line-height:1.45;margin:0;text-align:center}
+h2{font-weight:600;font-size:66px;line-height:1.5;margin:0 60px;text-align:center}
+.cols{display:flex;gap:26px;align-items:flex-end;height:820px;margin-top:90px}
+.c{width:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:100%;background:#1B3A5C;border-radius:10px 10px 0 0;height:0}
+.lab{font-size:30px;font-weight:600;margin-top:18px;text-align:center;height:90px;line-height:1.35}
+.tag{position:absolute;bottom:170px;font-size:30px;opacity:.65}
+.card{margin-top:70px;background:#fff;border-top:10px solid #A8843F;padding:60px 70px;border-radius:14px;box-shadow:0 20px 60px rgba(27,58,92,.15)}
+.card h2{margin:0;font-weight:700}
+.tl{display:flex;align-items:center;margin:40px 0 110px;direction:rtl}
+.dot{width:150px;height:150px;border-radius:50%;border:8px solid #A8843F;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;background:#F6F2EA;opacity:0}
+.ln{height:8px;width:0;background:#A8843F}
+.url{font-size:46px;font-weight:600;color:#A8843F;margin-top:50px;direction:ltr}
+.gold{color:#A8843F}
+</style></head><body>
+<div class="s navy" id="s1"><h1><span class="l" id="a1" style="display:block">منشأتك تكبر…</span><span class="l" id="a2" style="display:block">لكن هل تعرف <span class="gold">أين تخسر؟</span></span></h1></div>
+<div class="s paper" id="s2"><h2 class="l" id="b1">نقيّم منشأتك في ستة محاور</h2>
+<div class="cols" id="cols"></div><div class="tag">مثال توضيحي</div></div>
+<div class="s paper" id="s3"><h2 class="l" id="c1" style="font-size:58px">ما تحصل عليه</h2><div class="card l" id="c2"><h2>الفجوات وأثرها <span class="gold">بالريال</span><br>وخارطة طريق<br>مرتبة بالأولوية</h2></div></div>
+<div class="s paper" id="s4"><div class="tl"><div class="dot" id="d1">التشخيص</div><div class="ln" id="n1"></div><div class="dot" id="d2">التقييم</div><div class="ln" id="n2"></div><div class="dot" id="d3">التطوير</div></div>
+<h2 class="l" id="e1">خلال أسبوعين إلى ثلاثة<br><span class="gold">قبل أي التزام أكبر</span></h2></div>
+<div class="s paper" id="s5"><img src="logo.png" id="lg" style="width:760px;opacity:0"><h1 class="l" id="f1" style="margin-top:110px">التشخيص والتقييم</h1><div class="url l" id="f2">consulting.calaverite.sa/diagnostic</div></div>
+<script>
+const labs=['الاستراتيجية','المالية والسيولة','المبيعات والعملاء','العمليات','الهيكل والأفراد','الحوكمة والمخاطر'];
+const vals=[.78,.42,.7,.62,.38,.66];
+const cols=document.getElementById('cols');
+labs.forEach((l,i)=>{cols.insertAdjacentHTML('beforeend',`<div class="c"><div class="bar" id="bar${i}"></div><div class="lab">${l}</div></div>`)});
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const $=id=>document.getElementById(id);
+function show(el,p){el.style.opacity=p;el.style.transform=`translateY(${30*(1-p)}px)`}
+function scene(id,t,a,b){const fi=E((t-a)/.5),fo=E((b-t)/.5);$(id).style.opacity=Math.min(fi,fo)}
+window.render=function(t){
+ scene('s1',t,-1,4);scene('s2',t,4,10);scene('s3',t,10,16);scene('s4',t,16,20);scene('s5',t,20,25);
+ show($('a1'),E((t-.4)/.8));show($('a2'),E((t-1.6)/.8));
+ show($('b1'),E((t-4.4)/.7));
+ vals.forEach((v,i)=>{const p=E((t-5.2-i*.35)/1.2);const b=$('bar'+i);b.style.height=(v*640*p)+'px';
+   b.style.background=(t>8.4&&(i==1||i==4))?'#A8843F':'#1B3A5C'});
+ show($('c1'),E((t-10.4)/.6));show($('c2'),E((t-11.2)/.9));
+ ['d1','d2','d3'].forEach((d,i)=>{$(d).style.opacity=E((t-16.3-i*.8)/.5)});
+ $('n1').style.width=110*E((t-16.7)/.6)+'px';$('n2').style.width=110*E((t-17.5)/.6)+'px';
+ show($('e1'),E((t-18.2)/.7));
+ $('lg').style.opacity=E((t-20.4)/.8);show($('f1'),E((t-21.2)/.7));show($('f2'),E((t-21.9)/.7));
+}
+render(0);
+</script></body></html>
