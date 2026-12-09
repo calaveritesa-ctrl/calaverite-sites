@@ -446,6 +446,12 @@ def ld_json(site):
     import json as _j
     if site['key']=='holding':
         d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite Holding Company","alternateName":"شركة كالافيريت القابضة","url":"https://calaverite.sa/","logo":"https://calaverite.sa/img/icon.png","email":"info@calaverite.sa","vatID":"313093608700003","address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},"subOrganization":[{"@type":"Organization","name":s['name'][0],"url":(HOLD+'sectors/'+s['slug']) if s.get('slug') else s['url']} for s in __import__('data').SECTORS]}
+    elif site['key']=='consulting':
+        # من templates/brand_profile_master: الاسم والبريد والعنوان؛ sameAs الحساب المسجّل فقط (webdev-20261207-presence-seo، الجولة 2)
+        d={"@context":"https://schema.org","@type":"Organization","@id":site['url']+"#org","name":t("Calaverite Consulting","كالافيريت للاستشارات الإدارية"),"alternateName":t("كالافيريت للاستشارات الإدارية","Calaverite Consulting"),"url":site['url'],"logo":site['url']+"img/icon.png","email":"consulting@calaverite.sa","inLanguage":L,
+           "description":t("Calaverite Consulting, a division of Calaverite Holding, helps business owners and growing companies make clearer decisions on profitability, operations and governance. Based in Riyadh, serving businesses across Saudi Arabia.","كالافيريت للاستشارات الإدارية، أحد قطاعات كالافيريت القابضة، تساعد أصحاب المنشآت والشركات النامية على قرارات أوضح في الربحية والتشغيل والحوكمة. مقرها الرياض وتخدم المنشآت في كل مناطق المملكة."),
+           "address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},"areaServed":{"@type":"Country","name":"Saudi Arabia"},"sameAs":["https://x.com/calaverite_sa"],
+           "parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"}}
     else:
         d={"@context":"https://schema.org","@type":"Organization","name":"Calaverite "+site['name'][0],"alternateName":"كالافيريت — "+site['name'][1],"url":site['url'],"logo":site['url']+"img/icon.png","parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"}}
     return _j.dumps(d,ensure_ascii=False)
