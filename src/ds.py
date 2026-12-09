@@ -372,7 +372,7 @@ def group_links():
     return f'<li><a href="{hl}">{t("Calaverite Holding","كالافيريت القابضة")}</a></li>' + ''.join(f'<li><a href="{surl(s)}">{t(*s["name"])}</a></li>' for s in SECTORS)
 
 def footer2(site, nav, email):
-    links = ''.join(f'<li><a href="{core.clean(h)}">{n}</a></li>' for h, n in nav)
+    links = ''.join(f'<li><a href="{core.clean(h)}">{n}</a></li>' for h, n in list(nav) + list(site.get('foot_extra', [])))
     legal = ''.join(f'<a href="{core.clean(h)}">{n}</a>' for h, n in site.get('legal_links', []))
     addr = t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia", "كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")
     return f'''<footer class="ftr"><div class="wrap"><div class="cols">
