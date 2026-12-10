@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>@font-face{font-family:P;src:url(plex-arabic-latin-400.woff2);font-weight:400}
+@font-face{font-family:P;src:url(plex-arabic-arabic-400.woff2);font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-latin-500.woff2);font-weight:500}
+@font-face{font-family:P;src:url(plex-arabic-arabic-500.woff2);font-weight:500;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-latin-600.woff2);font-weight:600}
+@font-face{font-family:P;src:url(plex-arabic-arabic-600.woff2);font-weight:600;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(plex-arabic-latin-700.woff2);font-weight:700}
+@font-face{font-family:P;src:url(plex-arabic-arabic-700.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;background:#fff}
+.s{position:absolute;inset:0;box-sizing:border-box;padding:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
+.l{opacity:0}
+
+.dk{background:#1d1d1f;color:#fff}.lt{background:#f5f5f7;color:#1d1d1f}.wt{background:#fff;color:#1d1d1f}
+h1{font-weight:600;font-size:96px;line-height:1.45;margin:0}
+.rule{height:3px;background:#fff;width:0;margin:56px 0}
+.row{width:100%;box-sizing:border-box;border-top:2px solid rgba(255,255,255,.22);padding:44px 0;font-size:66px;font-weight:500;text-align:right;line-height:1.35}
+.row:last-child{border-bottom:2px solid rgba(255,255,255,.22)}
+.sub{font-family:P;font-weight:500;font-size:34px;letter-spacing:.42em;color:#6e6e73;direction:ltr}
+</style><body>
+<div class="s dk" id="s1"><h1 class="l" id="a1">كالافيريت القابضة</h1><div class="rule" id="r1"></div><h1 class="l" id="a2" style="font-weight:400;font-size:84px">تبني قطاعات متخصصة</h1></div>
+<div class="s dk" id="s2"><div class="row l" id="b0">الاستشارات الإدارية</div><div class="row l" id="b1">التجزئة والعلامات</div><div class="row l" id="b2">العقار</div><div class="row l" id="b3">الفعاليات والتجارب</div><div class="row l" id="b4">الثقافة والصناعات الإبداعية</div><div class="row l" id="b5">الإنشاءات</div></div>
+<div class="s lt" id="s3"><h1 class="l" id="c1">تعمل كل منها<br>باستقلالية</h1><div class="rule" id="r3" style="background:#1d1d1f"></div><h1 class="l" id="c2">وبمعايير<br>مهنية عالية</h1></div>
+<div class="s wt" id="s4"><img class="l" id="lg" src="logo.svg" style="width:800px"><h1 class="l" id="d1" style="margin-top:110px;font-size:80px">كالافيريت القابضة</h1><div class="l" id="d2" dir="ltr" style="font-size:66px;font-weight:500;color:#6e6e73;margin-top:40px">calaverite.sa</div></div>
+<script>
+const $=id=>document.getElementById(id);const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function show(id,p,d=30){const e=$(id);e.style.opacity=p;e.style.transform='translateY('+d*(1-p)+'px)'}
+function sc(id,t,a,b){$(id).style.opacity=Math.max(0,Math.min(E((t-a)/.5),E((b-t)/.4)))}
+
+window.render=t=>{sc('s1',t,-1,4);sc('s2',t,4,12);sc('s3',t,12,17);sc('s4',t,17,99);
+show('a1',E((t-.2)/.7));$('r1').style.width=320*E((t-.7)/.9)+'px';show('a2',E((t-1.1)/.8));
+for(let i=0;i<6;i++)show('b'+i,E((t-4.4-i*.75)/.7));
+show('c1',E((t-12.4)/.7));$('r3').style.width=320*E((t-13)/.8)+'px';show('c2',E((t-13.4)/.7));
+show('lg',E((t-17.4)/.6),0);show('d1',E((t-17.8)/.6));show('d2',E((t-18.1)/.6));};render(0)</script>
