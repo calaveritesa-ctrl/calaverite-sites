@@ -7,10 +7,10 @@ SITE['nf_links']=[('index.html',('Home','الرئيسية')),('services.html',('
 SITE.update(brand=('Management Consulting','للاستشارات الإدارية'),brand_full=('Calaverite Consulting','كالافيريت للاستشارات الإدارية'),brand_line=('A division of Calaverite Holding','أحد قطاعات كالافيريت القابضة'),mail='consulting@calaverite.sa')
 MAIL='consulting@calaverite.sa'
 def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
-def page(site,fname,title,desc,active,body,navl,extra_head=''):
+def page(site,fname,title,desc,active,body,navl,extra_head='',**kw):
     # نظام التصميم 2026-12: ترويسة بزر ثابت «اطلب الجلسة الأولى» (committee-20261208-sites-9plus)
     # + شريط الجوال الثابت (site-20261208-sultan-urgent 1ج)
-    ds.page2(site,fname,title,desc,active,body,navl,cta=(core.clean('index.html#book'),t('Request your first session','اطلب الجلسة الأولى')),extra_head=extra_head,after=mbar())
+    ds.page2(site,fname,title,desc,active,body,navl,cta=(core.clean('index.html#book'),t('Request your first session','اطلب الجلسة الأولى')),extra_head=extra_head,after=mbar(),**kw)
 def mbar():
     # شريط ثابت على الجوال فقط، يختفي عند ظهور النموذج (JS في ds.JS2)، ويقفز إلى #book في الصفحة إن وُجد
     return f'<div class="mbar" role="complementary" aria-label="{t("Book","الحجز")}"><a href="{core.clean("index.html#book")}" data-src="mbar">{t("Request your first session · SAR 1,500","اطلب الجلسة الأولى · 1,500 ريال")}</a></div>'
@@ -509,6 +509,63 @@ def legal(fname,title_ar,title_en,src):
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{note}{md(open(os.path.join(core.SRC,src),encoding='utf-8').read())}</div></section>'''
     page(SITE,fname,t(title_en,title_ar)+' — '+t('Calaverite Consulting','كالافيريت للاستشارات'),t(title_en,title_ar),None,body,nav())
 
+# ===== «دليل صاحب المنشأة» — مقالات عربية فقط (mkt-20261209-owner-guide-1، اعتماد سلطان 2026-12-10) =====
+# المتن يُقرأ حرفيًا من src/insights/<id>_ar.txt (نسخة details المعتمدة) ولا يُعدّل هنا؛ التعديلات الأربعة للجنة في الحقول فقط.
+# القسم: /insights/owner-guide — المقال: /insights/<slug>. لا رابط في القائمة أو التذييل (لا تعديل على صفحات أخرى).
+GUIDE_FNAME='insights/owner-guide.html'
+GUIDE=[dict(id='owner-guide-1',slug='liquidity-before-financing',date='2026-12-10',
+  seo_title='كيف تفحص السيولة قبل طلب التمويل؟ ثلاثة فحوص في أسبوع',
+  meta='ثلاثة فحوص يطبقها صاحب المنشأة في أسبوع — عمر المستحقات، المخزون الراكد، فرق أيام الدفع — قبل أن يطلب تمويلًا.',
+  cta_href='https://consulting.calaverite.sa/advisory?utm_source=insights&utm_medium=article&utm_campaign=owner_guide_1',
+  og='img/og-owner-guide-1.png')]
+ARTICLE_CSS='''<style>.guide-art{max-width:720px;margin:0 auto}.guide-art .sec{font-size:15px;color:var(--muted);margin:0 0 var(--s2)}.guide-art .sec a{color:var(--ac);font-weight:600;text-decoration:none}
+.guide-art h1{font-size:clamp(30px,6vw,46px);line-height:1.3;margin:0 0 var(--s4)}.guide-art h2{font-size:22px;line-height:1.5;margin:var(--s5) 0 var(--s2)}
+.guide-art p{color:var(--ink2);margin:0 0 var(--s3)}.guide-art .url a{color:var(--ac);font-weight:600;word-break:break-all}.guide-art hr{border:0;border-top:1px solid var(--line);margin:var(--s5) 0 var(--s3)}
+.guide-art .disc{font-size:14px;color:var(--muted)}.guide-art .foot-note{border-top:1px solid var(--line);margin-top:var(--s5);padding-top:var(--s3)}.guide-art .dash{margin:0}.guide-art .crumbs{margin-bottom:var(--s3)}</style>'''
+def _esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+def guide_href(a): return '/insights/'+a['slug']
+def article_body(a,txt):
+    """يحوّل النص المعتمد إلى HTML دون تغيير أي كلمة: سطر القسم، العنوان، الفقرات، العناوين الفرعية، رابط الدعوة، التنويه."""
+    blocks=[b.split('\n') for b in txt.strip().split('\n\n')]
+    sec_line=blocks[0][0]; title=blocks[1][0]
+    sec_name,_,rest=sec_line.partition(' | ')
+    out=[f'<nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><i>/</i><a href="/insights/owner-guide">{_esc(sec_name)}</a></nav>',
+         f'<p class="sec"><a href="/insights/owner-guide">{_esc(sec_name)}</a> | {_esc(rest)}</p>',f'<h1>{_esc(title)}</h1>']
+    for b in blocks[2:]:
+        if b[0]=='—':
+            out.append('<div class="foot-note"><p class="disc dash">—</p>'+''.join(f'<p class="disc">{_esc(x)}</p>' for x in b[1:])+'</div>'); continue
+        if b[-1].startswith('consulting.calaverite.sa/'):
+            out+= [f'<p>{_esc(x)}</p>' for x in b[:-1]]+[f'<p class="url" dir="ltr" style="text-align:right"><a href="{_esc(a["cta_href"])}" data-src="owner_guide_1">{_esc(b[-1])}</a></p>']; continue
+        if len(b)>1: out.append(f'<h2>{_esc(b[0])}</h2>'); b=b[1:]
+        out+= [f'<p>{_esc(x)}</p>' for x in b]
+    return title,sec_name,'\n'.join(out)
+def owner_guide():
+    if core.L!='ar': return
+    items=[]
+    for a in GUIDE:
+        txt=open(os.path.join(core.SRC,'insights',a['id']+'_ar.txt'),encoding='utf-8').read()
+        title,sec_name,html=article_body(a,txt)
+        url=SITE['url']+'insights/'+a['slug']
+        ld={"@context":"https://schema.org","@type":"Article","headline":title,"alternativeHeadline":a['seo_title'],"description":a['meta'],"inLanguage":"ar","datePublished":a['date'],"dateModified":a['date'],
+            "image":SITE['url']+a['og'],"mainEntityOfPage":url,"isPartOf":{"@type":"CollectionPage","name":sec_name,"url":SITE['url']+'insights/owner-guide'},
+            "author":{"@type":"Organization","name":"كالافيريت للاستشارات الإدارية","url":SITE['url']},
+            "publisher":{"@type":"Organization","name":"Calaverite Consulting","url":SITE['url'],"logo":{"@type":"ImageObject","url":SITE['url']+'img/icon.png'}}}
+        body=f'<section class="band"><div class="wrap"><article class="guide-art">{html}</article></div></section>'
+        page(SITE,'insights/'+a['slug']+'.html',_esc(a['seo_title']),_esc(a['meta']),None,body,nav(),extra_head=ARTICLE_CSS+_ld(ld),
+             og_image=a['og'],og_alt=_esc(title),og_type='article',ar_only=True)
+        items.append((a,title))
+    cards=''.join(f'<article class="card"><div class="k">{a["date"]}</div><h3><a href="{guide_href(a)}" style="color:inherit;text-decoration:none">{_esc(ti)}</a></h3><p>{_esc(a["meta"])}</p><a class="more" href="{guide_href(a)}">اقرأ المقال {go()}</a></article>' for a,ti in items)
+    body=f'''{phero([(core.clean('index.html'),'الرئيسية'),(None,'دليل صاحب المنشأة')],'كالافيريت للاستشارات الإدارية','دليل صاحب المنشأة',lead='مقالات عملية قصيرة لصاحب المنشأة.')}
+<section class="band" style="padding-top:0"><div class="wrap"><div class="grid3">{cards}</div></div></section>'''
+    page(SITE,GUIDE_FNAME,'دليل صاحب المنشأة — كالافيريت للاستشارات','مقالات عملية قصيرة لصاحب المنشأة من كالافيريت للاستشارات الإدارية.',None,body,nav(),ar_only=True)
+def guide_finish():
+    """صورة المشاركة + روابط الدليل العربية في sitemap (بعد finish2 حتى لا تُضاف نسخ إنجليزية غير موجودة)."""
+    root=os.path.join(core.OUT,'consulting')
+    for a in GUIDE: shutil.copy(os.path.join(core.SRC,a['og']),os.path.join(root,a['og']))
+    sm=os.path.join(root,'sitemap.xml'); x=open(sm,encoding='utf-8').read()
+    add=''.join(f'<url><loc>{SITE["url"]}{u}</loc></url>' for u in ['insights/owner-guide']+['insights/'+a['slug'] for a in GUIDE])
+    open(sm,'w',encoding='utf-8').write(x.replace('</urlset>',add+'</urlset>'))
+
 PAGES=['index.html','services.html','advisory.html','diagnostic.html','membership.html','transformation.html','expertise.html','approach.html','about.html','contact.html','terms.html','privacy.html']
 def build():
     for lang in ('ar','en'):
@@ -517,7 +574,9 @@ def build():
         index();services();advisory();diagnostic();membership();transformation();expertise();approach();about();contact()
         legal('terms.html','الشروط والأحكام','Terms and Conditions','terms_ar.txt')
         legal('privacy.html','إشعار الخصوصية','Privacy Notice','privacy_ar.txt')
+        owner_guide()
     ds.finish2(SITE,PAGES)
+    guide_finish()
     q=open(os.path.join(core.SRC,'quiz_tpl.js'),encoding='utf-8').read().replace('__RIYAL__',core.RIYAL)
     open(os.path.join(core.OUT,'consulting','quiz.js'),'w',encoding='utf-8').write(q)
 if __name__=='__main__': build()
