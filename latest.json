@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T09:45:16+00:00",
+ "generated_at": "2026-12-10T04:54:07+00:00",
  "approval_ref": "approvals/tech-20261208-monitor-actions",
  "pages": [
   {
@@ -7,7 +7,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/",
    "https": true,
-   "ms": 96,
+   "ms": 141,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -19,7 +19,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/",
    "https": true,
-   "ms": 220,
+   "ms": 152,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -31,7 +31,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/about",
    "https": true,
-   "ms": 79,
+   "ms": 137,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -43,7 +43,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/about",
    "https": true,
-   "ms": 153,
+   "ms": 124,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -55,7 +55,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/governance",
    "https": true,
-   "ms": 104,
+   "ms": 175,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -67,7 +67,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/governance",
    "https": true,
-   "ms": 155,
+   "ms": 170,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -79,7 +79,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/sectors",
    "https": true,
-   "ms": 209,
+   "ms": 142,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -91,7 +91,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/sectors",
    "https": true,
-   "ms": 244,
+   "ms": 127,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -103,7 +103,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/leadership",
    "https": true,
-   "ms": 70,
+   "ms": 135,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -115,7 +115,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/leadership",
    "https": true,
-   "ms": 198,
+   "ms": 133,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -127,7 +127,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/contact",
    "https": true,
-   "ms": 90,
+   "ms": 154,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -139,7 +139,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/contact",
    "https": true,
-   "ms": 136,
+   "ms": 159,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -151,7 +151,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/privacy",
    "https": true,
-   "ms": 66,
+   "ms": 155,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -163,7 +163,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/privacy",
    "https": true,
-   "ms": 109,
+   "ms": 123,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -175,7 +175,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/careers",
    "https": true,
-   "ms": 148,
+   "ms": 136,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -187,7 +187,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/careers",
    "https": true,
-   "ms": 137,
+   "ms": 128,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -199,7 +199,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/sectors/real-estate",
    "https": true,
-   "ms": 56,
+   "ms": 141,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -211,7 +211,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/sectors/real-estate",
    "https": true,
-   "ms": 196,
+   "ms": 112,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -223,7 +223,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/sectors/construction",
    "https": true,
-   "ms": 218,
+   "ms": 147,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -235,7 +235,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/sectors/construction",
    "https": true,
-   "ms": 202,
+   "ms": 124,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -247,7 +247,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/sectors/events",
    "https": true,
-   "ms": 86,
+   "ms": 134,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -259,7 +259,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/sectors/events",
    "https": true,
-   "ms": 187,
+   "ms": 126,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -271,7 +271,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/sectors/culture",
    "https": true,
-   "ms": 83,
+   "ms": 133,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -283,7 +283,7 @@
    "status": 200,
    "final_url": "https://calaverite.sa/en/sectors/culture",
    "https": true,
-   "ms": 223,
+   "ms": 128,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -295,7 +295,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/",
    "https": true,
-   "ms": 101,
+   "ms": 158,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -307,7 +307,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/",
    "https": true,
-   "ms": 286,
+   "ms": 171,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -319,7 +319,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/services",
    "https": true,
-   "ms": 236,
+   "ms": 137,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -331,7 +331,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/services",
    "https": true,
-   "ms": 301,
+   "ms": 123,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -343,7 +343,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/advisory",
    "https": true,
-   "ms": 132,
+   "ms": 130,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -355,7 +355,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/advisory",
    "https": true,
-   "ms": 230,
+   "ms": 139,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -367,7 +367,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/diagnostic",
    "https": true,
-   "ms": 267,
+   "ms": 238,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -379,7 +379,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/diagnostic",
    "https": true,
-   "ms": 192,
+   "ms": 153,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -391,7 +391,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/membership",
    "https": true,
-   "ms": 483,
+   "ms": 154,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -403,7 +403,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/membership",
    "https": true,
-   "ms": 215,
+   "ms": 140,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -415,7 +415,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/transformation",
    "https": true,
-   "ms": 190,
+   "ms": 132,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -427,7 +427,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/transformation",
    "https": true,
-   "ms": 237,
+   "ms": 133,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -439,7 +439,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/expertise",
    "https": true,
-   "ms": 185,
+   "ms": 181,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -451,7 +451,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/expertise",
    "https": true,
-   "ms": 205,
+   "ms": 144,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -463,7 +463,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/approach",
    "https": true,
-   "ms": 179,
+   "ms": 147,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -475,7 +475,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/approach",
    "https": true,
-   "ms": 217,
+   "ms": 131,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -487,7 +487,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/about",
    "https": true,
-   "ms": 211,
+   "ms": 146,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -499,7 +499,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/about",
    "https": true,
-   "ms": 221,
+   "ms": 256,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -511,7 +511,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/contact",
    "https": true,
-   "ms": 216,
+   "ms": 125,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -523,7 +523,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/contact",
    "https": true,
-   "ms": 207,
+   "ms": 141,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -535,7 +535,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/terms",
    "https": true,
-   "ms": 118,
+   "ms": 124,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -547,7 +547,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/terms",
    "https": true,
-   "ms": 209,
+   "ms": 131,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -559,7 +559,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/privacy",
    "https": true,
-   "ms": 204,
+   "ms": 172,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -571,7 +571,7 @@
    "status": 200,
    "final_url": "https://consulting.calaverite.sa/en/privacy",
    "https": true,
-   "ms": 211,
+   "ms": 130,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -583,7 +583,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/",
    "https": true,
-   "ms": 101,
+   "ms": 159,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -595,7 +595,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/en/",
    "https": true,
-   "ms": 138,
+   "ms": 153,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -607,7 +607,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/about",
    "https": true,
-   "ms": 135,
+   "ms": 115,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -619,7 +619,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/en/about",
    "https": true,
-   "ms": 255,
+   "ms": 142,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -631,7 +631,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/services",
    "https": true,
-   "ms": 143,
+   "ms": 163,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -643,7 +643,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/en/services",
    "https": true,
-   "ms": 127,
+   "ms": 160,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -655,7 +655,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/brands",
    "https": true,
-   "ms": 138,
+   "ms": 127,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -667,7 +667,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/en/brands",
    "https": true,
-   "ms": 237,
+   "ms": 142,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -679,7 +679,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/contact",
    "https": true,
-   "ms": 142,
+   "ms": 129,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -691,7 +691,7 @@
    "status": 200,
    "final_url": "https://retail.calaverite.sa/en/contact",
    "https": true,
-   "ms": 232,
+   "ms": 111,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -703,7 +703,7 @@
    "status": 200,
    "final_url": "https://verite-sa.com/ar-us/",
    "https": true,
-   "ms": 1497,
+   "ms": 1083,
    "ok": true,
    "error": null,
    "security_headers_missing": [
@@ -802,7 +802,7 @@
    "name": "consulting_booking_page",
    "url": "https://consulting.calaverite.sa/advisory",
    "status": 200,
-   "ms": 81,
+   "ms": 63,
    "ok": true,
    "error": null
   },
@@ -810,7 +810,7 @@
    "name": "zoho_booking_form",
    "url": "https://forms.zoho.com/sultancalav1/form/Untitled/formperma/wwh3JuNwXO-XubRnVViKw6kSsGOtlzAgW2nFTNuw7OY",
    "status": 200,
-   "ms": 240,
+   "ms": 280,
    "ok": true,
    "error": null
   },
@@ -818,7 +818,7 @@
    "name": "verite_store",
    "url": "https://verite-sa.com/",
    "status": 200,
-   "ms": 625,
+   "ms": 646,
    "ok": true,
    "error": null
   },
@@ -826,7 +826,7 @@
    "name": "verite_cart",
    "url": "https://verite-sa.com/cart",
    "status": 200,
-   "ms": 872,
+   "ms": 472,
    "ok": true,
    "error": null
   }
