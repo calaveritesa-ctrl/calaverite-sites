@@ -46,6 +46,7 @@ def ld_service():
         "url":base,"email":MAIL,"logo":SITE['url']+"img/icon.png","image":SITE['url']+"img/og.png","inLanguage":core.L,
         "address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},
         "parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"},
+        "areaServed":{"@type":"Country","name":"Saudi Arabia"},
         "makesOffer":offers})
 
 # ===== «ماذا يحدث بعد الإرسال» (1د) =====

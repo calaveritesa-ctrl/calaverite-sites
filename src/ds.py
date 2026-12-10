@@ -392,6 +392,9 @@ def event_pages(root):
         open(os.path.join(d, n + '.html'), 'w', encoding='utf-8').write(
             f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>ev {n}</title></head><body>{beacon_tag()}</body></html>')
 
+# المواقع المشمولة الآن بتحسينات الظهور (x-default وsitemap بـhreflang): الاستشارات فقط حتى 22 ديسمبر 2026 (قرار التجميد)
+SEO_NOW = {'consulting'}
+
 def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', after=''):
     L = core.L
     lang_attr = 'ar' if L == 'ar' else 'en'; d = 'rtl' if L == 'ar' else 'ltr'
@@ -403,9 +406,11 @@ def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', 
     sub = 'arabic' if L == 'ar' else 'latin'
     pl = ''.join(f'<link rel="preload" href="{pre}fonts/plex-arabic-{sub}-{w}.woff2" as="font" type="font/woff2" crossorigin>' for w in (400, 600))
     beacon = beacon_tag()
+    # x-default للعربي — موقع الاستشارات الآن، وبقية المواقع بعد 22 ديسمبر (webdev-20261207-presence-seo، الجولة 2)
+    xdef = f'<link rel="alternate" hreflang="x-default" href="{alt_ar}">' if site['key'] in SEO_NOW else ''
     html = f'''<!doctype html><html lang="{lang_attr}" dir="{d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">{xdef}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:image" content="{site['url']}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t(*site['brand_full'])}"><meta property="og:locale" content="{'ar_SA' if L=='ar' else 'en_GB'}"><meta property="og:site_name" content="Calaverite"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site['url']}img/og.png"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{core.ld_json(site)}</script>
 {pl}<link rel="stylesheet" href="{pre}styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}</style>{extra_head}</head>
@@ -453,7 +458,16 @@ def finish2(site, pages, webp=()):
     for f in pages:
         slug = '' if f == 'index.html' else f[:-5]
         urls += [site['url'] + slug, site['url'] + 'en/' + slug]
-    open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
+    if site['key'] in SEO_NOW:
+        # sitemap بروابط hreflang عربي/إنجليزي وx-default (webdev-20261207-presence-seo، الجولة 2)
+        ents = ''
+        for f in pages:
+            slug = '' if f == 'index.html' else f[:-5]
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{site["url"] + ("en/" if h == "en" else "") + slug}"/>' for h in ('ar', 'en', 'x-default'))
+            for u in (site['url'] + slug, site['url'] + 'en/' + slug): ents += f'<url><loc>{u}</loc>{alts}</url>\n'
+        open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ents + '</urlset>\n')
+    else:
+        open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
     open(os.path.join(root, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /ev/\nSitemap: {site["url"]}sitemap.xml\n')
     event_pages(root)
     # ترويسات الأمان (tech-20261208-site-fixes 3)؛ HSTS لاحقًا من إعدادات Cloudflare
