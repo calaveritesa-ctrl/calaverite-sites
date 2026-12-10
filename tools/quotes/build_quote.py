@@ -3,7 +3,7 @@
 Usage: python3 tools/quotes/build_quote.py client.json [out_dir]
   client.json: ref, email, company{ar,en}, contact{ar,en}, date{ar,en}, need{ar,en}
   optional issued: YYYY-MM-DD (default: today in Riyadh time). Valid until = issued + 14 days.
-  BANK_LETTER=/path/bank_letter.pdf appends the official bank letter as page 2.
+  BANK_LETTER=/path/bank_letter.pdf is required: the official bank letter becomes page 2.
 Rules: every quote carries the client's name and details; a VAT invoice is sent after the transfer arrives.
 """
 import os, re, subprocess, datetime
@@ -15,9 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, 'fonts')
 SRC = os.path.join(HERE, '..', '..', 'src')
 import sys
-Q = sys.argv[2] if len(sys.argv) > 2 else os.getcwd()  # output folder
-os.makedirs(Q, exist_ok=True)
+Q = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.getcwd())  # output folder (absolute: file:// URLs need it)
 OLD = os.environ.get('BANK_LETTER', '')  # official bank letter PDF; never committed (public repo)
+if not os.path.isfile(OLD):
+    sys.exit('check failed: set BANK_LETTER to the official bank letter PDF; the quote refers to it on the next page, so none is issued without it')
+OLD = os.path.abspath(OLD)
+os.makedirs(Q, exist_ok=True)
 
 logo = open(os.path.join(SRC, 'logo.svg')).read()
 logo = re.sub(r'<svg ', '<svg class="logo" ', logo, count=1)
@@ -82,12 +85,12 @@ T = {
  'en': dict(dir='ltr', lang='en', doc='Quotation', ref='Ref: {REF}', issued='Issued: {D}', valid='Valid until: {D}',
    sub='HOLDING COMPANY',
    title='First Advisory Session',
-   lead='A focused one-hour session with a Calaverite Consulting consultant on one topic you choose: an issue on your mind or a decision in front of you.',
+   lead='A focused one-hour session with a Calaverite Consulting consultant on one topic: an issue on your mind or a decision you face.',
    pf='Prepared for:', pd='Proposed session date:',
    th=['Service','Fee (incl. VAT)','Before VAT','VAT 15%','Duration'],
    row=['First Advisory Session','1,500','1,304.35','195.65','60 minutes'],
    rowsub='One remote session',
-   note='No additional fees. Calaverite Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days from its issue date.',
+   note='No additional fees. Calaverite Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. Valid for 14 days from issue.',
    val_h='What you get from the session',
    val_for='Your session topic, as we understood it from your message:',
    val=[('An adviser’s view on one topic','You choose the issue or decision that matters most right now in the pre-session questionnaire; the session focuses on it alone.'),
@@ -200,12 +203,12 @@ for L in ('ar','en'):
     if n != 1 or miss:
         sys.exit(f'check failed ({L}): pages={n} missing={miss}')
 
-bank = PdfReader(OLD).pages[-1] if OLD else None
+bank = PdfReader(OLD).pages[-1]
 names = {'ar':f"عرض_سعر_{C['ref']}.pdf",'en':f"Quote-{C['ref']}-EN.pdf"}
 for L in ('ar','en'):
     w = PdfWriter()
     w.add_page(PdfReader(os.path.join(Q, f'p1_{L}.pdf')).pages[0])
-    if bank: w.add_page(bank)
+    w.add_page(bank)
     w.add_metadata({'/Title': 'Calaverite Consulting — First Advisory Session — Quotation' if L=='en' else 'كالافيريت — عرض سعر الجلسة الاستشارية الأولى'})
     w.write(os.path.join(Q, names[L]))
 print('ok')
