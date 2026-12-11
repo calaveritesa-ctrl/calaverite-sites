@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(la400.woff2);font-weight:400}
+@font-face{font-family:P;src:url(ar400.woff2);font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(la600.woff2);font-weight:600}
+@font-face{font-family:P;src:url(ar600.woff2);font-weight:600;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:P;src:url(la700.woff2);font-weight:700}
+@font-face{font-family:P;src:url(ar700.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;background:#F6F2EA}
+.s{position:absolute;inset:0;box-sizing:border-box;padding:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
+.l{opacity:0}
+.nv{background:#1B3A5C;color:#F6F2EA}.pp{background:#F6F2EA;color:#1B3A5C}.g{color:#A8843F}
+h1{font-weight:700;font-size:96px;line-height:1.45;margin:0}h2{font-weight:700;font-size:76px;line-height:1.5;margin:0}
+.big{font-size:230px;font-weight:700;line-height:1;color:#1B3A5C}
+.ring{position:relative;width:560px;height:560px;margin-bottom:60px}
+.ring svg{position:absolute;inset:0}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .u{font-size:68px;font-weight:600;margin-top:6px}
+.item{display:flex;align-items:center;gap:44px;width:100%;text-align:right;margin:40px 0}
+.chk{width:120px;height:120px;flex:none;border-radius:50%;border:8px solid #A8843F;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.item p{margin:0;font-size:72px;font-weight:700;line-height:1.35}
+.bar{width:100%;height:28px;background:rgba(27,58,92,.12);margin-top:80px;position:relative}
+.bar i{position:absolute;top:0;right:0;height:100%;background:#A8843F;width:0}
+.days{display:flex;justify-content:space-between;width:100%;font-size:44px;font-weight:600;margin-top:22px;color:#5b6b7d}
+</style><body>
+<div class="s nv" id="s1"><h1 class="l" id="a1">قرار واحد</h1><h1 class="l" id="a2"><span class="g">يؤجَّل</span> كل أسبوع؟</h1></div>
+<div class="s pp" id="s2"><div class="ring l" id="rg"><svg viewBox="0 0 560 560"><circle cx="280" cy="280" r="250" fill="none" stroke="rgba(27,58,92,.12)" stroke-width="22"/><circle id="arc" cx="280" cy="280" r="250" fill="none" stroke="#A8843F" stroke-width="22" stroke-dasharray="1570.8" stroke-dashoffset="1570.8" transform="rotate(-90 280 280)"/></svg><div class="c"><div class="big" id="num">0</div><div class="u">دقيقة</div></div></div><h2 class="l" id="b1">على قرار واحد تختاره</h2></div>
+<div class="s pp" id="s3">
+ <div class="item l" id="c1"><div class="chk"><svg width="64" height="64" viewBox="0 0 64 64"><path id="k1" d="M10 34 L26 50 L54 16" fill="none" stroke="#A8843F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg></div><p>مذكرة توصيات مكتوبة<br><span class="g">خلال 24 ساعة</span></p></div>
+ <div class="item l" id="c2"><div class="chk"><svg width="64" height="64" viewBox="0 0 64 64"><path id="k2" d="M10 34 L26 50 L54 16" fill="none" stroke="#A8843F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg></div><p>وسؤال متابعة مكتوب<br><span class="g">خلال 7 أيام</span></p></div>
+</div>
+<div class="s pp" id="s4"><h2 class="l" id="d1">تُخصم رسومها كاملة<br>من أول خدمة تتعاقد عليها<br><span class="g">خلال 14 يومًا</span></h2><div class="bar l" id="d2"><i id="fill"></i></div><div class="days l" id="d3"><span>اليوم 1</span><span>اليوم 14</span></div></div>
+<div class="s pp" id="s5"><div class="l" id="lg"><img src="logo.svg" style="width:800px;display:block"><div dir="ltr" style="font-size:44px;font-weight:600;letter-spacing:.42em;margin:34px -.42em 0 0;color:#8A7A5E">CONSULTING</div></div><h1 class="l" id="k1t" style="margin-top:110px;font-size:84px">اطلب الجلسة<br>الاستشارية الأولى</h1><div class="l" id="k2t" dir="ltr" style="font-size:64px;font-weight:600;margin-top:40px;line-height:1.3;color:#A8843F">consulting.calaverite.sa<br>/advisory</div></div>
+<script>
+const $=id=>document.getElementById(id);const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function show(id,p,d=30){const e=$(id);e.style.opacity=p;e.style.transform='translateY('+d*(1-p)+'px)'}
+function sc(id,t,a,b){$(id).style.opacity=Math.max(0,Math.min(E((t-a)/.45),E((b-t)/.35)))}
+window.render=t=>{sc('s1',t,-1,4);sc('s2',t,4,9);sc('s3',t,9,13);sc('s4',t,13,16);sc('s5',t,16,99);
+show('a1',E((t-.15)/.6));show('a2',E((t-1.0)/.7));
+show('rg',E((t-4.2)/.5),0);const p=E((t-4.5)/2.6);$('arc').style.strokeDashoffset=1570.8*(1-p);$('num').textContent=Math.round(60*p);show('b1',E((t-6.4)/.6));
+show('c1',E((t-9.2)/.5));$('k1').style.strokeDashoffset=70*(1-E((t-9.6)/.5));show('c2',E((t-10.8)/.5));$('k2').style.strokeDashoffset=70*(1-E((t-11.2)/.5));
+show('d1',E((t-13.2)/.5));show('d2',E((t-13.6)/.4),0);show('d3',E((t-13.6)/.4),0);$('fill').style.width=100*E((t-13.9)/1.4)+'%';
+show('lg',E((t-16.2)/.6),0);show('k1t',E((t-16.6)/.6));show('k2t',E((t-17)/.6));};render(0)</script>
