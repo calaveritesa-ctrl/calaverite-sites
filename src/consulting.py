@@ -377,7 +377,7 @@ def membership():
     # consult-svc-20261210-site-alignment (9): يبقى عمود «العضوية» فقط، وتُخفى تفاصيل المميزة والتنفيذية (تُحدَّد في عرضها بعد التشخيص).
     SC=[r for r in SC if r[1]!=N]
     SC=[r for i,r in enumerate(SC) if r[1] is not None or (i+1<len(SC) and SC[i+1][1] is not None)]
-    scope_rows=''.join((f'<tr><th colspan="2" style="background:var(--soft,#f5f5f7);font-size:13px;letter-spacing:.02em">{a}</th></tr>' if b is None else f'<tr><th>{a}</th><td>{b}</td></tr>') for a,b,c,d in SC)
+    scope_rows=''.join((f'<tr><th colspan="2" style="background:var(--soft,#f5f5f7);font-size:13px;letter-spacing:.02em">{a}</th></tr>' if b is None else f'<tr><th style="width:62%">{a}</th><td>{b}</td></tr>') for a,b,c,d in SC)
     DEF=[(t("Value creation plan","خطة خلق القيمة"),t("The year's programme: the 2–3 targets from your assessment, the tracks and initiatives that will move them, owners and dates. It is the basis of the results-linked fee.","برنامج السنة: الأهداف المأخوذة من تقرير التقييم، والمسارات والمبادرات التي ستحققها، والمسؤولون والمواعيد. وهي أساس الجزء المرتبط بالنتائج.")),
          (t("Steering meeting","لجنة التوجيه"),t("A monthly meeting with the owner to review progress against targets, unblock issues and take decisions — minuted.","اجتماع شهري مع المالك لمراجعة التقدم مقابل الأهداف، وحل العوائق، واتخاذ القرارات — بمحضر مكتوب.")),
          (t("KPI dashboard","لوحة مؤشرات الأداء"),t("A one-page view of the indicators agreed with you (sales, margin, collections, cash, operations), with a short reading and recommended actions.","صفحة واحدة بالمؤشرات المتفق عليها معك (المبيعات، الهامش، التحصيل، النقد، التشغيل)، مع قراءة مختصرة وإجراءات مقترحة.")),
