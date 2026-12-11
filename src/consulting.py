@@ -95,6 +95,10 @@ def mail_visible(m=None):
     m=m or MAIL
     # email_off يمنع Cloudflare من إخفاء البريد خلف «[email protected]»
     return f'<!--email_off--><a href="mailto:{m}" dir="ltr" style="text-decoration:none">{m}</a><!--/email_off-->'
+# نص «حدود الخدمة» حرفيًا (legal-20261209-financial-license-scope، webdev-20261211-license-boundary). عربي فقط حتى اعتماد ترجمة.
+LICENSE_BOUNDARY_AR="خدماتنا استشارات إدارية. لا نقدّم مشورة في الأوراق المالية أو في أعمال تمويل الشركات، ولا نرتّب طرحًا أو تمويلًا، ولا نربط العميل بجهة تمويل أو نتواصل معها نيابة عنه، ولا نتقاضى عمولة من أي ممول. ولا نصدر تقارير تقييم لقيمة المنشآت أو الحصص، ولا نقدّم خدمات المحاسبة أو المراجعة أو الاستشارات الضريبية. ما يتطلب ذلك نحيله إلى جهة مرخّصة: هيئة السوق المالية، أو البنك المركزي السعودي، أو مقيّم معتمد من الهيئة السعودية للمقيمين المعتمدين، أو محاسب قانوني مرخّص."
+def license_boundary(style="margin-top:22px;font-size:14px"):
+    return f'<p class="note boundary" style="{style}">{LICENSE_BOUNDARY_AR}</p>' if core.L=='ar' else ''
 def booking_questions(): return [
  t("Your business activity and how long it has been operating","نشاط منشأتك وعمرها"),
  t("Number of employees and approximate annual revenue","عدد الموظفين والإيراد التقريبي"),
@@ -116,7 +120,7 @@ def booking_section(sec_id="book"):
 <div class="card" style="margin-top:22px"><div class="k">{t("What the form asks","ما يسألك عنه النموذج")}</div><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">{qs}</ol></div>
 <p class="note" style="margin-top:16px;font-size:14px">{t("The session covers one topic. It does not include a financial review, a full diagnostic of the business, or implementation and ongoing follow-up beyond one written follow-up question within 7 days; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية، ولا تشخيصًا شاملًا للمنشأة، ولا تنفيذًا أو متابعة مستمرة عدا سؤال متابعة مكتوب واحد خلال 7 أيام؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="kv" style="margin-top:22px"><div><span>{t("Prefer email?","تفضّل البريد؟")}</span><b>{mail_visible()}</b></div><div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div></div></div>
-<div>{prep_box()}{next_steps()}{booking_form()}</div></div></section>'''
+<div>{prep_box()}{next_steps()}{booking_form()}{license_boundary("margin-top:16px;font-size:13px")}</div></div></section>'''
 
 def index():
     AX=[t("Strategy","الاستراتيجية"),t("Finance & cash","المالية والسيولة"),t("Sales & customers","المبيعات والعملاء"),t("Operations","العمليات"),t("Organisation & people","الهيكل والأفراد"),t("Governance & risk","الحوكمة والمخاطر")]
@@ -177,7 +181,7 @@ def services():
 <a class="linkrow" href="diagnostic.html"><div><p class="eyebrow" style="margin:0 0 4px">02</p><h3>{t("Diagnostic & Assessment","التشخيص والتقييم")}</h3><p>{t("Your business diagnosed and scored across six dimensions, with a prioritised roadmap — the starting point for any development.","تشخيص منشأتك وتقييمها في ستة محاور مع خارطة طريق مرتبة بالأولوية — نقطة البداية لأي تطوير.")}</p></div>{go()}</a>
 <a class="linkrow" href="membership.html"><div><p class="eyebrow" style="margin:0 0 4px">03</p><h3>{t("Advisory Membership","العضوية الاستشارية")}</h3><p>{t("A senior adviser in your business all year — three annual levels.","مستشار تنفيذي في منشأتك طوال السنة — ثلاثة مستويات سنوية.")}</p></div>{go()}</a>
 <a class="linkrow" href="transformation.html"><div><p class="eyebrow" style="margin:0 0 4px">04</p><h3>{t("AI-Driven Operational Transformation","التحوّل التشغيلي بالذكاء الاصطناعي")}</h3><p>{t("A redesigned operating model, delivered end to end for a fixed one-off fee.","نموذج تشغيل مُعاد تصميمه، يُنفَّذ ويُسلَّم كاملًا بأتعاب مقطوعة.")}</p></div>{go()}</a>
-</div></section>
+{license_boundary()}</div></section>
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Compare","المقارنة")}</p><h2>{t("Which engagement fits?","أي نموذج يناسبك؟")}</h2></div>
 <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>{t("Advisory Session","الجلسة الاستشارية")}</th><th>{t("Diagnostic & Assessment","التشخيص والتقييم")}</th><th>{t("Advisory Membership","العضوية الاستشارية")}</th><th>{t("Operational Transformation","التحوّل التشغيلي")}</th></tr></thead><tbody>{"".join(f"<tr><th>{a}</th><td>{b}</td><td>{d}</td><td>{m}</td><td>{c}</td></tr>" for a,b,d,m,c in rows)}</tbody></table></div></div></section>
 {cta_band()}'''
@@ -416,7 +420,7 @@ def membership():
 <div class="card"><div class="k">{t("Fair to both sides","عادل للطرفين")}</div><ul><li>{t("Results are a shared responsibility: if agreed actions are not implemented on your side, the results-linked fee is due in full.","النتيجة مسؤولية مشتركة: إذا لم تُنفَّذ الإجراءات المتفق عليها من جهتك، يُستحق الجزء المرتبط بالنتائج كاملًا.")}</li><li>{t("If the market changes materially, the baseline is adjusted by mutual agreement.","إذا تغير السوق بشكل جوهري، يُعدَّل خط الأساس باتفاق الطرفين.")}</li><li>{t("Half of your Diagnostic & Assessment fee is deducted if you join within 30 days.","يُخصم نصف أتعاب التشخيص والتقييم إذا انضممت خلال 30 يومًا.")}</li></ul></div>
 </div></div></section>
 <section class="band soft"><div class="wrap faq"><div class="head"><p class="eyebrow">{t("FAQ","الأسئلة الشائعة")}</p><h2>{t("Before you join","قبل الانضمام")}</h2></div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}
-<p class="note" style="margin-top:22px;font-size:13px">{t("Membership is management advice only. It is not legal, accounting or tax advice, nor a recommendation to invest in securities.","العضوية استشارات إدارية فقط، وليست استشارة قانونية أو محاسبية أو ضريبية، ولا توصية بالاستثمار في الأوراق المالية.")}</p></div></section>
+<p class="note" style="margin-top:22px;font-size:13px">{t("Membership is management advice only. It is not legal, accounting or tax advice, nor a recommendation to invest in securities.","العضوية استشارات إدارية فقط، وليست استشارة قانونية أو محاسبية أو ضريبية، ولا توصية بالاستثمار في الأوراق المالية.")}</p>{license_boundary("margin-top:10px;font-size:13px")}</div></section>
 <section class="band dark" id="join"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Request membership","اطلب العضوية")}</p><h2>{t("Start with a conversation about your business.","ابدأ بحديث عن منشأتك.")}</h2><p class="sub">{t("Tell us about your business; we will recommend the level and term that fit, and send the membership proposal by email.","حدّثنا عن منشأتك، ونقترح عليك المستوى والمدة المناسبين، ويصلك عرض العضوية عبر البريد الإلكتروني.")}</p></div>{contact_form(2)}</div></section>'''
     page(SITE,'membership.html',t('Advisory Membership — Calaverite Consulting','عضوية كالافيريت الاستشارية — كالافيريت للاستشارات'),t('A senior adviser in your business all year. Three annual membership levels from 48,000 SAR excl. VAT, with part of the fee linked to results.','مستشار تنفيذي في منشأتك طوال السنة. ثلاثة مستويات عضوية سنوية تبدأ من 48,000 ريال غير شاملة الضريبة، وجزء من الأتعاب مرتبط بالنتائج.'),'services.html',body,nav())
 
