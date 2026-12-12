@@ -97,8 +97,11 @@ def mail_visible(m=None):
     return f'<!--email_off--><a href="mailto:{m}" dir="ltr" style="text-decoration:none">{m}</a><!--/email_off-->'
 # نص «حدود الخدمة» حرفيًا (legal-20261209-financial-license-scope، webdev-20261211-license-boundary). عربي فقط حتى اعتماد ترجمة.
 LICENSE_BOUNDARY_AR="خدماتنا استشارات إدارية. لا نقدّم مشورة في الأوراق المالية أو في أعمال تمويل الشركات، ولا نرتّب طرحًا أو تمويلًا، ولا نربط العميل بجهة تمويل أو نتواصل معها نيابة عنه، ولا نتقاضى عمولة من أي ممول. ولا نصدر تقارير تقييم لقيمة المنشآت أو الحصص، ولا نقدّم خدمات المحاسبة أو المراجعة أو الاستشارات الضريبية. ما يتطلب ذلك نحيله إلى جهة مرخّصة: هيئة السوق المالية، أو البنك المركزي السعودي، أو مقيّم معتمد من الهيئة السعودية للمقيمين المعتمدين، أو محاسب قانوني مرخّص."
+# الترجمة الإنجليزية المعتمدة حرفيًا (approvals/webdev-20261211-license-boundary.committee.english_translation_draft — قرار سلطان 11/12)
+LICENSE_BOUNDARY_EN="Our services are management consulting. We do not advise on securities or on corporate finance, do not arrange any offering or financing, do not connect clients with any financier or contact one on a client's behalf, and do not take commissions from any financier. We do not issue valuation reports on businesses or shares, and we do not provide accounting, audit or tax advisory services. Where any of these is required, we refer you to a licensed provider: the Capital Market Authority, the Saudi Central Bank, a valuer accredited by the Saudi Authority for Accredited Valuers, or a licensed certified public accountant."
 def license_boundary(style="margin-top:22px;font-size:14px"):
-    return f'<p class="note boundary" style="{style}">{LICENSE_BOUNDARY_AR}</p>' if core.L=='ar' else ''
+    txt=LICENSE_BOUNDARY_AR if core.L=='ar' else LICENSE_BOUNDARY_EN
+    return f'<p class="note boundary" style="{style}">{txt}</p>'
 def booking_questions(): return [
  t("Your business activity and how long it has been operating","نشاط منشأتك وعمرها"),
  t("Number of employees and approximate annual revenue","عدد الموظفين والإيراد التقريبي"),
@@ -509,6 +512,8 @@ def contact():
 
 def legal(fname,title_ar,title_en,src):
     note='' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'
+    if core.L=='en' and fname=='terms.html':
+        note+=f'<p class="legal-note" dir="ltr" lang="en"><b>4.4 Service boundary.</b> {LICENSE_BOUNDARY_EN}</p>'
     body=f'''{phero([HOME(),(None,t(title_en,title_ar))],t("Legal","قانوني"),t(title_en,title_ar))}
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{note}{md(open(os.path.join(core.SRC,src),encoding='utf-8').read())}</div></section>'''
     page(SITE,fname,t(title_en,title_ar)+' — '+t('Calaverite Consulting','كالافيريت للاستشارات'),t(title_en,title_ar),None,body,nav())
