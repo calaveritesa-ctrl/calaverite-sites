@@ -115,11 +115,17 @@ def booking_form():
     title=t("Request your first advisory session — Calaverite","اطلب الجلسة الاستشارية الأولى — كالافيريت")
     return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><p class="zf-note" style="color:var(--muted);font-size:14px;margin:0;padding:14px 16px 0">{consent}</p><p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{BOOKING_FORM_URL}" loading="lazy" style="width:100%;min-height:1180px;border:0;display:block"></iframe>
 <p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{BOOKING_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+def budget_topic():
+    # approvals/bd-20261209-budget-season (موافق) — content_full.booking_subtitle حرفيًا، عربي فقط، ويختفي تلقائيًا بعد 15 يناير 2027.
+    import datetime
+    if core.L!='ar' or datetime.date.today()>datetime.date(2027,1,15): return ''
+    return '<p class="topic" style="margin:14px 0 0;padding:12px 14px;border-inline-start:3px solid var(--ac,#8a6d3b);background:#fff;border-radius:6px;font-size:15px;line-height:1.8">موضوع مقترح حتى 15 يناير: قرار واحد في موازنة 2027 — تسعير، أو توسع أو تقليص، أو توظيف، أو خفض تكلفة، أو تمويل. ستون دقيقة، ومذكرة توصيات مكتوبة خلال 24 ساعة.</p>'
 def booking_section(sec_id="book"):
     qs="".join(f"<li>{q}</li>" for q in booking_questions())
     return f'''<section class="band soft" id="{sec_id}"><div class="wrap split">
 <div><p class="eyebrow">{t("First Advisory Session","الجلسة الاستشارية الأولى")}</p><h2>{t("Request your first session.","اطلب الجلسة الأولى.")}</h2>
 <p class="sub">{t("One request, one step: answer five short questions and we reply within 4 business hours with your proposal.","طلب واحد بخطوة واحدة: أجب عن خمسة أسئلة قصيرة، ونرد خلال 4 ساعات عمل بعرضك.")}</p>
+{budget_topic()}
 <div class="card" style="margin-top:22px"><div class="k">{t("What the form asks","ما يسألك عنه النموذج")}</div><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">{qs}</ol><p class="note" style="margin:10px 0 0;font-size:14px">{booking_source()}</p></div>
 <p class="note" style="margin-top:16px;font-size:14px">{t("The session covers one topic. It does not include a financial review, a full diagnostic of the business, or implementation and ongoing follow-up beyond one written follow-up question within 7 days; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية، ولا تشخيصًا شاملًا للمنشأة، ولا تنفيذًا أو متابعة مستمرة عدا سؤال متابعة مكتوب واحد خلال 7 أيام؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="kv" style="margin-top:22px"><div><span>{t("Prefer email?","تفضّل البريد؟")}</span><b>{mail_visible()}</b></div><div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div></div></div>
