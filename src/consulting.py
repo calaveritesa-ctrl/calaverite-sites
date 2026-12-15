@@ -49,6 +49,28 @@ def ld_service():
         "areaServed":{"@type":"Country","name":"Saudi Arabia"},
         "makesOffer":offers})
 
+def ld_catalog(which):
+    # Service + Offer لصفحتي الخدمات والعضوية (committee-20261211-sites-seo-meta): الأسعار المعتمدة فقط من consulting_services؛ لا باقات التأسيس (founding_offer_hold_20261210)
+    base=SITE['url']+('' if core.L=='ar' else 'en/')
+    prov={"@id":SITE['url']+'#service'}
+    def svc(name,slug,p,vat,unit=None,desc=None):
+        ps={"@type":"UnitPriceSpecification","priceCurrency":"SAR","valueAddedTaxIncluded":vat}
+        if unit: ps["unitText"]=unit
+        if p[1]: ps["price"]=p[0]
+        else: ps["minPrice"]=p[0]
+        o={"@type":"Offer","priceCurrency":"SAR","priceSpecification":ps,"url":base+slug,"availability":"https://schema.org/InStock"}
+        if p[1]: o["price"]=p[0]
+        d={"@type":"Service","name":name,"url":base+slug,"provider":prov,"areaServed":{"@type":"Country","name":"Saudi Arabia"},"offers":o}
+        if desc: d["description"]=desc
+        return d
+    S=[svc(t("First Advisory Session","الجلسة الاستشارية الأولى"),'advisory',("1500",True),True,None,t("A 60-minute session on one decision or problem, followed by a written recommendation memo within 24 hours and one written follow-up question within 7 days.","جلسة مدتها 60 دقيقة على قرار أو مشكلة واحدة، تليها مذكرة توصيات مكتوبة خلال 24 ساعة وسؤال متابعة مكتوب واحد خلال 7 أيام.")),
+       svc(t("Diagnostic & Assessment","التشخيص والتقييم"),'diagnostic',("15000",False),False),
+       svc(t("Advisory Membership","العضوية الاستشارية"),'membership',("48000",False),False,t("per year","سنويًا"),t("A senior adviser in your business all year, with part of the fee linked to results.","مستشار تنفيذي في منشأتك طوال السنة، وجزء من الأتعاب مرتبط بالنتائج.")),
+       svc(t("Operational Transformation","التحوّل التشغيلي"),'transformation',("16000",False),False)]
+    if which=='membership': return _ld(dict({"@context":"https://schema.org","inLanguage":core.L},**S[2]))
+    return _ld({"@context":"https://schema.org","@type":"ItemList","inLanguage":core.L,"name":t("Calaverite Consulting services","خدمات كالافيريت للاستشارات الإدارية"),
+        "itemListElement":[{"@type":"ListItem","position":i+1,"item":x} for i,x in enumerate(S)]})
+
 # ===== «ماذا يحدث بعد الإرسال» (1د) =====
 def next_steps():
     st=[t("We reply within 4 business hours with two available slots","نرد خلال 4 ساعات عمل بموعدين متاحين"),t("Slot confirmation, invoice and bank transfer","تأكيد الموعد والفاتورة والتحويل"),t("The 60-minute session","الجلسة 60 دقيقة"),t("Your written memo within 24 hours, plus one written follow-up question within 7 days","المذكرة المكتوبة خلال 24 ساعة، وسؤال متابعة مكتوب خلال 7 أيام")]
@@ -181,7 +203,7 @@ def services():
 <section class="band soft"><div class="wrap"><div class="head"><p class="eyebrow">{t("Compare","المقارنة")}</p><h2>{t("Which engagement fits?","أي نموذج يناسبك؟")}</h2></div>
 <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>{t("Advisory Session","الجلسة الاستشارية")}</th><th>{t("Diagnostic & Assessment","التشخيص والتقييم")}</th><th>{t("Advisory Membership","العضوية الاستشارية")}</th><th>{t("Operational Transformation","التحوّل التشغيلي")}</th></tr></thead><tbody>{"".join(f"<tr><th>{a}</th><td>{b}</td><td>{d}</td><td>{m}</td><td>{c}</td></tr>" for a,b,d,m,c in rows)}</tbody></table></div></div></section>
 {cta_band()}'''
-    page(SITE,'services.html',t('Services — Calaverite Consulting','الخدمات — كالافيريت للاستشارات'),t('Advisory Sessions, Advisory Membership and AI-Driven Operational Transformation.','الجلسات الاستشارية، والعضوية الاستشارية، والتحوّل التشغيلي بالذكاء الاصطناعي.'),'services.html',body,nav())
+    page(SITE,'services.html',t('Services — Calaverite Consulting','الخدمات — كالافيريت للاستشارات'),t('Advisory Sessions, Advisory Membership and AI-Driven Operational Transformation.','الجلسات الاستشارية، والعضوية الاستشارية، والتحوّل التشغيلي بالذكاء الاصطناعي.'),'services.html',body,nav(),extra_head=ld_catalog('services'))
 
 def advisory():
     phases=[(t("Before","قبل الجلسة"),t("Preparation","التحضير"),[t("Six short questions answered with your request.","ستة أسئلة قصيرة تجيب عنها مع طلبك."),t("Your consultant reviews it, with any documents you share.","يراجعه المستشار مع أي مستندات تشاركها."),t("A private meeting link is issued with your confirmation.","يصلك رابط اجتماع خاص مع تأكيد الموعد.")]),
@@ -418,7 +440,7 @@ def membership():
 <section class="band soft"><div class="wrap faq"><div class="head"><p class="eyebrow">{t("FAQ","الأسئلة الشائعة")}</p><h2>{t("Before you join","قبل الانضمام")}</h2></div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}
 <p class="note" style="margin-top:22px;font-size:13px">{t("Membership is management advice only. It is not legal, accounting or tax advice, nor a recommendation to invest in securities.","العضوية استشارات إدارية فقط، وليست استشارة قانونية أو محاسبية أو ضريبية، ولا توصية بالاستثمار في الأوراق المالية.")}</p></div></section>
 <section class="band dark" id="join"><div class="wrap split"><div><p class="eyebrow" style="color:rgba(255,255,255,.7)">{t("Request membership","اطلب العضوية")}</p><h2>{t("Start with a conversation about your business.","ابدأ بحديث عن منشأتك.")}</h2><p class="sub">{t("Tell us about your business; we will recommend the level and term that fit, and send the membership proposal by email.","حدّثنا عن منشأتك، ونقترح عليك المستوى والمدة المناسبين، ويصلك عرض العضوية عبر البريد الإلكتروني.")}</p></div>{contact_form(2)}</div></section>'''
-    page(SITE,'membership.html',t('Advisory Membership — Calaverite Consulting','عضوية كالافيريت الاستشارية — كالافيريت للاستشارات'),t('A senior adviser in your business all year. Three annual membership levels from 48,000 SAR excl. VAT, with part of the fee linked to results.','مستشار تنفيذي في منشأتك طوال السنة. ثلاثة مستويات عضوية سنوية تبدأ من 48,000 ريال غير شاملة الضريبة، وجزء من الأتعاب مرتبط بالنتائج.'),'services.html',body,nav())
+    page(SITE,'membership.html',t('Advisory Membership — Calaverite Consulting','عضوية كالافيريت الاستشارية — كالافيريت للاستشارات'),t('A senior adviser in your business all year. Three annual membership levels from 48,000 SAR excl. VAT, with part of the fee linked to results.','مستشار تنفيذي في منشأتك طوال السنة. ثلاثة مستويات عضوية سنوية تبدأ من 48,000 ريال غير شاملة الضريبة، وجزء من الأتعاب مرتبط بالنتائج.'),'services.html',body,nav(),extra_head=ld_catalog('membership'))
 
 def prep_section():
     # «جهّز جلستك» (site-20261208-sultan-urgent 1هـ، المرحلة أ من الابتكار): ستة أسئلة تُرفق إجاباتها بطلب الجلسة، بلا نتيجة مجانية.
@@ -477,7 +499,7 @@ def approach():
 <section class="band"><div class="wrap"><div class="head"><p class="eyebrow">{t("Professional standards","المعايير المهنية")}</p><h2>{t("The principles we work by.","المبادئ التي نعمل بها.")}</h2></div>
 <div class="grid3">{"".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in pr)}</div></div></section>
 {cta_band()}'''
-    page(SITE,'approach.html',t('Our approach — Calaverite Consulting','منهجيتنا — كالافيريت للاستشارات'),t('Our consulting method and professional standards.','منهجيتنا الاستشارية ومعاييرنا المهنية.'),'approach.html',body,nav())
+    page(SITE,'approach.html',t('Our approach — Calaverite Consulting','منهجيتنا — كالافيريت للاستشارات'),t('Our five-step consulting method, from diagnosis to measured results, and the standards behind every recommendation: independence, confidentiality, clear scope.','منهجيتنا الاستشارية في خمس خطوات من التشخيص إلى قياس النتائج، والمعايير المهنية خلف كل توصية: الاستقلالية والسرية ووضوح النطاق والمساءلة المكتوبة.'),'approach.html',body,nav())
 
 def about():
     who=[(t("Entrepreneurs","رواد الأعمال"),t("Founding a business and making its first structural decisions.","يؤسسون منشآتهم ويتخذون قراراتها التأسيسية الأولى.")),(t("Small and growing businesses","المنشآت الصغيرة والناشئة"),t("Organising operations and preparing for growth.","تنظّم عملياتها وتستعد للنمو.")),(t("Medium and family businesses","المنشآت المتوسطة والعائلية"),t("Building governance, management systems and continuity.","تبني الحوكمة وأنظمة الإدارة والاستمرارية.")),(t("Content creators","صنّاع المحتوى"),t("Turning a personal brand into a structured business.","يحوّلون العلامة الشخصية إلى نشاط تجاري منظم."))]
@@ -501,13 +523,13 @@ def contact():
 <div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div>
 <div><span>{t("First Advisory Session","الجلسة الاستشارية الأولى")}</span><b><a href="advisory.html#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {booking_form()}</div></section>'''
-    page(SITE,'contact.html',t('Contact — Calaverite Consulting','تواصل — كالافيريت للاستشارات'),t('Contact Calaverite Consulting.','تواصل مع كالافيريت للاستشارات الإدارية.'),'contact.html',body,nav())
+    page(SITE,'contact.html',t('Contact — Calaverite Consulting','تواصل — كالافيريت للاستشارات'),t('Contact Calaverite Consulting in Riyadh: request your first advisory session or email us, and we reply within 4 business hours with two available slots.','تواصل مع كالافيريت للاستشارات الإدارية في الرياض: اطلب جلستك الاستشارية الأولى أو أرسل استفسارك بالبريد، ونرد خلال 4 ساعات عمل بموعدين متاحين.'),'contact.html',body,nav())
 
-def legal(fname,title_ar,title_en,src):
+def legal(fname,title_ar,title_en,src,desc=None):
     note='' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'
     body=f'''{phero([HOME(),(None,t(title_en,title_ar))],t("Legal","قانوني"),t(title_en,title_ar))}
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{note}{md(open(os.path.join(core.SRC,src),encoding='utf-8').read())}</div></section>'''
-    page(SITE,fname,t(title_en,title_ar)+' — '+t('Calaverite Consulting','كالافيريت للاستشارات'),t(title_en,title_ar),None,body,nav())
+    page(SITE,fname,t(title_en,title_ar)+' — '+t('Calaverite Consulting','كالافيريت للاستشارات'),t(*desc) if desc else t(title_en,title_ar),None,body,nav())
 
 PAGES=['index.html','services.html','advisory.html','diagnostic.html','membership.html','transformation.html','expertise.html','approach.html','about.html','contact.html','terms.html','privacy.html']
 def build():
@@ -515,8 +537,8 @@ def build():
         core.L=lang
         SITE['legal_links']=[('terms.html',t('Terms','الشروط والأحكام')),('privacy.html',t('Privacy','الخصوصية'))]
         index();services();advisory();diagnostic();membership();transformation();expertise();approach();about();contact()
-        legal('terms.html','الشروط والأحكام','Terms and Conditions','terms_ar.txt')
-        legal('privacy.html','إشعار الخصوصية','Privacy Notice','privacy_ar.txt')
+        legal('terms.html','الشروط والأحكام','Terms and Conditions','terms_ar.txt',('Terms and conditions for Calaverite Consulting: booking the first advisory session, fees, cancellation and rescheduling, deliverables and confidentiality.','الشروط والأحكام لخدمات كالافيريت للاستشارات الإدارية: حجز الجلسة الاستشارية الأولى، والأتعاب، والإلغاء وإعادة الجدولة، والمخرجات، والسرية.'))
+        legal('privacy.html','إشعار الخصوصية','Privacy Notice','privacy_ar.txt',('How Calaverite Consulting collects, uses and protects your personal data when you book a session or contact us, how long we keep it, and your rights.','كيف تجمع كالافيريت للاستشارات الإدارية بياناتك الشخصية وتستخدمها وتحميها عند حجز جلسة أو التواصل معنا، ومدة الاحتفاظ بها، وكيف تمارس حقوقك.'))
     ds.finish2(SITE,PAGES)
     q=open(os.path.join(core.SRC,'quiz_tpl.js'),encoding='utf-8').read().replace('__RIYAL__',core.RIYAL)
     open(os.path.join(core.OUT,'consulting','quiz.js'),'w',encoding='utf-8').write(q)

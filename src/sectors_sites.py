@@ -94,9 +94,9 @@ def build_one(S):
         body=phero([H,(None,t("Services","الخدمات"))],t("Services","الخدمات"),t("What we do","ما نقدمه"),t(*S['desc']))+f'<section class="blk" style="padding-top:0"><div class="wrap">{svc}</div></section>{req}'
         P('services.html',t('Services','الخدمات')+' — '+full,t(*S['desc']),'services.html',body)
         body=phero([H,(None,t("Our brands","علاماتنا"))],t("Our brands","علاماتنا"),t("Brands we own and operate","علامات نملكها ونشغّلها"))+f'<section class="blk" style="padding-top:0"><div class="wrap split2"><div><h2 class="en" style="letter-spacing:.08em">VÉRITÉ</h2><p class="sub"><a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">verite-sa.com</a></p></div><div>{pic}</div></div></section>'
-        P('brands.html',t('Our brands','علاماتنا')+' — '+full,t('Brands owned and operated by Calaverite Retail & Commerce.','العلامات التي تملكها كالافيريت للتجزئة والتجارة وتشغّلها.'),'brands.html',body)
+        P('brands.html',t('Our brands','علاماتنا')+' — '+full,t('The brands Calaverite Retail & Commerce owns and operates, including VÉRITÉ, the perfume house at verite-sa.com, built and managed in Saudi Arabia.','العلامات التي تملكها كالافيريت للتجزئة والتجارة وتشغّلها، ومنها دار العطور VÉRITÉ على verite-sa.com، علامات نبنيها ونديرها في المملكة.'),'brands.html',body)
         body=phero([H,(None,t("Contact","تواصل"))],t("Contact","تواصل"),t("Contact us","تواصل معنا"),t("For brand partnerships, wholesale and supply.","لشراكات العلامات والجملة والتوريد."))+req
-        P('contact.html',t('Contact','تواصل')+' — '+full,t('Contact Calaverite Retail & Commerce.','تواصل مع كالافيريت للتجزئة والتجارة.'),'contact.html',body)
+        P('contact.html',t('Contact','تواصل')+' — '+full,t('Contact Calaverite Retail & Commerce for brand partnerships, wholesale and supply. Share the request type, products, quantities and city.','تواصل مع كالافيريت للتجزئة والتجارة لشراكات العلامات والجملة والتوريد. اذكر نوع الطلب والمنتجات والكميات والمدينة، ونرد خلال يومي عمل.'),'contact.html',body)
     ds.finish2(SITE,pages)
 def build():
     # القطاعات الأربعة الناشئة صارت صفحات داخل القابضة (holding.sector_page) ونطاقاتها تحويلات 301 (holding.sector_redirects).

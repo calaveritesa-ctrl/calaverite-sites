@@ -67,7 +67,7 @@ def about():
 <p class="sub">{t("Each sector works to its own plan and indicators, under one management and one governance framework.","يعمل كل قطاع بخطته ومؤشراته، تحت إدارة واحدة وإطار حوكمة واحد.")}</p></div></div></section>
 <section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Our sectors","قطاعات المجموعة")}</h2></div>{sector_index()}</div></section>
 {contact_band()}'''
-    page(SITE,'about.html',t('About — Calaverite Holding','من نحن — كالافيريت القابضة'),t('A Saudi group of specialised sectors, headquartered in Riyadh.','مجموعة سعودية من القطاعات المتخصصة، مقرها الرياض.'),'about.html',body,nav())
+    page(SITE,'about.html',t('About — Calaverite Holding','من نحن — كالافيريت القابضة'),t('Calaverite Holding, a Saudi group based in Riyadh, builds specialised sectors: consulting, retail, real estate, events, culture and construction.','كالافيريت القابضة مجموعة سعودية مقرها الرياض تبني قطاعات متخصصة: الاستشارات والتجزئة والعقار والفعاليات والثقافة والإنشاءات، تحت إدارة واحدة وإطار حوكمة واحد.'),'about.html',body,nav())
 def governance():
     fw=[(t("Written governance charter","ميثاق حوكمة مكتوب"),t("Sets out how the Group and each sector are directed, reviewed and held to account.","يحدد كيف تُدار المجموعة وكل قطاع، وكيف تُراجع وتُساءل.")),(t("Delegation-of-authority matrix","مصفوفة الصلاحيات"),t("Who may approve what, and up to which limit, at Group and sector level.","من يعتمد ماذا، وإلى أي حد، على مستوى المجموعة والقطاع.")),(t("Documented transactions","توثيق المعاملات"),t("Every transaction is documented and approved under a written authority matrix.","تُوثَّق كل معاملة بمستند، وتُعتمد وفق مصفوفة صلاحيات مكتوبة.")),(t("Conflict of interest","تعارض المصالح"),t("Interests are declared in writing, and the conflicted party steps out of the decision.","يُفصح عن المصالح كتابيًا، ويتنحى صاحب المصلحة عن القرار."))]
     steps=[(t("Identify and analyse","التحديد والتحليل"),t("Each opportunity is screened against clear criteria.","تُفحص كل فرصة وفق معايير واضحة.")),(t("Verify","التحقق"),t("Facts, numbers and risks are checked before any commitment.","نتحقق من الحقائق والأرقام والمخاطر قبل أي التزام.")),(t("Structure and plan","الهيكلة والتخطيط"),t("Structure, plan and accountabilities are set in writing.","تُحدد الهيكلة والخطة والمسؤوليات كتابيًا.")),(t("Deliver and monitor","التنفيذ والمتابعة"),t("Work is delivered against plan, with regular performance reporting.","التنفيذ وفق الخطة، مع تقارير أداء دورية.")),(t("Review","المراجعة"),t("Each sector is reviewed against its own plan and indicators.","يُراجع كل قطاع وفق خطته ومؤشراته."))]
@@ -110,7 +110,7 @@ def contact():
 <div style="border-top:1px solid var(--line);padding-top:18px"><span>{t("Looking for advice for your business?","تبحث عن استشارة لمنشأتك؟")}</span><b><a href="{CONS()}#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {zoho_form(sector='holding')}
 </div></section>'''
-    page(SITE,'contact.html',t('Contact — Calaverite Holding','تواصل — كالافيريت القابضة'),t('Contact Calaverite Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
+    page(SITE,'contact.html',t('Contact — Calaverite Holding','تواصل — كالافيريت القابضة'),t('Contact Calaverite Holding in Riyadh for partnership and business development enquiries at info@calaverite.sa or via the form. We reply in two business days.','تواصل مع كالافيريت القابضة في الرياض لاستفسارات الشراكة وتطوير الأعمال، عبر البريد info@calaverite.sa أو النموذج، ونرد خلال يومي عمل.'),'contact.html',body,nav())
 
 # صفحة «انضم إلينا» (hr-20261206-careers، طلب سلطان 6 ديسمبر 2026).
 # ضع رابط formperma لنموذج Zoho للسير الذاتية (إشعار إلى hr@) هنا بعد إنشائه؛ حتى ذلك يظهر مسار البريد.
@@ -137,7 +137,7 @@ def careers():
 <p>{t("Files are held with our forms and email provider (Zoho) and may be processed outside the Kingdom in line with the rules on transferring personal data abroad.","تُحفظ الملفات لدى مزود النماذج والبريد (Zoho)، وقد تُعالج خارج المملكة وفق الضوابط النظامية لنقل البيانات الشخصية خارج المملكة.")}</p>
 <p>{t("You may ask us at any time to correct or delete your data: ","يحق لك أن تطلب تصحيح بياناتك أو حذفها في أي وقت عبر ")}{mail}{t(".","، ونرد خلال 30 يومًا.")}</p>
 <p style="font-size:14px;color:var(--muted)">{t("Sending a CV does not create a job offer or an obligation to hire.","إرسال السيرة لا يُعد عرض عمل ولا التزامًا بالتوظيف.")}</p></div></section>'''
-    page(SITE,'careers.html',t('Join us — Calaverite','انضم إلينا — كالافيريت'),t('Share your CV with Calaverite Holding for future opportunities.','شارك سيرتك مع كالافيريت القابضة للفرص القادمة.'),None,body,nav())
+    page(SITE,'careers.html',t('Join us — Calaverite','انضم إلينا — كالافيريت'),t('Share your CV with Calaverite Holding. No open vacancies now; we keep your CV for 12 months and contact you when we need your skills. No national ID needed.','شارك سيرتك الذاتية مع كالافيريت القابضة. لا نعلن عن شواغر حاليًا، ونحتفظ بسيرتك 12 شهرًا ونتواصل معك حين نحتاج تخصصك، دون طلب رقم الهوية.'),None,body,nav())
 def privacy():
     body=f'''<section class="hero"><div class="wrap legal"><p class="eyebrow" style="color:var(--muted)">{t("Privacy","الخصوصية")}</p><h1 style="font-size:42px">{t("Privacy Notice","إشعار الخصوصية")}</h1></div></section>
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{'' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'}
@@ -152,7 +152,7 @@ def privacy():
 <p><b>حقوقك:</b> يحق لك طلب نسخة من بياناتك أو تصحيحها أو حذفها عبر info@calaverite.sa، ونرد خلال 30 يومًا، ويحق لك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).</p>
 <p><b>مواقع القطاعات:</b> لكل قطاع موقعه وإشعار خصوصيته الخاص بخدماته.</p>
 </div></section>'''
-    page(SITE,'privacy.html',t('Privacy — Calaverite','الخصوصية — كالافيريت'),t('Privacy notice.','إشعار الخصوصية.'),None,body,nav())
+    page(SITE,'privacy.html',t('Privacy — Calaverite','الخصوصية — كالافيريت'),t('How Calaverite Holding collects, uses and protects personal data from its websites and forms, how long it is kept, and how to ask for correction or deletion.','كيف تجمع كالافيريت القابضة البيانات الشخصية المرسلة عبر مواقعها ونماذجها وتستخدمها وتحميها، ومدة الاحتفاظ بها، وكيف تطلب تصحيحها أو حذفها.'),None,body,nav())
 
 # ===== صفحات القطاعات الناشئة داخل القابضة (الخيار أ) =====
 # صياغة الإنشاءات والعقار: الصيغة المحسّنة المعتمدة من سلطان 9/12 في legal-20261207-construction-claims (لا ادعاء إشراف هندسي أو مقاولات بلا ترخيص).
