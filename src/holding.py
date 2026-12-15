@@ -1,3 +1,4 @@
+import json
 import core, ds
 from core import t, phero, zoho_form
 from data import SECTORS
@@ -9,7 +10,7 @@ SITE=dict(key='holding',url='https://calaverite.sa/',sub='HOLDING COMPANY',ac='#
   nf_links=[('index.html',('Home','الرئيسية')),('sectors.html',('Sectors','القطاعات'))],
   redirects='/advisory https://consulting.calaverite.sa/advisory 301\n/en/advisory https://consulting.calaverite.sa/en/advisory 301\n/advisory.html https://consulting.calaverite.sa/advisory 301\n/terms https://consulting.calaverite.sa/terms 301\n/en/terms https://consulting.calaverite.sa/en/terms 301\n/terms.html https://consulting.calaverite.sa/terms 301\n/governance.html /governance 301\n')
 def nav(): return [('about.html',t('About','من نحن')),('sectors.html',t('Sectors','القطاعات')),('governance.html',t('Governance','الحوكمة')),('leadership.html',t('Leadership','القيادة')),('contact.html',t('Contact','تواصل'))]
-def page(site,fname,title,desc,active,body,navl): ds.page2(site,fname,title,desc,active,body,navl)
+def page(site,fname,title,desc,active,body,navl,extra_head=''): ds.page2(site,fname,title,desc,active,body,navl,extra_head=extra_head)
 def img(n): return '/img/'+n
 def ext(s): return ds.surl(s)
 CONS=lambda: 'https://consulting.calaverite.sa/'+('' if core.L=='ar' else 'en/')
@@ -100,7 +101,12 @@ def leadership():
 {"".join(f'<p style="color:var(--ink2)">{p}</p>' for p in paras)}
 <h2 style="font-size:22px;margin:var(--s5) 0 var(--s2)">{t("Career record","السجل المهني")}</h2><ol class="recl">{"".join(f'<li><span>{a}</span><div><b style="font-weight:600">{b}</b><br><span style="color:var(--ink2)">{c}</span></div></li>' for a,b,c in tl)}</ol>
 <h2 style="font-size:22px;margin:var(--s5) 0 var(--s2)">{t("Memberships","العضويات")}</h2><ul class="need">{"".join(f"<li>{m}</li>" for m in mem)}</ul></div></div></section>'''
-    page(SITE,'leadership.html',t('Leadership — Calaverite Holding','القيادة — كالافيريت القابضة'),t('Leadership of Calaverite Holding: the Founding Partner and Chief Executive Officer, with his career record since 2014 and current and former memberships.','قيادة كالافيريت القابضة: الشريك المؤسس والرئيس التنفيذي، وسجله المهني منذ 2014، وعضوياته القائمة والسابقة.'),'leadership.html',body,nav())
+    # exec-20261211-ceo-leadership-page (approvals/brand-20261210-ceo-search-presence): العنوان والوصف بالنص المعتمد حرفيًا؛ ProfilePage/Person بلا sameAs حتى يصل رابط لينكدإن المعتمد
+    url=SITE['url']+('' if core.L=='ar' else 'en/')+'leadership'
+    person={"@type":"Person","@id":SITE['url']+'leadership#person',"name":t("Sultan bin Ayed Aldalbahi","سلطان بن عايد الدلبحي"),"jobTitle":t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي"),
+            "worksFor":{"@type":"Organization","name":t("Calaverite Holding","كالافيريت القابضة"),"url":SITE['url']},"image":SITE['url']+'img/sultan-aldalbahi.jpg',"url":url}
+    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"ProfilePage","inLanguage":core.L,"url":url,"mainEntity":person},ensure_ascii=False).replace('</','<\\/')+'</script>'
+    page(SITE,'leadership.html',t('Sultan bin Ayed Aldalbahi — Chief Executive Officer, Calaverite Holding','سلطان بن عايد الدلبحي — الرئيس التنفيذي، كالافيريت القابضة'),t('Sultan bin Ayed Aldalbahi, Founding Partner and Chief Executive Officer of Calaverite Holding. His career record since 2014 and memberships.','سلطان بن عايد الدلبحي، الشريك المؤسس والرئيس التنفيذي لكالافيريت القابضة. سجله المهني منذ 2014 وعضوياته.'),'leadership.html',body,nav(),extra_head=ld)
 def contact():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Contact','تواصل'))],t("Contact","تواصل"),t("Contact us.","تواصل معنا."),t("For partnership, investment and business development enquiries.","لاستفسارات الشراكة والاستثمار وتطوير الأعمال."))}
 <section class="blk" style="padding-top:0"><div class="wrap split">
