@@ -395,7 +395,7 @@ def event_pages(root):
 # المواقع المشمولة الآن بتحسينات الظهور (x-default وsitemap بـhreflang): الاستشارات فقط حتى 22 ديسمبر 2026 (قرار التجميد)
 SEO_NOW = {'consulting'}
 
-def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', after=''):
+def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', after='', og_image=None, og_alt=None, og_type='website', ar_only=False):
     L = core.L
     lang_attr = 'ar' if L == 'ar' else 'en'; d = 'rtl' if L == 'ar' else 'ltr'
     slug = '' if fname == 'index.html' else fname[:-5]
@@ -415,6 +415,16 @@ def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', 
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{core.ld_json(site)}</script>
 {pl}<link rel="stylesheet" href="{pre}styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}</style>{extra_head}</head>
 <body class="{site.get('body_class','')}{' has-mbar' if after else ''}" data-ev="{'1' if CF_BEACON_TOKEN else ''}"><a class="visually-hidden" href="#main">{t('Skip to content','انتقل إلى المحتوى')}</a>{header2(site,nav,active,fname,cta)}<main id="main">{body}</main>{footer2(site,nav,site.get('mail','info@calaverite.sa'))}{after}<script defer src="{pre}main.js?v={VER}"></script>{site.get('extra_js','')}{beacon}</body></html>'''
+    # خيارات اختيارية لصفحات المقالات (mkt-20261209-owner-guide-1) — لا تغيّر أي صفحة أخرى:
+    # og_image: صورة مشاركة خاصة (مسار نسبي من جذر الموقع)، og_alt: وصفها، og_type: article،
+    # ar_only: صفحة عربية فقط — بلا hreflang إنجليزي، وزر اللغة يذهب إلى الرئيسية الإنجليزية.
+    if og_image:
+        html = html.replace(f'content="{site["url"]}img/og.png"', f'content="{site["url"]}{og_image}"')
+        if og_alt: html = html.replace(f'<meta property="og:image:alt" content="{t(*site["brand_full"])}">', f'<meta property="og:image:alt" content="{og_alt}">', 1)
+    if og_type != 'website': html = html.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="{og_type}">', 1)
+    if ar_only:
+        html = html.replace(f'<link rel="alternate" hreflang="en" href="{alt_en}">', '', 1)
+        html = html.replace(f'href="{core.clean("en/" + fname)}"', 'href="/en/"')
     out = os.path.join(core.OUT, site['key'], '' if L == 'ar' else 'en', os.path.dirname(fname))
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, os.path.basename(fname)), 'w', encoding='utf-8').write(html)
