@@ -1,6 +1,6 @@
 SECTORS=[
  dict(key='consulting',host='consulting.calaverite.sa',ac='#1B3A5C',ac2='#12283F',acs='#EEF2F7',sub='CONSULTING',
-  k=('Strategy · Governance · M&A','الاستراتيجية · الحوكمة · الاندماج والاستحواذ'),
+  k=('Strategy · Governance','الاستراتيجية · الحوكمة'),
   name=('Management Consulting','الاستشارات الإدارية'),
   desc=('Management consulting measured by results: Diagnostic & Assessment, Advisory Membership and AI-Driven Operational Transformation.','استشارات إدارية تُقاس بالنتائج: التشخيص والتقييم، والعضوية الاستشارية، والتحوّل التشغيلي بالذكاء الاصطناعي.'),
   mail='consulting@calaverite.sa'),

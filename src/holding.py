@@ -17,7 +17,7 @@ EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','cons
 def ROWS(): return {
  'consulting':(t("Diagnostic & Assessment, Advisory Membership and operational transformation for founders and small and medium-sized businesses.","التشخيص والتقييم، والعضوية الاستشارية، والتحوّل التشغيلي لرواد الأعمال والمنشآت الصغيرة والمتوسطة."),t("Visit website","زيارة الموقع")),
  'retail':(t('Building brands and running digital commerce. Its brands include <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.'),t("Visit website","زيارة الموقع")),
- 'realestate':(t("Real estate development and investment for the Group, marketed through licensed brokers and real estate marketers.","تطوير عقاري واستثمار لصالح المجموعة، وتسويق عبر وسطاء ومسوّقين عقاريين مرخّصين."),t("Partnership requests","طلبات الشراكة")),
+ 'realestate':(t("Assessing real estate development and partnership opportunities; we do not provide brokerage or property marketing.","دراسة فرص التطوير العقاري والشراكات، ولا نقدّم الوساطة أو التسويق العقاري."),t("Partnership requests","طلبات الشراكة")),
  'construction':(t("We receive project requests and coordinate delivery with classified contractors and licensed engineering offices.","نتلقى طلبات المشاريع، وننسّق تنفيذها مع مقاولين مصنّفين ومكاتب هندسية مرخّصة."),t("Send a project request","أرسل طلب مشروع")),
  'events':(t("Corporate events and brand activations, produced with licensed partners.","الفعاليات المؤسسية وتفعيلات العلامات التجارية، تُنتج مع شركاء مرخّصين."),t("Partnership requests","طلبات الشراكة")),
  'culture':(t("Partnerships in content, the arts and the creative industries with organisations that share our long-term view.","شراكات في المحتوى والفنون والصناعات الإبداعية مع جهات تشاركنا الرؤية طويلة الأمد."),t("Partnership requests","طلبات الشراكة"))}
@@ -33,7 +33,7 @@ def sector_index():
             out+=f'<a class="srow" href="{ext(s)}"><span class="n">{i:02d}</span><h3>{t(*s["name"])}{"<small class=en>"+EN[s["key"]]+"</small>" if core.L=="ar" else ""}</h3><p>{p}</p><span class="go2">{act}<span class="en">{host}</span></span></a>'
     return f'<div class="idx">{out}</div>'
 def gov3(): return f'''<div class="gov3"><div><h3>{t("Operational independence","استقلالية التشغيل")}</h3><p>{t("Each sector has its own plan and performance indicators, is reviewed regularly and is accountable for its results.","لكل قطاع خطة ومؤشرات أداء يُراجع بها دوريًا، ويُسأل عن نتائجه.")}</p></div>
-<div><h3>{t("One governance","حوكمة واحدة")}</h3><p>{t("A written governance charter, a delegation-of-authority matrix, segregation of duties and a conflict-of-interest policy.","ميثاق حوكمة مكتوب، ومصفوفة صلاحيات، وفصل بين المهام، وسياسة لتعارض المصالح.")}</p></div>
+<div><h3>{t("One governance","حوكمة واحدة")}</h3><p>{t("A written governance charter, a delegation-of-authority matrix and a conflict-of-interest policy.","ميثاق حوكمة مكتوب، ومصفوفة صلاحيات، وسياسة لتعارض المصالح.")}</p></div>
 <div><h3>{t("Clear dealings","تعاملات واضحة")}</h3><p>{t("One commercial registration and one VAT number; payments are received into the company bank account only.","سجل تجاري واحد ورقم ضريبي واحد، وتُحصَّل المدفوعات في حساب الشركة البنكي فقط.")}</p></div></div>'''
 def cons_band(): return f'''<section class="hband" id="consult" aria-label="{t("Consulting","الاستشارات")}"><div class="wrap"><div><h2>{t("Looking for advice for your business?","تبحث عن استشارة لمنشأتك؟")}</h2><p>{t("Start with a first advisory session at Calaverite Consulting: 60 minutes on one topic you choose.","ابدأ بالجلسة الاستشارية الأولى مع كالافيريت للاستشارات الإدارية: 60 دقيقة في موضوع واحد تختاره.")}</p></div>
 <div><a class="btn" href="{CONS()}#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><p class="fine">{t("SAR 1,500 incl. VAT, with a written recommendation memo within 24 hours and a written follow-up question within 7 days.","1,500 ريال شاملة الضريبة، مع مذكرة توصيات مكتوبة خلال 24 ساعة وسؤال متابعة مكتوب خلال 7 أيام.")}</p></div></div></section>'''
@@ -77,7 +77,7 @@ def governance():
 <section class="blk"><div class="wrap"><div class="sh"><h2>{t("How we assess opportunities","كيف نقيّم الفرص")}</h2><p>{t("Five steps, from first screening to regular review.","خمس خطوات، من الفحص الأول حتى المراجعة الدورية.")}</p></div>
 <div class="steps">{"".join(f'<div class="step"><div class="n">0{i}</div><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(steps,1))}</div></div></section>
 {contact_band()}'''
-    page(SITE,'governance.html',t('Governance — Calaverite Holding','الحوكمة — كالافيريت القابضة'),t('The governance framework of Calaverite Holding: a written charter, a delegation-of-authority matrix, segregation of duties and a conflict-of-interest policy, with a five-step method for assessing every opportunity.','إطار حوكمة كالافيريت القابضة: ميثاق مكتوب، ومصفوفة صلاحيات، وفصل بين المهام، وسياسة لتعارض المصالح، ومنهجية من خمس خطوات لتقييم كل فرصة.'),'governance.html',body,nav())
+    page(SITE,'governance.html',t('Governance — Calaverite Holding','الحوكمة — كالافيريت القابضة'),t('The governance framework of Calaverite Holding: a written charter, a delegation-of-authority matrix and a conflict-of-interest policy, with a five-step method for assessing every opportunity.','إطار حوكمة كالافيريت القابضة: ميثاق مكتوب، ومصفوفة صلاحيات، وسياسة لتعارض المصالح، ومنهجية من خمس خطوات لتقييم كل فرصة.'),'governance.html',body,nav())
 def sectors():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Sectors','القطاعات'))],t("Sectors","القطاعات"),t("Our sectors","قطاعات المجموعة"),t("Six sectors, each with its own remit and request route, under one management and one governance framework.","ستة قطاعات، لكل قطاع نطاقه ومسار طلباته، تحت إدارة واحدة وإطار حوكمة واحد."))}
 <section class="blk" style="padding-top:0"><div class="wrap">{sector_index()}</div></section>{cons_band()}'''
@@ -141,7 +141,7 @@ def careers():
 def privacy():
     body=f'''<section class="hero"><div class="wrap legal"><p class="eyebrow" style="color:var(--muted)">{t("Privacy","الخصوصية")}</p><h1 style="font-size:42px">{t("Privacy Notice","إشعار الخصوصية")}</h1></div></section>
 <section class="band" style="padding-top:0"><div class="wrap legal" lang="ar" dir="rtl">{'' if core.L=='ar' else '<p class="legal-note" dir="ltr" lang="en">The Arabic text below is the governing version.</p>'}
-<p class="meta">آخر تحديث: 7 ديسمبر 2026</p>
+<p class="meta">آخر تحديث: 11 ديسمبر 2026</p>
 <p>يوضح هذا الإشعار كيف تتعامل شركة كالافيريت القابضة (الرقم الموحد للسجل التجاري 7050541080، الرياض) مع البيانات التي ترسلها عبر هذا الموقع.</p>
 <p><b>ما الذي نجمعه:</b> لا نطلب منك أي بيانات عند تصفح الموقع، ولا نستخدم أدوات تتبع إعلانية؛ وقد يسجّل مزود الاستضافة بيانات تقنية (مثل عنوان IP) لتشغيل الموقع وحمايته. وإذا راسلتنا أو استخدمت نموذج التواصل، نتلقى ما تكتبه فقط (الاسم والبريد والجهة ونص الرسالة).</p>
 <p><b>الأساس النظامي:</b> نعالج بيانات التواصل بناءً على طلبك، للرد على استفسارك ومتابعته.</p>
@@ -150,7 +150,7 @@ def privacy():
 <p><b>أين تُحفظ:</b> قد تُعالج بعض البيانات أو تُحفظ خارج المملكة لدى مزودي الخدمة المذكورين، وفق الضوابط النظامية لنقل البيانات الشخصية خارج المملكة.</p>
 <p><b>كم نحتفظ بها:</b> 12 شهرًا من آخر تواصل، ثم نحذفها.</p>
 <p><b>حقوقك:</b> يحق لك طلب نسخة من بياناتك أو تصحيحها أو حذفها عبر info@calaverite.sa، ونرد خلال 30 يومًا، ويحق لك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).</p>
-<p><b>مواقع القطاعات:</b> لكل قطاع موقعه وإشعار خصوصيته الخاص بخدماته.</p>
+<p><b>مواقع القطاعات:</b> لموقع كالافيريت للاستشارات إشعار خصوصية خاص به، ويسري هذا الإشعار على بقية مواقع المجموعة.</p>
 </div></section>'''
     page(SITE,'privacy.html',t('Privacy — Calaverite','الخصوصية — كالافيريت'),t('Privacy notice.','إشعار الخصوصية.'),None,body,nav())
 
@@ -158,10 +158,10 @@ def privacy():
 # صياغة الإنشاءات والعقار: الصيغة المحسّنة المعتمدة من سلطان 9/12 في legal-20261207-construction-claims (لا ادعاء إشراف هندسي أو مقاولات بلا ترخيص).
 SP={
  'realestate':dict(motif='realestate',
-   lead=("Real estate development and investment for the Group, marketed through licensed brokers and real estate marketers.","تطوير عقاري واستثمار لصالح المجموعة، وتسويق عبر وسطاء ومسوّقين عقاريين مرخّصين."),
+   lead=("Assessing real estate development and partnership opportunities; we do not provide brokerage or property marketing.","دراسة فرص التطوير العقاري والشراكات، ولا نقدّم الوساطة أو التسويق العقاري."),
    scope=[(("Land and residential development","تطوير الأراضي والمشاريع السكنية"),("Site and feasibility review, design through licensed engineering offices, and delivery followed through licensed supervision offices.","دراسة الموقع والجدوى، والتصميم عبر مكاتب هندسية مرخّصة، ومتابعة التنفيذ والتسليم عبر مكاتب إشراف هندسية مرخّصة.")),
           (("Commercial investment","الاستثمار في العقار التجاري"),("The Group assesses commercial property opportunities using its opportunity-evaluation method.","تدرس المجموعة فرص الاستثمار في العقار التجاري وفق منهجيتها في تقييم الفرص."))],
-   note=("We do not offer brokerage, property marketing or property management services. Our projects are marketed through licensed brokers and real estate marketers.","لا نقدم خدمات الوساطة أو التسويق العقاري أو إدارة الأملاك، وتُسوَّق مشاريعنا عبر وسطاء ومسوّقين عقاريين مرخّصين."),
+   note=("We do not offer brokerage, property marketing or property management services. Any future project will be marketed through licensed brokers and real estate marketers.","لا نقدم خدمات الوساطة أو التسويق العقاري أو إدارة الأملاك، وأي مشروع مستقبلي يُسوَّق عبر وسطاء ومسوّقين عقاريين مرخّصين."),
    who=("Landowners, developers and licensed brokers.","ملاك الأراضي، والمطورون، والوسطاء العقاريون المرخّصون."),
    need=[("Location of the land or property","موقع الأرض أو العقار"),("Area","المساحة"),("Type of partnership you propose","نوع الشراكة المقترحة"),("Your role (owner, developer, licensed broker)","صفتك (مالك، مطور، وسيط مرخّص)")],
    act=("Send a partnership request","أرسل طلب شراكة")),
