@@ -8,10 +8,12 @@ SITE.update(brand=('Management Consulting','للاستشارات الإداري�
 MAIL='consulting@calaverite.sa'
 # خدمة «عقد التحوّل التشغيلي» أُلغيت بكل فئاتها (approvals/consult-20261215-cancel-transformation): روابطها القديمة تتحول 301 إلى الخدمات.
 SITE['redirects']='/transformation /services 301\n/transformation.html /services 301\n/en/transformation /en/services 301\n/en/transformation.html /en/services 301\n'
-def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن')),('contact.html',t('Contact','تواصل'))]
+def nav(): return [('approach.html',t('How we work','كيف نعمل')),('services.html',t('Services','الخدمات')),('expertise.html',t('Expertise','مجالات الخبرة')),('about.html',t('About us','من نحن'))]+([('insights/owner-guide.html','دليل صاحب المنشأة')] if core.L=='ar' else [])+[('contact.html',t('Contact','تواصل'))]
 def page(site,fname,title,desc,active,body,navl,extra_head='',**kw):
     # نظام التصميم 2026-12: ترويسة بزر ثابت «اطلب الجلسة الأولى» (committee-20261208-sites-9plus)
     # + شريط الجوال الثابت (site-20261208-sultan-urgent 1ج)
+    # عنصر «دليل صاحب المنشأة» في القائمة العربية يطيلها: تضييق الفراغ بين الروابط قرب نقطة التحول حتى لا يظهر تمرير أفقي عند 1001–1120px (approvals/webdev-20261215-guide-nav-link)
+    if core.L=='ar': extra_head='<style>@media (min-width:1001px) and (max-width:1120px){.nav2{gap:20px}}</style>'+extra_head
     ds.page2(site,fname,title,desc,active,body,navl,cta=(core.clean('index.html#book'),t('Request your first session','اطلب الجلسة الأولى')),extra_head=extra_head,after=mbar(),**kw)
 def mbar():
     # شريط ثابت على الجوال فقط، يختفي عند ظهور النموذج (JS في ds.JS2)، ويقفز إلى #book في الصفحة إن وُجد
@@ -494,7 +496,7 @@ def legal(fname,title_ar,title_en,src):
 
 # ===== «دليل صاحب المنشأة» — مقالات عربية فقط (mkt-20261209-owner-guide-1، اعتماد سلطان 2026-12-10) =====
 # المتن يُقرأ حرفيًا من src/insights/<id>_ar.txt (نسخة details المعتمدة) ولا يُعدّل هنا؛ التعديلات الأربعة للجنة في الحقول فقط.
-# القسم: /insights/owner-guide — المقال: /insights/<slug>. لا رابط في القائمة أو التذييل (لا تعديل على صفحات أخرى).
+# القسم: /insights/owner-guide — المقال: /insights/<slug>. رابط القسم في القائمة والتذييل (عبر nav()) للنسخة العربية فقط؛ لا عنصر في الإنجليزية لأن الدليل عربي (approvals/webdev-20261215-guide-nav-link، اعتماد سلطان 2026-12-15).
 GUIDE_FNAME='insights/owner-guide.html'
 GUIDE=[dict(id='owner-guide-1',slug='liquidity-before-financing',date='2026-12-10',
   seo_title='كيف تفحص السيولة قبل طلب التمويل؟ ثلاثة فحوص في أسبوع',
