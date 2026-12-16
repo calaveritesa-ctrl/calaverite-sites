@@ -7,6 +7,7 @@ Source: assets_src/verite/signature-shadow-hero-1122x1402.png (commit dbe8968), 
             floor rows (edge-row continuation + matched grain), never by scaling the photo up.
 Type only: Amiri (Arabic), Cormorant Garamond (Latin), identity colours. Wording is the approved
 copy of approvals/verite-20261216-golden-guarantee-post («الضمان الذهبي» / «ضمان VÉRITÉ الذهبي»).
+v1 (a-quiet / b-seal / c-line) superseded by v2 after the design review; C dropped (no safe-zone spot clear of the sample).
 Usage: python3 hero_type.py <out_dir>
 """
 import os, sys, base64, io
@@ -20,7 +21,6 @@ SRC = os.path.join(REPO, 'assets_src/verite/signature-shadow-hero-1122x1402.png'
 FONTS = os.environ.get('VERITE_FONTS', '/tmp/verite_fonts')
 AM = f'{FONTS}/fontsource-amiri-5.0.13/package/files'
 CO = f'{FONTS}/fontsource-cormorant-garamond-5.0.13/package/files'
-GOLD, BONE, INK = '#c9a46a', '#efe4cf', '#17120d'
 W, H45, H916, TOP = 1080, 1350, 1920, 300
 
 
@@ -80,38 +80,35 @@ body{{width:{W}px;overflow:hidden;position:relative}}
 .bg{{position:absolute;left:0;top:0}}
 .lat{{font-family:Corm;font-weight:500;text-transform:uppercase}}
 .ar{{font-family:Amiri;direction:rtl}}
-.rule{{height:1px;background:{GOLD}}}
+.rule{{height:1px}}
 """
 
-# --- three typographic proposals (positions in photo coordinates; y0 = photo top) ---
+# --- v2 (design review 16/12 12:50Z applied): theme palette themes/verite-zid, safe zones
+# (4:5 text inside the 1:1 grid crop y 135-1215; 9:16 text clear of top 250 / bottom 400 / right 150),
+# soft text-only shadow, nothing painted on the photo. Positions are photo coordinates; y0 = photo top.
+GOLD, BONE, IVORY = '#B98A4B', '#EFE9DF', '#F6F2EB'
+TS = 'text-shadow:0 1px 14px rgba(22,21,20,.30)'
 
-def p1(y0):  # «سكون» — quiet centred stack on the dark wall, upper left, away from sample and shadow
+
+def stack(y0, story, col_ar, col_lat):  # «سكون» — centred stack on the wall, upper left, clear of sample and shadow
+    k = 1.15 if story else 1.0
     return f"""
-<div style="position:absolute;left:70px;width:400px;top:{y0+212}px;text-align:center">
-  <div class="lat" style="font-size:24px;letter-spacing:.42em;color:{BONE};opacity:.92;padding-left:.42em">Vérité</div>
-  <div class="rule" style="width:44px;margin:20px auto 18px;opacity:.85"></div>
-  <div class="ar" style="font-size:66px;line-height:1.15;color:{BONE}">الضمان الذهبي</div>
+<div style="position:absolute;left:{int(60*k)}px;width:{int(440*k)}px;top:{y0+212}px;text-align:center;{TS}">
+  <div class="lat" style="font-size:{int(30*k)}px;letter-spacing:.36em;padding-left:.36em;color:{col_lat}">Vérité</div>
+  <div class="rule" style="width:{int(48*k)}px;margin:{int(20*k)}px auto {int(16*k)}px;background:{GOLD}"></div>
+  <div class="ar" style="font-size:{int(74*k)}px;line-height:1.15;color:{col_ar}">الضمان الذهبي</div>
 </div>"""
 
 
-def p2(y0, story=False):  # «ختم» — gold seal right-aligned on the dark floor, under the cast shadow
+def seal(y0, story):  # «ختم» — gold seal right-aligned on the dark floor (photo y 1112-1205), off the wall shadow
     right = 150 if story else 74
-    top = y0 + (1150 if story else 1196)
     return f"""
-<div style="position:absolute;right:{right}px;top:{top}px;text-align:right">
-  <div class="ar" style="font-size:56px;line-height:1.1;color:{GOLD}">الضمان الذهبي</div>
-  <div style="display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:12px">
-    <div class="lat" style="font-size:22px;letter-spacing:.46em;color:{GOLD};opacity:.95">Vérité</div>
-    <div class="rule" style="width:56px;opacity:.7"></div>
+<div style="position:absolute;right:{right}px;top:{y0+1108}px;text-align:right;{TS}">
+  <div class="ar" style="font-size:58px;line-height:1.05;color:{GOLD}">الضمان الذهبي</div>
+  <div style="display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:8px">
+    <div class="lat" style="font-size:28px;letter-spacing:.36em;color:{GOLD}">Vérité</div>
+    <div class="rule" style="width:56px;background:{GOLD}"></div>
   </div>
-</div>"""
-
-
-def p3(y0, story=False):  # «سطر» — one line in ink on the lit floor, lower left
-    top = y0 + (1214 if story else 1236)
-    return f"""
-<div style="position:absolute;left:66px;top:{top}px;direction:rtl;white-space:nowrap;color:{INK}">
-  <span class="ar" style="font-size:50px">ضمان</span><span class="lat" style="display:inline-block;font-family:Corm;font-weight:600;font-size:33px;letter-spacing:.22em;padding-left:.22em;margin:0 18px;position:relative;top:-4px;direction:ltr">Vérité</span><span class="ar" style="font-size:50px">الذهبي</span>
 </div>"""
 
 
@@ -124,12 +121,10 @@ def main(out):
     b45 = base_45(); b916 = extend_916(b45)
     u45, u916 = uri(b45), uri(b916)
     jobs = [
-        ('golden-hero-a-quiet-ig-1080x1350.jpg', u45, H45, p1(0)),
-        ('golden-hero-a-quiet-story-1080x1920.jpg', u916, H916, p1(TOP)),
-        ('golden-hero-b-seal-ig-1080x1350.jpg', u45, H45, p2(0)),
-        ('golden-hero-b-seal-story-1080x1920.jpg', u916, H916, p2(TOP, True)),
-        ('golden-hero-c-line-ig-1080x1350.jpg', u45, H45, p3(0)),
-        ('golden-hero-c-line-story-1080x1920.jpg', u916, H916, p3(TOP, True)),
+        ('golden-hero-v2-a-ivory-ig-1080x1350.jpg', u45, H45, stack(0, False, IVORY, IVORY)),
+        ('golden-hero-v2-a-ivory-story-1080x1920.jpg', u916, H916, stack(TOP, True, IVORY, IVORY)),
+        ('golden-hero-v2-b-seal-ig-1080x1350.jpg', u45, H45, seal(0, False)),
+        ('golden-hero-v2-b-seal-story-1080x1920.jpg', u916, H916, seal(TOP, True)),
     ]
     with sync_playwright() as pw:
         br = pw.chromium.launch()
