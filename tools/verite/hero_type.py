@@ -7,7 +7,7 @@ Source: assets_src/verite/signature-shadow-hero-1122x1402.png (commit dbe8968), 
             floor rows (edge-row continuation + matched grain), never by scaling the photo up.
 Type only: Amiri (Arabic), Cormorant Garamond (Latin), identity colours. Wording is the approved
 copy of approvals/verite-20261216-golden-guarantee-post («الضمان الذهبي» / «ضمان VÉRITÉ الذهبي»).
-v1 (a-quiet / b-seal / c-line) superseded by v2 after the design review; C dropped (no safe-zone spot clear of the sample).
+v1 (a-quiet / b-seal / c-line) superseded by v2 after the design review; v2 C = «حبر» two-line ink stack left of the sample (third proposal, 16/12).
 Usage: python3 hero_type.py <out_dir>
 """
 import os, sys, base64, io
@@ -86,7 +86,7 @@ body{{width:{W}px;overflow:hidden;position:relative}}
 # --- v2 (design review 16/12 12:50Z applied): theme palette themes/verite-zid, safe zones
 # (4:5 text inside the 1:1 grid crop y 135-1215; 9:16 text clear of top 250 / bottom 400 / right 150),
 # soft text-only shadow, nothing painted on the photo. Positions are photo coordinates; y0 = photo top.
-GOLD, BONE, IVORY = '#B98A4B', '#EFE9DF', '#F6F2EB'
+GOLD, BONE, IVORY, INK = '#B98A4B', '#EFE9DF', '#F6F2EB', '#161514'
 TS = 'text-shadow:0 1px 14px rgba(22,21,20,.30)'
 
 
@@ -112,6 +112,15 @@ def seal(y0, story):  # «ختم» — gold seal right-aligned on the dark floor
 </div>"""
 
 
+def ink(y0, story):  # «حبر» — two-line ink stack on the lit wall left of the sample, right edge 56px clear of it
+    return f"""
+<div style="position:absolute;left:40px;width:210px;top:{y0+690}px;text-align:right;color:{INK}">
+  <div class="lat" style="font-size:24px;letter-spacing:.34em;color:{INK};margin-bottom:14px">Vérité</div>
+  <div class="ar" style="font-size:66px;line-height:1.12">الضمان<br>الذهبي</div>
+  <div class="rule" style="width:52px;margin:18px 0 0 auto;background:{GOLD}"></div>
+</div>"""
+
+
 def html(bg_uri, h, layer):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS} body{{height:{h}px}}</style></head><body><img class="bg" src="{bg_uri}">{layer}</body></html>'
 
@@ -125,7 +134,11 @@ def main(out):
         ('golden-hero-v2-a-ivory-story-1080x1920.jpg', u916, H916, stack(TOP, True, IVORY, IVORY)),
         ('golden-hero-v2-b-seal-ig-1080x1350.jpg', u45, H45, seal(0, False)),
         ('golden-hero-v2-b-seal-story-1080x1920.jpg', u916, H916, seal(TOP, True)),
+        ('golden-hero-v2-c-ink-ig-1080x1350.jpg', u45, H45, ink(0, False)),
+        ('golden-hero-v2-c-ink-story-1080x1920.jpg', u916, H916, ink(TOP, True)),
     ]
+    only = sys.argv[2] if len(sys.argv) > 2 else ''
+    jobs = [j for j in jobs if only in j[0]]
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         for fn, u, h, layer in jobs:
