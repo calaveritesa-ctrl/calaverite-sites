@@ -54,7 +54,7 @@ def ld_service():
 
 # ===== «ماذا يحدث بعد الإرسال» (1د) =====
 def next_steps():
-    st=[t("We reply within 4 business hours with two available slots","نرد خلال 4 ساعات عمل بموعدين متاحين"),t("Slot confirmation, invoice and bank transfer","تأكيد الموعد والفاتورة والتحويل"),t("The 60-minute session","الجلسة 60 دقيقة"),t("Your written memo within 24 hours, plus one written follow-up question within 7 days","المذكرة المكتوبة خلال 24 ساعة، وسؤال متابعة مكتوب خلال 7 أيام")]
+    st=[t("We reply within one business day with two available slots","نرد خلال يوم عمل واحد بموعدين متاحين"),t("Slot confirmation, invoice and bank transfer","تأكيد الموعد والفاتورة والتحويل"),t("The 60-minute session","الجلسة 60 دقيقة"),t("Your written memo within 24 hours, plus one written follow-up question within 7 days","المذكرة المكتوبة خلال 24 ساعة، وسؤال متابعة مكتوب خلال 7 أيام")]
     return f'<p class="nexth">{t("What happens after you submit","ماذا يحدث بعد الإرسال")}</p><ol class="next4">{"".join(f"<li>{s}</li>" for s in st)}</ol>'
 # ===== صندوق إجابات «جهّز جلستك» فوق نموذج الحجز (1هـ) — يظهر فقط إن أرسل الزائر إجاباته =====
 def prep_box():
@@ -127,7 +127,7 @@ def booking_section(sec_id="book"):
     qs="".join(f"<li>{q}</li>" for q in booking_questions())
     return f'''<section class="band soft" id="{sec_id}"><div class="wrap split">
 <div><p class="eyebrow">{t("First Advisory Session","الجلسة الاستشارية الأولى")}</p><h2>{t("Request your first session.","اطلب الجلسة الأولى.")}</h2>
-<p class="sub">{t("One request, one step: answer five short questions and we reply within 4 business hours with your proposal.","طلب واحد بخطوة واحدة: أجب عن خمسة أسئلة قصيرة، ونرد خلال 4 ساعات عمل بعرضك.")}</p>
+<p class="sub">{t("One request, one step: answer five short questions and we reply within one business day with your proposal.","طلب واحد بخطوة واحدة: أجب عن خمسة أسئلة قصيرة، ونرد خلال يوم عمل واحد بعرضك.")}</p>
 {budget_topic()}
 <div class="card" style="margin-top:22px"><div class="k">{t("What the form asks","ما يسألك عنه النموذج")}</div><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">{qs}</ol><p class="note" style="margin:10px 0 0;font-size:14px">{booking_source()}</p></div>
 <p class="note" style="margin-top:16px;font-size:14px">{t("The session covers one topic. It does not include a financial review, a full diagnostic of the business, or implementation and ongoing follow-up beyond one written follow-up question within 7 days; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية، ولا تشخيصًا شاملًا للمنشأة، ولا تنفيذًا أو متابعة مستمرة عدا سؤال متابعة مكتوب واحد خلال 7 أيام؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
@@ -172,7 +172,7 @@ def index():
 <div class="regline"><span>{t("Calaverite Holding Company, Unified CR","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري")} <b class="en">7050541080</b></span><span>{t("VAT No.","الرقم الضريبي")} <b class="en">313093608700003</b></span><span>{t("Payment by bank transfer to the company account only","الدفع بتحويل بنكي إلى حساب الشركة فقط")}</span><span>{t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</span></div></div></section>
 <section class="blk" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sh" style="margin-bottom:var(--s4)"><h2>{t("Frequently asked questions","الأسئلة الشائعة")}</h2></div>{faq_html(FAQ_MAIN())}</div></section>
 <section class="blk bookv" id="book"><div class="wrap"><div class="bkgrid"><div>
-<h2>{t("Request your first session","اطلب الجلسة الأولى")}</h2><p>{t("Answer five short questions and we reply with your quote within 4 business hours.","أجب عن خمسة أسئلة قصيرة، ونرد خلال 4 ساعات عمل بعرضك.")}</p>
+<h2>{t("Request your first session","اطلب الجلسة الأولى")}</h2><p>{t("Answer five short questions and we reply with your quote within one business day.","أجب عن خمسة أسئلة قصيرة، ونرد خلال يوم عمل واحد بعرضك.")}</p>
 <ul class="assure">{assure}</ul>
 <p class="scope">{t("The session covers one topic. It does not include a financial review, a full diagnostic or implementation; those come with the Diagnostic & Assessment or membership.","تغطي الجلسة موضوعًا واحدًا، ولا تشمل مراجعة مالية ولا تشخيصًا شاملًا ولا تنفيذًا؛ هذه ضمن التشخيص والتقييم أو العضوية.")}</p>
 <div class="meta"><div>{t("Session hours","مواعيد الجلسات")}<b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div><div>{t("Prefer email?","تفضّل البريد؟")}<b>{mail_visible()}</b></div></div></div>
@@ -480,7 +480,7 @@ def contact():
 <section class="band" style="padding-top:10px"><div class="wrap split">
 <div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b>{mail_visible()}</b></div>
 <div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div>
-<div><span>{t("Response time","مدة الرد")}</span><b>{t("Within 4 business hours","خلال 4 ساعات عمل")}</b></div>
+<div><span>{t("Response time","مدة الرد")}</span><b>{t("Within one business day","خلال يوم عمل واحد")}</b></div>
 <div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div>
 <div><span>{t("First Advisory Session","الجلسة الاستشارية الأولى")}</span><b><a href="advisory.html#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {booking_form()}</div></section>'''
