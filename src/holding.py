@@ -16,7 +16,7 @@ def ext(s): return ds.surl(s)
 CONS=lambda: 'https://consulting.calaverite.sa/'+('' if core.L=='ar' else 'en/')
 EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','construction':'Construction','events':'Events','culture':'Culture'}
 def ROWS(): return {
- 'consulting':(t("Diagnostic & Assessment, Advisory Membership and operational transformation for founders and small and medium-sized businesses.","التشخيص والتقييم، والعضوية الاستشارية، والتحوّل التشغيلي لرواد الأعمال والمنشآت الصغيرة والمتوسطة."),t("Visit website","زيارة الموقع")),
+ 'consulting':(t("Advisory Session, Diagnostic & Assessment and Advisory Membership.","الجلسة الاستشارية، والتشخيص والتقييم، والعضوية الاستشارية."),t("Visit website","زيارة الموقع")),
  'retail':(t('Building brands and running digital commerce. Its brands include <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.'),t("Visit website","زيارة الموقع")),
  'realestate':(t("Assessing real estate development and partnership opportunities; we do not provide brokerage or property marketing.","دراسة فرص التطوير العقاري والشراكات، ولا نقدّم الوساطة أو التسويق العقاري."),t("Partnership requests","طلبات الشراكة")),
  'construction':(t("We receive project requests and coordinate delivery with classified contractors and licensed engineering offices.","نتلقى طلبات المشاريع، وننسّق تنفيذها مع مقاولين مصنّفين ومكاتب هندسية مرخّصة."),t("Send a project request","أرسل طلب مشروع")),
