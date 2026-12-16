@@ -397,7 +397,7 @@ def footer2(site, nav, email):
 <div class="fl">{logo_svg(key=site['key'])}<p>{t(*site['brand_full'])}<br>{t(*site['brand_line']) + '<br>' if site.get('brand_line') else ''}{addr}</p></div>
 <div><h4>{t("This site","هذا الموقع")}</h4><ul>{links}</ul></div>
 <div><h4>{t("The Group","المجموعة")}</h4><ul>{group_links()}</ul></div>
-<div><h4>{t("Company details","البيانات النظامية")}</h4><ul><li>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} <span class="en">7050541080</span></li><li>{t("VAT No.","الرقم الضريبي:")} <span class="en">313093608700003</span></li><li><!--email_off--><a class="en" href="mailto:{email}">{email}</a><!--/email_off--></li><li><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank">{t("X","إكس")}: <span class="en">@calaverite_sa</span></a></li></ul></div>
+<div><h4>{t("Company details","البيانات النظامية")}</h4><ul><li>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} <span class="en">7050541080</span></li><li>{t("VAT No.","الرقم الضريبي:")} <span class="en">313093608700003</span></li><li>{t("E-commerce authentication certificate No. (Saudi Business Center):","شهادة توثيق التجارة الإلكترونية (المركز السعودي للأعمال):")} <span class="en">0000353128</span></li><li><!--email_off--><a class="en" href="mailto:{email}">{email}</a><!--/email_off--></li><li><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank">{t("X","إكس")}: <span class="en">@calaverite_sa</span></a></li></ul></div>
 </div><div class="legal2"><span>© 2026 {t("Calaverite Holding Company","شركة كالافيريت القابضة")}</span><span>{legal}</span></div></div></footer>'''
 
 def beacon_tag():
