@@ -2,7 +2,7 @@ SECTORS=[
  dict(key='consulting',host='consulting.calaverite.sa',ac='#1B3A5C',ac2='#12283F',acs='#EEF2F7',sub='CONSULTING',
   k=('Strategy · Governance','الاستراتيجية · الحوكمة'),
   name=('Management Consulting','الاستشارات الإدارية'),
-  desc=('Management consulting measured by results: Diagnostic & Assessment, Advisory Membership and AI-Driven Operational Transformation.','استشارات إدارية تُقاس بالنتائج: التشخيص والتقييم، والعضوية الاستشارية، والتحوّل التشغيلي بالذكاء الاصطناعي.'),
+  desc=('Management consulting measured by results: Advisory Session, Diagnostic & Assessment and Advisory Membership.','استشارات إدارية تُقاس بالنتائج: الجلسة الاستشارية، والتشخيص والتقييم، والعضوية الاستشارية.'),
   mail='consulting@calaverite.sa'),
  dict(key='retail',host='retail.calaverite.sa',img='retail.jpg',ac='#8A6A3D',ac2='#6E5430',acs='#F6F1EA',sub='RETAIL',
   k=('Supply · Distribution · Brands · Digital','التوريد · التوزيع · العلامات التجارية · التجارة الرقمية'),
