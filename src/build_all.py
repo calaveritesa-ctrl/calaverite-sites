@@ -14,9 +14,14 @@ if os.path.isdir(_ms):
 _home=os.path.join(os.path.dirname(os.path.abspath(__file__)),'home')
 _build=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'build')
 if os.path.isdir(_home):
-    for _site,_pages in {'holding':[('holding','index.html'),('realestate','sectors/real-estate.html')],'consulting':[('consulting','index.html')],'retail':[('retail','index.html')]}.items():
+    for _site,_pages in {'holding':[('holding','index.html'),('realestate','sectors/real-estate.html'),('leadership','leadership.html')],'consulting':[('consulting','index.html')],'retail':[('retail','index.html')]}.items():
         for _srcdir,_dst in _pages: shutil.copy(os.path.join(_home,_srcdir,'index.html'),os.path.join(_build,_site,_dst))
         shutil.copytree(os.path.join(_home,'i'),os.path.join(_build,_site,'i'),dirs_exist_ok=True)
         _h=os.path.join(_build,_site,'_headers')
         if os.path.exists(_h): open(_h,'a').write('\n/i/*\n  Cache-Control: public, max-age=2592000\n')
+# الواجهة السينمائية للقابضة (approvals/design-20261217-holding-cinematic، «تمام وانشر» سلطان 17/12): أصول القابضة فقط في /h/ ولا تُنسخ إلى مواقع القطاعات
+_hs=os.path.join(_home,'h')
+if os.path.isdir(_hs):
+    shutil.copytree(_hs,os.path.join(_build,'holding','h'),dirs_exist_ok=True)
+    open(os.path.join(_build,'holding','_headers'),'a').write('\n/h/*\n  Cache-Control: public, max-age=2592000\n')
 print('built')
