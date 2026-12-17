@@ -17,7 +17,7 @@ CONS=lambda: 'https://consulting.calaverite.sa/'+('' if core.L=='ar' else 'en/')
 EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','construction':'Construction','events':'Events','culture':'Culture'}
 def ROWS(): return {
  'consulting':(t("Advisory Session, Diagnostic & Assessment and Advisory Membership.","الجلسة الاستشارية، والتشخيص والتقييم، والعضوية الاستشارية."),t("Visit website","زيارة الموقع")),
- 'retail':(t('Building brands and running digital commerce. Its brands include <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.'),t("Visit website","زيارة الموقع")),
+ 'retail':(t('Building brands and running digital commerce. Its brands include <span class="en">VÉRITÉ</span>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <span class="en">VÉRITÉ</span>.'),t("Visit website","زيارة الموقع")),
  'realestate':(t("Assessing real estate development and partnership opportunities; we do not provide brokerage or property marketing.","دراسة فرص التطوير العقاري والشراكات، ولا نقدّم الوساطة أو التسويق العقاري."),t("Partnership requests","طلبات الشراكة")),
  'construction':(t("We receive project requests and coordinate delivery with classified contractors and licensed engineering offices.","نتلقى طلبات المشاريع، وننسّق تنفيذها مع مقاولين مصنّفين ومكاتب هندسية مرخّصة."),t("Send a project request","أرسل طلب مشروع")),
  'events':(t("Corporate events and brand activations, produced with licensed partners.","الفعاليات المؤسسية وتفعيلات العلامات التجارية، تُنتج مع شركاء مرخّصين."),t("Partnership requests","طلبات الشراكة")),
@@ -27,11 +27,8 @@ def sector_index():
     for i,s in enumerate(SECTORS,1):
         p,act=R[s['key']]
         host=s['host'] if not s.get('slug') else 'calaverite.sa/sectors/'+s['slug']
-        # الصف رابط؛ سطر التجزئة فيه رابط فيريت، فلا نجعل الصف كله رابطًا هناك
-        if s['key']=='retail':
-            out+=f'<div class="srow"><span class="n">{i:02d}</span><h3><a href="{ext(s)}" style="text-decoration:none">{t(*s["name"])}</a>{"<small class=en>"+EN[s["key"]]+"</small>" if core.L=="ar" else ""}</h3><p>{p}</p><a class="go2" href="{ext(s)}">{act}<span class="en">{host}</span></a></div>'
-        else:
-            out+=f'<a class="srow" href="{ext(s)}"><span class="n">{i:02d}</span><h3>{t(*s["name"])}{"<small class=en>"+EN[s["key"]]+"</small>" if core.L=="ar" else ""}</h3><p>{p}</p><span class="go2">{act}<span class="en">{host}</span></span></a>'
+        # كل الصفوف روابط كاملة؛ فيريت نص فقط بلا رابط خارجي ولا سهم (approvals/sites-remove-verite-arrow-all-20261218)
+        out+=f'<a class="srow" href="{ext(s)}"><span class="n">{i:02d}</span><h3>{t(*s["name"])}{"<small class=en>"+EN[s["key"]]+"</small>" if core.L=="ar" else ""}</h3><p>{p}</p><span class="go2">{act}<span class="en">{host}</span></span></a>'
     return f'<div class="idx">{out}</div>'
 def gov3(): return f'''<div class="gov3"><div><h3>{t("Operational independence","استقلالية التشغيل")}</h3><p>{t("Each sector has its own plan and performance indicators, is reviewed regularly and is accountable for its results.","لكل قطاع خطة ومؤشرات أداء يُراجع بها دوريًا، ويُسأل عن نتائجه.")}</p></div>
 <div><h3>{t("One governance","حوكمة واحدة")}</h3><p>{t("A written governance charter, a delegation-of-authority matrix and a conflict-of-interest policy.","ميثاق حوكمة مكتوب، ومصفوفة صلاحيات، وسياسة لتعارض المصالح.")}</p></div>
