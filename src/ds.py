@@ -16,7 +16,7 @@ FACES = json.load(open(os.path.join(FONT_DIR, 'faces.json')))
 #  • إن فُعّل Cloudflare Zaraz على النطاق تُرسل الأحداث نفسها أيضًا عبر zaraz.track.
 CF_BEACON_TOKEN = ''
 EVENTS = ('book-click', 'form-open')
-VER = '20261208ds'
+VER = '20261218lg'
 
 def font_css():
     out = []
@@ -67,9 +67,12 @@ section.black .words span{color:#fff}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:var(--s4)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .brand svg{width:140px;height:auto;fill:var(--ac);display:block}
-.lk{display:inline-flex;align-items:center;gap:11.4px;direction:ltr}.lk .em{width:24.8px;height:24.8px;flex:none;display:block}.lk svg{fill:#1d1d1f}
-.fl .lk{margin-bottom:12px;gap:10.1px}.fl .lk svg{margin-bottom:0}.fl .lk .em{width:21.9px;height:21.9px}
-@media (max-width:640px){.hdr .lk{gap:9.1px}.hdr .lk .em{width:19.8px;height:19.8px}}
+/* lockup v2 — نفس قياسات رأس الصفحات الرئيسية (src/home): الرمز 1.8× ارتفاع الحرف، الفراغ 0.5× الرمز، الوصف يتدلّى تحت الكلمة (approvals/sites-logo-consistency-20261218) */
+.lk{display:inline-flex;align-items:flex-start;gap:11.4px;direction:ltr;line-height:1}.lk .em{width:24.8px;height:24.8px;flex:none;display:block;margin-top:-5.8px}
+.lk .wm{display:inline-flex;flex-direction:column;gap:6px}.lk svg,.brand .lk svg,.ftr .fl .lk svg{width:140px;height:auto;fill:#1d1d1f;display:block;margin:0}
+.lk .ds{font:600 10px/1 'Plex',system-ui,sans-serif;letter-spacing:.42em;color:#48484a;text-align:left;white-space:nowrap}
+.fl .lk{margin-bottom:12px;gap:12.2px}.fl .lk .em{width:26.6px;height:26.6px;margin-top:-6.2px}.ftr .fl .lk svg{width:150px}
+@media (max-width:700px){.hdr .lk{gap:9.6px}.hdr .lk .em{width:20.9px;height:20.9px;margin-top:-4.9px}.hdr .lk svg,.brand .lk svg{width:118px}}
 .brand .bn{font-size:14px;font-weight:600;line-height:1.25;padding-inline-start:14px;border-inline-start:1px solid var(--line2);white-space:nowrap}
 .nav2{display:flex;gap:28px;font-size:15px}
 .nav2 a{text-decoration:none;color:var(--ink2);white-space:nowrap}.nav2 a:hover{color:var(--ink)}
@@ -223,7 +226,7 @@ section.tintbg{background:var(--acs)}
 @media (max-width:640px){
  :root{--gut:20px;--s6:56px;--s7:72px}
  .wrap{padding:0 var(--gut)}
- .hdr .wrap{height:62px}.brand svg{width:112px}.brand .bn{font-size:13px;padding-inline-start:10px;white-space:normal;max-width:9em}
+ .hdr .wrap{height:62px}.brand .bn{font-size:13px;padding-inline-start:10px;white-space:normal;max-width:9em}
  .hero h1,.phero h1,.cine h1{font-size:38px}
  .hero .tag,.cine .tag{font-size:19px}
  .lead{font-size:18px}
@@ -345,10 +348,17 @@ CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/><
 EMBLEM = {'holding': 'mono', 'consulting': 'consulting', 'retail': 'retail', 'realestate': 'realestate',
           'construction': 'construction', 'events': 'events', 'culture': 'culture'}
 
+# وصف القطاع تحت الكلمة — مطابق لرأس الصفحات الرئيسية في src/home (القابضة بلا وصف)
+EMBLEM_DESC = {'consulting': 'CONSULTING', 'retail': 'RETAIL', 'realestate': 'REAL ESTATE',
+               'construction': 'CONSTRUCTION', 'events': 'EVENTS', 'culture': 'CULTURE'}
+
 def logo_svg(label='CALAVERITE', key='holding'):
     # شعار «المحور والستة» المعتمد 17/12 (approvals/design-20261217-holding-emblem): أحادي للقابضة، ورأس القطاع وحده ملوّن في مواقع القطاعات
+    # مصدر واحد للشعار في كل الصفحات المولّدة: رمز + كلمة + وصف، بلا نص جانبي (approvals/sites-logo-consistency-20261218)
+    d = EMBLEM_DESC.get(key, '')
     return (f'<span class="lk"><img class="em" src="/i/em/e-{EMBLEM.get(key, "mono")}.svg" alt="" width="24" height="24">'
-            f'<svg viewBox="0 0 {core.LW} {core.LH}" role="img" aria-label="{label}"><path d="{core.LPATH}"/></svg></span>')
+            f'<span class="wm"><svg viewBox="0 0 {core.LW} {core.LH}" role="img" aria-label="{label}"><path d="{core.LPATH}"/></svg>'
+            + (f'<span class="ds" lang="en">{d}</span>' if d else '') + '</span></span>')
 
 def icon_svg(bg, fg='#fff'):
     """أيقونة من الحرف الأول في الشعار الأصلي (C) — بدل حرف Arial."""
@@ -369,7 +379,7 @@ def header2(site, nav, active, fname, cta=None):
     ctab = f'<a class="btn sm btn--ac" href="{cta[0]}">{cta[1]}</a>' if cta else ''
     ctam = f'<a class="btn btn--ac" href="{cta[0]}">{cta[1]}</a>' if cta else ''
     return f'''<header class="hdr"><div class="wrap">
-<a class="brand" href="{core.clean('index.html')}" aria-label="{t(site['brand'][0],site['brand'][1])} — {t('Home','الرئيسية')}">{logo_svg(key=site['key'])}<span class="bn">{t(*site['brand'])}</span></a>
+<a class="brand" href="{core.clean('index.html')}" aria-label="{t(site['brand'][0],site['brand'][1])} — {t('Home','الرئيسية')}">{logo_svg(key=site['key'])}</a>
 <nav class="nav2" aria-label="{t('Main','القائمة الرئيسية')}">{links}</nav>
 <div class="hside">{lang}{ctab}<details class="mm"><summary>{t('Menu','القائمة')}</summary><div class="mmp"><nav aria-label="{t('Menu','القائمة')}">{links}{lang_m}</nav>{ctam}</div></details></div>
 </div></header>'''
@@ -452,9 +462,9 @@ def notfound(site):
         core.L = L
         links = ' · '.join(f'<a href="{core.clean(h)}">{t(*n)}</a>' for h, n in site['nf_links'])
         html = f'''<!doctype html><html lang="{L}" dir="{'rtl' if L=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>{t("Page not found","الصفحة غير موجودة")} — {t(*site['brand_full'])}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}
+<title>{t("Page not found","الصفحة غير موجودة")} — {t(*site['brand_full'])}</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png"><link rel="stylesheet" href="/styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}
 .nf{{max-width:640px;padding:var(--s7) var(--gut)}}.nf .c{{font-size:15px;color:var(--muted);margin:0 0 var(--s2);font-feature-settings:"tnum"}}.nf h1{{font-size:40px;margin:0 0 var(--s2)}}.nf p{{color:var(--ink2);margin:0 0 var(--s4)}}.nf nav{{font-size:17px}}.nf nav a{{color:var(--ac);font-weight:500}}</style></head>
-<body><header class="hdr"><div class="wrap"><a class="brand" href="{core.clean('index.html')}" aria-label="{t(*site['brand_full'])}">{logo_svg(key=site['key'])}<span class="bn">{t(*site['brand'])}</span></a><a class="lang2" href="{'/en/' if L=='ar' else '/'}" style="font-size:14px;text-decoration:none;color:var(--ink2)">{'English' if L=='ar' else 'العربية'}</a></div></header>
+<body><header class="hdr"><div class="wrap"><a class="brand" href="{core.clean('index.html')}" aria-label="{t(*site['brand_full'])}">{logo_svg(key=site['key'])}</a><a class="lang2" href="{'/en/' if L=='ar' else '/'}" style="font-size:14px;text-decoration:none;color:var(--ink2)">{'English' if L=='ar' else 'العربية'}</a></div></header>
 <main class="wrap nf"><p class="c">404</p><h1>{t("Page not found","الصفحة غير موجودة")}</h1><p>{t("The link you followed is unavailable or has moved.","الرابط الذي فتحته غير متاح أو تغيّر عنوانه.")}</p><nav aria-label="{t("Links","روابط")}">{links}</nav></main>{beacon_tag()}</body></html>'''
         d = os.path.join(core.OUT, site['key'], '' if L == 'ar' else 'en'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, '404.html'), 'w', encoding='utf-8').write(html)
