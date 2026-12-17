@@ -1,5 +1,5 @@
 """Standard quotation for the First Advisory Session (approved 7 Dec 2026, all clients).
-Price updated 17 Dec 2026: SAR 5,000 excl. VAT (5,750 incl.), terms 3.0, no discounts (approvals/webdev-20261216-session-5000).
+Price updated 18 Dec 2026: SAR 7,500 excl. VAT (8,625 incl.), terms 3.0, no discounts (approvals/consult-20261218-price-floors).
 
 Usage: python3 tools/quotes/build_quote.py client.json [out_dir]
   client.json: ref, email, company{ar,en}, contact{ar,en}, date{ar,en}, need{ar,en}
@@ -44,7 +44,7 @@ T = {
    lead='جلسة مركّزة مدتها 75 دقيقة مع مستشار من كالافيريت للاستشارات الإدارية، في موضوع واحد تختارونه: قضية تشغلكم أو قرار أمامكم.',
    pf='مقدّم إلى:', pd='الموعد المقترح:',
    th=['الخدمة','الأتعاب (شاملة الضريبة)','قبل الضريبة','الضريبة 15%','المدة'],
-   row=['الجلسة الاستشارية الأولى','5,750','5,000','750','75 دقيقة'],
+   row=['الجلسة الاستشارية الأولى','8,625','7,500','1,125','75 دقيقة'],
    rowsub='جلسة واحدة عن بُعد',
    note='لا رسوم إضافية. تُصدر شركة كالافيريت القابضة فاتورة ضريبية إلكترونية وتُرسل لكم فور وصول التحويل. صلاحية العرض 14 يومًا من تاريخ إصداره.',
    val_h='ماذا تحصلون عليه من الجلسة',
@@ -71,7 +71,7 @@ T = {
        'أرسلوا إيصال التحويل إلى consulting@calaverite.sa مع اسم المنشأة الرسمي ورقمها الضريبي (إن وجد).',
        'عند وصول المبلغ نرسل لكم الفاتورة الضريبية وتأكيد الموعد ورابط الاجتماع.'],
    cr_h='أتعاب مستقلة',
-   cr='أتعاب الجلسة 5,000 ريال غير شاملة الضريبة (5,750 ريالًا شاملة الضريبة)، وهي مستقلة عن أتعاب أي خدمة لاحقة، ولكل خدمة أتعابها.',
+   cr='أتعاب الجلسة 7,500 ريال غير شاملة الضريبة (8,625 ريالًا شاملة الضريبة)، وهي مستقلة عن أتعاب أي خدمة لاحقة، ولكل خدمة أتعابها.',
    pay_h='السداد بالتحويل البنكي إلى شركة كالافيريت القابضة — بنك الجزيرة',
    pay='رقم الحساب والآيبان في خطاب البنك الرسمي في الصفحة التالية. لا نطلب بيانات البطاقات أبدًا، ولا نقبل التحويل إلى أي حساب آخر.',
    cn_h='سياسة الإلغاء',
@@ -87,7 +87,7 @@ T = {
    lead='A focused 75-minute session with a Calaverite Consulting consultant on one topic you choose: an issue on your mind or a decision in front of you.',
    pf='Prepared for:', pd='Proposed session date:',
    th=['Service','Fee (incl. VAT)','Before VAT','VAT 15%','Duration'],
-   row=['First Advisory Session','5,750','5,000','750','75 minutes'],
+   row=['First Advisory Session','8,625','7,500','1,125','75 minutes'],
    rowsub='One remote session',
    note='No additional fees. Calaverite Holding Company issues an e-VAT invoice and sends it to you as soon as the transfer arrives. This quotation is valid for 14 days from its issue date.',
    val_h='What you get from the session',
@@ -114,7 +114,7 @@ T = {
        'Send the transfer receipt to consulting@calaverite.sa with your registered company name and VAT number (if any).',
        'Once the payment arrives, we send your VAT invoice, the booking confirmation and the meeting link.'],
    cr_h='A standalone fee',
-   cr='SAR 5,000 excl. VAT (SAR 5,750 incl. VAT), separate from the fees of any later service.',
+   cr='SAR 7,500 excl. VAT (SAR 8,625 incl. VAT), separate from the fees of any later service.',
    pay_h='Payment by bank transfer to Calaverite Holding Company — Bank AlJazira',
    pay='Account number and IBAN are in the official bank letter on the next page. We never ask for card details and accept transfers to no other account.',
    cn_h='Cancellation policy',
