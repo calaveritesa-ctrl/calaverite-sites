@@ -106,16 +106,6 @@ h2{font-family:Plex,Tahoma,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw
 /* 90/10: one thin line in the sector colour (templates/design_system) */
 .card::before{content:"";position:absolute;z-index:4;inset:0 0 auto 0;height:3px;background:var(--acc,#1d1d1f)}
 
-/* leadership */
-.lead{background:var(--black);padding-block:clamp(88px,10vw,150px);border-top:1px solid var(--line)}
-.lead .in{display:grid;grid-template-columns:minmax(0,337px) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:end}
-.lead img{width:100%;max-width:337px;height:auto;aspect-ratio:674/843}
-.lead h2{margin-bottom:28px;color:var(--mute);font-size:clamp(18px,1.6vw,21px);font-family:Plex,sans-serif;font-weight:600}
-.lead .who{font-family:Plex,Tahoma,sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1.2;margin:0}
-.lead .role{margin:10px 0 0;color:#e8e8ed;font-size:clamp(17px,1.6vw,20px)}
-.lead .line{margin:clamp(24px,3vw,40px) 0 0;font-size:clamp(19px,1.8vw,24px);line-height:1.6;max-width:30em}
-.lead .more{display:inline-block;margin-top:28px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);padding-block:8px}
-@media(max-width:700px){.lead .in{grid-template-columns:minmax(0,1fr)}.lead img{max-width:300px}}
 
 /* governance */
 .gov{background:#fff;color:#1d1d1f;padding-block:clamp(88px,10vw,150px)}
@@ -200,19 +190,6 @@ footer .low a:hover{color:#fff}
       <a class="card rv" style="--acc:#9C4A26" href="/sectors/construction"><img src="/h/construction-900.webp" srcset="/h/construction-600.webp 600w, /h/construction-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">الإنشاءات<i aria-hidden="true">←</i></span></a>
       <a class="card type light rv" style="--d:1;--acc:#4A3A8C" href="/sectors/events"><b aria-hidden="true">الحضور</b><span class="nm">الفعاليات والتجارب<i aria-hidden="true">←</i></span></a>
       <a class="card type dark rv" style="--d:2;--acc:#7A2335" href="/sectors/culture"><b aria-hidden="true">الفن</b><span class="nm">الثقافة والصناعات الإبداعية<i aria-hidden="true">←</i></span></a>
-    </div>
-  </div>
-</section>
-
-<section class="lead gut" id="leadership" aria-label="القيادة">
-  <div class="in">
-    <img class="rv" src="/h/ceo-674.webp" alt="سلطان عايد الدلبحي" width="674" height="843" loading="lazy" decoding="async">
-    <div class="rv" style="--d:2">
-      <h2>القيادة</h2>
-      <p class="who">سلطان عايد الدلبحي</p>
-      <p class="role">المؤسس والرئيس التنفيذي</p>
-      <p class="line">قاد شركات في العقار والمقاولات والخدمات، ويقود اليوم كالافيريت القابضة.</p>
-      <a class="more" href="/leadership">صفحة القيادة ←</a>
     </div>
   </div>
 </section>
