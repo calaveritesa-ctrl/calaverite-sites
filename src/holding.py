@@ -16,7 +16,7 @@ def ext(s): return ds.surl(s)
 CONS=lambda: 'https://consulting.calaverite.sa/'+('' if core.L=='ar' else 'en/')
 EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','construction':'Construction','events':'Events','culture':'Culture'}
 def ROWS(): return {
- 'consulting':(t("Diagnostic & Assessment, Advisory Membership and operational transformation for founders and small and medium-sized businesses.","التشخيص والتقييم، والعضوية الاستشارية، والتحوّل التشغيلي لرواد الأعمال والمنشآت الصغيرة والمتوسطة."),t("Visit website","زيارة الموقع")),
+ 'consulting':(t("Advisory Session, Diagnostic & Assessment and Advisory Membership.","الجلسة الاستشارية، والتشخيص والتقييم، والعضوية الاستشارية."),t("Visit website","زيارة الموقع")),
  'retail':(t('Building brands and running digital commerce. Its brands include <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <a class="en" href="https://verite-sa.com" target="_blank" rel="noopener">VÉRITÉ</a>.'),t("Visit website","زيارة الموقع")),
  'realestate':(t("Assessing real estate development and partnership opportunities; we do not provide brokerage or property marketing.","دراسة فرص التطوير العقاري والشراكات، ولا نقدّم الوساطة أو التسويق العقاري."),t("Partnership requests","طلبات الشراكة")),
  'construction':(t("We receive project requests and coordinate delivery with classified contractors and licensed engineering offices.","نتلقى طلبات المشاريع، وننسّق تنفيذها مع مقاولين مصنّفين ومكاتب هندسية مرخّصة."),t("Send a project request","أرسل طلب مشروع")),
@@ -36,8 +36,8 @@ def sector_index():
 def gov3(): return f'''<div class="gov3"><div><h3>{t("Operational independence","استقلالية التشغيل")}</h3><p>{t("Each sector has its own plan and performance indicators, is reviewed regularly and is accountable for its results.","لكل قطاع خطة ومؤشرات أداء يُراجع بها دوريًا، ويُسأل عن نتائجه.")}</p></div>
 <div><h3>{t("One governance","حوكمة واحدة")}</h3><p>{t("A written governance charter, a delegation-of-authority matrix and a conflict-of-interest policy.","ميثاق حوكمة مكتوب، ومصفوفة صلاحيات، وسياسة لتعارض المصالح.")}</p></div>
 <div><h3>{t("Clear dealings","تعاملات واضحة")}</h3><p>{t("One commercial registration and one VAT number; payments are received into the company bank account only.","سجل تجاري واحد ورقم ضريبي واحد، وتُحصَّل المدفوعات في حساب الشركة البنكي فقط.")}</p></div></div>'''
-def cons_band(): return f'''<section class="hband" id="consult" aria-label="{t("Consulting","الاستشارات")}"><div class="wrap"><div><h2>{t("Looking for advice for your business?","تبحث عن استشارة لمنشأتك؟")}</h2><p>{t("Start with a first advisory session at Calaverite Consulting: 60 minutes on one topic you choose.","ابدأ بالجلسة الاستشارية الأولى مع كالافيريت للاستشارات الإدارية: 60 دقيقة في موضوع واحد تختاره.")}</p></div>
-<div><a class="btn" href="{CONS()}#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><p class="fine">{t("SAR 1,500 incl. VAT, with a written recommendation memo within 24 hours and a written follow-up question within 7 days.","1,500 ريال شاملة الضريبة، مع مذكرة توصيات مكتوبة خلال 24 ساعة وسؤال متابعة مكتوب خلال 7 أيام.")}</p></div></div></section>'''
+def cons_band(): return f'''<section class="hband" id="consult" aria-label="{t("Consulting","الاستشارات")}"><div class="wrap"><div><h2>{t("Looking for advice for your business?","تبحث عن استشارة لمنشأتك؟")}</h2><p>{t("Start with a first advisory session at Calaverite Consulting: 75 minutes on one topic you choose.","ابدأ بالجلسة الاستشارية الأولى مع كالافيريت للاستشارات الإدارية: 75 دقيقة في موضوع واحد تختاره.")}</p></div>
+<div><a class="btn" href="{CONS()}#book">{t("Request your first session","اطلب الجلسة الأولى")}</a><p class="fine">{t("SAR 5,000 excl. VAT, with a written decision memo within 48 hours and a written follow-up question within 14 days.","5,000 ريال غير شاملة الضريبة، مع مذكرة قرار مكتوبة خلال 48 ساعة وسؤال متابعة مكتوب خلال 14 يومًا.")}</p></div></div></section>'''
 def register(): return f'''<div class="register" aria-label="{t("Company details","بيانات الشركة")}"><dl>
 <div><dt>{t("Sectors","القطاعات")}</dt><dd>6</dd></div><div><dt>{t("Unified CR","السجل التجاري (الرقم الموحد)")}</dt><dd class="en">7050541080</dd></div>
 <div><dt>{t("VAT No.","الرقم الضريبي")}</dt><dd class="en">313093608700003</dd></div><div><dt>{t("Headquarters","المقر الرئيسي")}</dt><dd>{t("Riyadh","الرياض")}<small>{t("Al Narjis","حي النرجس")}</small></dd></div></dl></div>'''
@@ -156,7 +156,7 @@ def privacy():
 <p><b>أين تُحفظ:</b> قد تُعالج بعض البيانات أو تُحفظ خارج المملكة لدى مزودي الخدمة المذكورين، وفق الضوابط النظامية لنقل البيانات الشخصية خارج المملكة.</p>
 <p><b>كم نحتفظ بها:</b> 12 شهرًا من آخر تواصل، ثم نحذفها.</p>
 <p><b>حقوقك:</b> يحق لك طلب نسخة من بياناتك أو تصحيحها أو حذفها عبر info@calaverite.sa، ونرد خلال 30 يومًا، ويحق لك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).</p>
-<p><b>مواقع القطاعات:</b> لموقع كالافيريت للاستشارات إشعار خصوصية خاص به، ويسري هذا الإشعار على بقية مواقع المجموعة.</p>
+<p><b>مواقع القطاعات:</b> لموقع كالافيريت للاستشارات ومتجر فيريت إشعارا خصوصية خاصان بهما، ويسري هذا الإشعار على بقية مواقع المجموعة. للاطلاع عليه: <a href="https://verite-sa.com/pages/privacy-policy">إشعار خصوصية متجر فيريت</a></p>
 </div></section>'''
     page(SITE,'privacy.html',t('Privacy — Calaverite','الخصوصية — كالافيريت'),t('Privacy notice.','إشعار الخصوصية.'),None,body,nav())
 
