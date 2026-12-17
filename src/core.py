@@ -479,7 +479,7 @@ def finish(site,pages):
     open(os.path.join(root,'styles.css'),'w').write(CSS)
     open(os.path.join(root,'main.js'),'w').write(JS)
     fav=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{site["ac"]}"/><text x="32" y="44" font-family="Arial" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">C</text></svg>'
-    open(os.path.join(root,'favicon.svg'),'w').write(fav)
+    shutil.copy(os.path.join(SRC,'home','i','em','fav',site['key']+'.svg'),os.path.join(root,'favicon.svg')); shutil.copy(os.path.join(SRC,'home','i','em','fav',site['key']+'.ico'),os.path.join(root,'favicon.ico'))
     imgd=os.path.join(root,'img'); os.makedirs(imgd,exist_ok=True)
     for im in site.get('images',[]): shutil.copy(os.path.join(SRC,'img',im),imgd)
     shutil.copy(os.path.join(SRC,'img','og-'+site['key']+'.png'),os.path.join(imgd,'og.png')); shutil.copy(os.path.join(SRC,'img','icon-'+site['key']+'.png'),os.path.join(imgd,'icon.png'))

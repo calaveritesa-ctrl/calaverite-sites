@@ -67,6 +67,8 @@ section.black .words span{color:#fff}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:var(--s4)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .brand svg{width:140px;height:auto;fill:var(--ac);display:block}
+.lk{display:inline-flex;align-items:center;gap:9px;direction:ltr}.lk .em{width:24px;height:24px;flex:none;display:block}.lk svg{fill:#1d1d1f}
+.fl .lk{margin-bottom:12px}.fl .lk svg{margin-bottom:0}.fl .lk .em{width:22px;height:22px}
 .brand .bn{font-size:14px;font-weight:600;line-height:1.25;padding-inline-start:14px;border-inline-start:1px solid var(--line2);white-space:nowrap}
 .nav2{display:flex;gap:28px;font-size:15px}
 .nav2 a{text-decoration:none;color:var(--ink2);white-space:nowrap}.nav2 a:hover{color:var(--ink)}
@@ -339,8 +341,13 @@ document.querySelectorAll('.mm a').forEach(a=>a.addEventListener('click',()=>{co
 # ---------- helpers ----------
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>'
 
-def logo_svg(label='CALAVERITE'):
-    return f'<svg viewBox="0 0 {core.LW} {core.LH}" role="img" aria-label="{label}"><path d="{core.LPATH}"/></svg>'
+EMBLEM = {'holding': 'mono', 'consulting': 'consulting', 'retail': 'retail', 'realestate': 'realestate',
+          'construction': 'construction', 'events': 'events', 'culture': 'culture'}
+
+def logo_svg(label='CALAVERITE', key='holding'):
+    # شعار «المحور والستة» المعتمد 17/12 (approvals/design-20261217-holding-emblem): أحادي للقابضة، ورأس القطاع وحده ملوّن في مواقع القطاعات
+    return (f'<span class="lk"><img class="em" src="/i/em/e-{EMBLEM.get(key, "mono")}.svg" alt="" width="24" height="24">'
+            f'<svg viewBox="0 0 {core.LW} {core.LH}" role="img" aria-label="{label}"><path d="{core.LPATH}"/></svg></span>')
 
 def icon_svg(bg, fg='#fff'):
     """أيقونة من الحرف الأول في الشعار الأصلي (C) — بدل حرف Arial."""
@@ -361,7 +368,7 @@ def header2(site, nav, active, fname, cta=None):
     ctab = f'<a class="btn sm btn--ac" href="{cta[0]}">{cta[1]}</a>' if cta else ''
     ctam = f'<a class="btn btn--ac" href="{cta[0]}">{cta[1]}</a>' if cta else ''
     return f'''<header class="hdr"><div class="wrap">
-<a class="brand" href="{core.clean('index.html')}" aria-label="{t(site['brand'][0],site['brand'][1])} — {t('Home','الرئيسية')}">{logo_svg()}<span class="bn">{t(*site['brand'])}</span></a>
+<a class="brand" href="{core.clean('index.html')}" aria-label="{t(site['brand'][0],site['brand'][1])} — {t('Home','الرئيسية')}">{logo_svg(key=site['key'])}<span class="bn">{t(*site['brand'])}</span></a>
 <nav class="nav2" aria-label="{t('Main','القائمة الرئيسية')}">{links}</nav>
 <div class="hside">{lang}{ctab}<details class="mm"><summary>{t('Menu','القائمة')}</summary><div class="mmp"><nav aria-label="{t('Menu','القائمة')}">{links}{lang_m}</nav>{ctam}</div></details></div>
 </div></header>'''
@@ -376,7 +383,7 @@ def footer2(site, nav, email):
     legal = ''.join(f'<a href="{core.clean(h)}">{n}</a>' for h, n in site.get('legal_links', []))
     addr = t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia", "كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")
     return f'''<footer class="ftr"><div class="wrap"><div class="cols">
-<div class="fl">{logo_svg()}<p>{t(*site['brand_full'])}<br>{t(*site['brand_line']) + '<br>' if site.get('brand_line') else ''}{addr}</p></div>
+<div class="fl">{logo_svg(key=site['key'])}<p>{t(*site['brand_full'])}<br>{t(*site['brand_line']) + '<br>' if site.get('brand_line') else ''}{addr}</p></div>
 <div><h4>{t("This site","هذا الموقع")}</h4><ul>{links}</ul></div>
 <div><h4>{t("The Group","المجموعة")}</h4><ul>{group_links()}</ul></div>
 <div><h4>{t("Company details","البيانات النظامية")}</h4><ul><li>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} <span class="en">7050541080</span></li><li>{t("VAT No.","الرقم الضريبي:")} <span class="en">313093608700003</span></li><li><!--email_off--><a class="en" href="mailto:{email}">{email}</a><!--/email_off--></li><li><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank">{t("X","إكس")}: <span class="en">@calaverite_sa</span></a></li></ul></div>
@@ -412,7 +419,7 @@ def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', 
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{alt_en}">{xdef}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:image" content="{site['url']}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t(*site['brand_full'])}"><meta property="og:locale" content="{'ar_SA' if L=='ar' else 'en_GB'}"><meta property="og:site_name" content="Calaverite"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site['url']}img/og.png"><meta name="theme-color" content="#ffffff">
-<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{core.ld_json(site)}</script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/icon.png"><script type="application/ld+json">{core.ld_json(site)}</script>
 {pl}<link rel="stylesheet" href="{pre}styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}</style>{extra_head}</head>
 <body class="{site.get('body_class','')}{' has-mbar' if after else ''}" data-ev="{'1' if CF_BEACON_TOKEN else ''}"><a class="visually-hidden" href="#main">{t('Skip to content','انتقل إلى المحتوى')}</a>{header2(site,nav,active,fname,cta)}<main id="main">{body}</main>{footer2(site,nav,site.get('mail','info@calaverite.sa'))}{after}<script defer src="{pre}main.js?v={VER}"></script>{site.get('extra_js','')}{beacon}</body></html>'''
     # خيارات اختيارية لصفحات المقالات (mkt-20261209-owner-guide-1) — لا تغيّر أي صفحة أخرى:
@@ -446,7 +453,7 @@ def notfound(site):
         html = f'''<!doctype html><html lang="{L}" dir="{'rtl' if L=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>{t("Page not found","الصفحة غير موجودة")} — {t(*site['brand_full'])}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v={VER}"><style>:root{{--ac:{site['ac']};--ac2:{site['ac2']};--acs:{site['acs']}}}
 .nf{{max-width:640px;padding:var(--s7) var(--gut)}}.nf .c{{font-size:15px;color:var(--muted);margin:0 0 var(--s2);font-feature-settings:"tnum"}}.nf h1{{font-size:40px;margin:0 0 var(--s2)}}.nf p{{color:var(--ink2);margin:0 0 var(--s4)}}.nf nav{{font-size:17px}}.nf nav a{{color:var(--ac);font-weight:500}}</style></head>
-<body><header class="hdr"><div class="wrap"><a class="brand" href="{core.clean('index.html')}" aria-label="{t(*site['brand_full'])}">{logo_svg()}<span class="bn">{t(*site['brand'])}</span></a><a class="lang2" href="{'/en/' if L=='ar' else '/'}" style="font-size:14px;text-decoration:none;color:var(--ink2)">{'English' if L=='ar' else 'العربية'}</a></div></header>
+<body><header class="hdr"><div class="wrap"><a class="brand" href="{core.clean('index.html')}" aria-label="{t(*site['brand_full'])}">{logo_svg(key=site['key'])}<span class="bn">{t(*site['brand'])}</span></a><a class="lang2" href="{'/en/' if L=='ar' else '/'}" style="font-size:14px;text-decoration:none;color:var(--ink2)">{'English' if L=='ar' else 'العربية'}</a></div></header>
 <main class="wrap nf"><p class="c">404</p><h1>{t("Page not found","الصفحة غير موجودة")}</h1><p>{t("The link you followed is unavailable or has moved.","الرابط الذي فتحته غير متاح أو تغيّر عنوانه.")}</p><nav aria-label="{t("Links","روابط")}">{links}</nav></main>{beacon_tag()}</body></html>'''
         d = os.path.join(core.OUT, site['key'], '' if L == 'ar' else 'en'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, '404.html'), 'w', encoding='utf-8').write(html)
@@ -456,7 +463,7 @@ def finish2(site, pages, webp=()):
     os.makedirs(root, exist_ok=True)
     open(os.path.join(root, 'styles.css'), 'w').write(font_css() + base_css() + CSS2)
     open(os.path.join(root, 'main.js'), 'w').write(JS2)
-    open(os.path.join(root, 'favicon.svg'), 'w').write(icon_svg(site['ac']))
+    shutil.copy(os.path.join(core.SRC, 'home', 'i', 'em', 'fav', site['key'] + '.svg'), os.path.join(root, 'favicon.svg')); shutil.copy(os.path.join(core.SRC, 'home', 'i', 'em', 'fav', site['key'] + '.ico'), os.path.join(root, 'favicon.ico'))
     fd = os.path.join(root, 'fonts'); os.makedirs(fd, exist_ok=True)
     for fn, _, _ in FACES: shutil.copy(os.path.join(FONT_DIR, fn), fd)
     shutil.copy(os.path.join(FONT_DIR, 'OFL.txt'), fd)
