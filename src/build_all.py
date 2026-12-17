@@ -24,4 +24,16 @@ _hs=os.path.join(_home,'h')
 if os.path.isdir(_hs):
     shutil.copytree(_hs,os.path.join(_build,'holding','h'),dirs_exist_ok=True)
     open(os.path.join(_build,'holding','_headers'),'a').write('\n/h/*\n  Cache-Control: public, max-age=2592000\n')
+
+# شعار «المحور والستة» (approvals/design-20261217-holding-emblem): صفحات القطاعات داخل calaverite.sa تحمل حالة قطاعها وأيقونته
+import re as _re
+for _slug, _key in {'real-estate': 'realestate', 'construction': 'construction', 'events': 'events', 'culture': 'culture'}.items():
+    for _f in (os.path.join(_build, 'holding', 'sectors', _slug + '.html'), os.path.join(_build, 'holding', 'en', 'sectors', _slug + '.html')):
+        if not os.path.exists(_f): continue
+        _s = open(_f, encoding='utf-8').read()
+        _s = _s.replace('/i/em/e-mono.svg', '/i/em/e-' + _key + '.svg').replace('/i/em/e-mono-w.svg', '/i/em/e-' + _key + '-w.svg')
+        _s = _re.sub(r'<link rel="icon" href="[./]*favicon\.ico"[^>]*>', '<link rel="icon" href="/i/em/fav/' + _key + '.ico" sizes="16x16 32x32 48x48">', _s)
+        _s = _re.sub(r'<link rel="icon" href="[./]*favicon\.svg" type="image/svg\+xml">', '<link rel="icon" href="/i/em/fav/' + _key + '.svg" type="image/svg+xml">', _s)
+        _s = _re.sub(r'<link rel="apple-touch-icon" href="[./]*img/icon\.png">', '<link rel="apple-touch-icon" href="/i/em/fav/' + _key + '-180.png">', _s)
+        open(_f, 'w', encoding='utf-8').write(_s)
 print('built')
