@@ -428,7 +428,7 @@ def footer(site,nav):
 <div>{logo("logo--md",site["sub"])}<p>{t("Riyadh · Kingdom of Saudi Arabia","الرياض · المملكة العربية السعودية")}</p>{soc}</div>
 <nav class="col" aria-label="{t("This site","روابط الموقع")}"><b>{t("This site","هذا الموقع")}</b>{links}</nav>
 <nav class="col" aria-label="{t("The Group","المجموعة")}"><b>{t("The Group","المجموعة")}</b>{grp}</nav>
-<div class="col reg"><b>{t("CALAVERITE Holding Company","شركة كالافيريت القابضة")}</b><p>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} 7050541080</p><p>{t("VAT No.","الرقم الضريبي:")} 313093608700003</p><p>{t("E-commerce authentication certificate for the Vérité online store (Saudi Business Center):","شهادة توثيق التجارة الإلكترونية لمتجر فيريت الإلكتروني (المركز السعودي للأعمال):")} 0000353128</p><p>{t("Collabs Al Narjis, Othman bin Affan Rd, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</p></div>
+<div class="col reg"><b>{t("CALAVERITE Holding Company","شركة كالافيريت القابضة")}</b><p>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} 7050541080</p><p>{t("VAT No.","الرقم الضريبي:")} 313093608700003</p><p>{t("E-commerce authentication certificate for the VÉRITÉ online store (Saudi Business Center):","شهادة توثيق التجارة الإلكترونية لمتجر فيريت الإلكتروني (المركز السعودي للأعمال):")} 0000353128</p><p>{t("Collabs Al Narjis, Othman bin Affan Rd, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</p></div>
 </div>
 <div class="foot-bottom"><span>© 2026 {t("CALAVERITE. All rights reserved.","كالافيريت. جميع الحقوق محفوظة.")}</span><span>{leg}</span><span>{t("Saudi Arabia","السعودية")}</span></div>
 </div></footer>'''
