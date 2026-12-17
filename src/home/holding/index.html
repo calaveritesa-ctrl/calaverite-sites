@@ -37,7 +37,7 @@ h3{font-size:21px;line-height:1.35;font-weight:600}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--inv);color:var(--invink);text-decoration:none;font-weight:600;font-size:15px}
 .btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
 .tlink{display:inline-block;margin-top:32px;font-weight:600;text-underline-offset:6px}
-.hero{padding-bottom:0}.hg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end}.hg .lede{margin-top:0}
+.hero{padding-bottom:0}.trio{font-size:clamp(20px,2.2vw,28px);color:var(--mute);margin:20px 0 0}.hg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end}.hg .lede{margin-top:0}
 .pic{margin:clamp(48px,6vw,88px) 0 0}.pic img{display:block;width:100%;height:min(62vh,640px);object-fit:cover;object-position:60% 50%}
 .map{padding-top:clamp(32px,4vw,56px)}
 .map svg{display:block;width:100%;height:auto}
@@ -88,8 +88,8 @@ footer .b a{display:inline;margin:0}
 </div></header>
 <main id="main">
 <section class="band hero"><div class="in">
-<div class="hg"><h1>نبني قطاعات تعمل كشركات مستقلة.</h1>
-<div><p class="lede">كالافيريت القابضة شركة سعودية مقرها الرياض. نؤسس كل قطاع بإدارته وأهدافه وقنواته، وتبقى الحوكمة ورأس المال في القابضة.</p>
+<div class="hg"><h1>نؤسس، ونملك، ونقود.</h1>
+<div><p class="lede">ستة قطاعات تحت حوكمة واحدة، من الرياض.</p>
 <div class="cta"><a class="btn" href="#sectors">استعرض القطاعات</a><a class="btn o" href="#contact">تواصل مع القابضة</a></div></div></div>
 </div></section>
 <figure class="pic"><img src="/i/hero-2400.webp" srcset="/i/hero-1200.webp 1200w, /i/hero-2400.webp 2400w" sizes="100vw" alt="واجهة مبنى حجري بزعانف رأسية (صورة مولّدة)" width="2400" height="1355" fetchpriority="high"></figure>
@@ -110,21 +110,18 @@ footer .b a{display:inline;margin:0}
 </div>
 </div></section>
 
-<section class="band" id="about"><div class="in two">
-<div><h2>كيف نبني القطاع</h2></div>
-<ol class="steps">
-<li><h3>قسم داخل القابضة</h3><p>يبدأ القطاع بنطاق محدد وفريق خاص به.</p></li>
-<li><h3>شركة مستقلة</h3><p>ينفصل كيانًا نظاميًا حين يثبت نموذج إيراده.</p></li>
-</ol>
+<section class="band" id="about"><div class="in">
+<h2>من قطاع إلى شركة</h2>
+<p class="trio">تأسيس · نمو · استقلال</p>
 </div></section>
 
 <section class="band alt" id="sectors"><div class="in">
 <h2>القطاعات</h2>
 <div class="tiles">
-<a class="tile" href="https://consulting.calaverite.sa/"><img src="/i/strategy-1000.webp" srcset="/i/strategy-1000.webp 1000w, /i/strategy-2000.webp 2000w" sizes="(max-width:600px) 100vw, 33vw" alt="طاولة اجتماعات عليها مذكرة (صورة مولّدة)" width="1000" height="667" loading="lazy" decoding="async"><div class="cap"><b>الاستشارات الإدارية</b><span>تشخيص المنشآت وتطويرها بنتائج تُقاس.</span></div></a>
+<a class="tile" href="https://consulting.calaverite.sa/"><img src="/i/strategy-1000.webp" srcset="/i/strategy-1000.webp 1000w, /i/strategy-2000.webp 2000w" sizes="(max-width:600px) 100vw, 33vw" alt="طاولة اجتماعات عليها مذكرة (صورة مولّدة)" width="1000" height="667" loading="lazy" decoding="async"><div class="cap"><b>الاستشارات الإدارية</b><span>استشارات إدارية تُقاس بالنتائج.</span></div></a>
 <a class="tile" href="https://retail.calaverite.sa/"><img src="/i/verite-900.webp" srcset="/i/verite-900.webp 900w, /i/verite-1600.webp 1600w" sizes="(max-width:600px) 100vw, 33vw" alt="ملصق عطر VÉRITÉ NOIR عن قرب" width="900" height="1125" loading="lazy" decoding="async"><div class="cap"><b>التجزئة والتجارة</b><span>علامات تجارية، أولها VÉRITÉ للعطور.</span></div></a>
-<a class="tile" href="/sectors/real-estate"><img src="/i/realestate-700.webp" srcset="/i/realestate-700.webp 700w, /i/realestate-1200.webp 1200w" sizes="(max-width:600px) 100vw, 33vw" alt="واجهة سكنية من الحجر الفاتح (صورة مولّدة)" width="700" height="872" loading="lazy" decoding="async"><div class="cap"><b>العقارات</b><span>تطوير واستثمار عقاري لصالح المجموعة.</span></div></a>
-<a class="tile" href="/sectors/construction"><img src="/i/construction-700.webp" srcset="/i/construction-700.webp 700w, /i/construction-1200.webp 1200w" sizes="(max-width:600px) 100vw, 33vw" alt="هيكل خرساني ورافعة برجية (صورة مولّدة)" width="700" height="872" loading="lazy" decoding="async"><div class="cap"><b>الإنشاءات</b><span>إدارة المشاريع وتنفيذها مع مقاولين مصنّفين.</span></div></a>
+<a class="tile" href="/sectors/real-estate"><img src="/i/realestate-700.webp" srcset="/i/realestate-700.webp 700w, /i/realestate-1200.webp 1200w" sizes="(max-width:600px) 100vw, 33vw" alt="واجهة سكنية من الحجر الفاتح (صورة مولّدة)" width="700" height="872" loading="lazy" decoding="async"><div class="cap"><b>العقارات</b><span>تطوير واستثمار عقاري.</span></div></a>
+<a class="tile" href="/sectors/construction"><img src="/i/construction-700.webp" srcset="/i/construction-700.webp 700w, /i/construction-1200.webp 1200w" sizes="(max-width:600px) 100vw, 33vw" alt="هيكل خرساني ورافعة برجية (صورة مولّدة)" width="700" height="872" loading="lazy" decoding="async"><div class="cap"><b>الإنشاءات</b><span>إدارة مشاريع البناء.</span></div></a>
 <a class="tile" href="/sectors/events"><div class="ph" aria-hidden="true"></div><div class="cap"><b>الفعاليات والتجارب</b><span>مؤتمرات وفعاليات مؤسسية.</span></div></a>
 <a class="tile" href="/sectors/culture"><div class="ph c" aria-hidden="true"></div><div class="cap"><b>الثقافة والصناعات الإبداعية</b><span>المحتوى والفنون والمواهب.</span></div></a>
 </div>
@@ -141,8 +138,7 @@ footer .b a{display:inline;margin:0}
 </section>
 
 <section class="band" id="gov"><div class="in">
-<h2>الحوكمة</h2>
-<p class="lede">القابضة تملك وتراقب، والقطاعات تدير.</p>
+<h2>حوكمة واحدة لكل القطاعات.</h2>
 <div class="gov">
 <div><h3>ميثاق حوكمة مكتوب</h3></div>
 <div><h3>مصفوفة صلاحيات</h3></div>
