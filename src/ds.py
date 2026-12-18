@@ -410,8 +410,8 @@ def event_pages(root):
         open(os.path.join(d, n + '.html'), 'w', encoding='utf-8').write(
             f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>ev {n}</title></head><body>{beacon_tag()}</body></html>')
 
-# المواقع المشمولة الآن بتحسينات الظهور (x-default وsitemap بـhreflang): الاستشارات فقط حتى 22 ديسمبر 2026 (قرار التجميد)
-SEO_NOW = {'consulting'}
+# المواقع المشمولة بتحسينات الظهور (x-default وsitemap بـhreflang): الاستشارات، ثم القابضة والتجزئة (agent_tasks/committee-20261218-0419-health-check، tech-20261217-health-redirects)
+SEO_NOW = {'consulting', 'holding', 'retail'}
 
 def page2(site, fname, title, desc, active, body, nav, cta=None, extra_head='', after='', og_image=None, og_alt=None, og_type='website', ar_only=False):
     L = core.L

@@ -30,7 +30,8 @@ def script(src):
 
 
 def head(title, desc, url, alt_ar, og_img, og_alt, theme, icons, ld, extra='', xdef=None):
-    x = '<link rel="alternate" hreflang="x-default" href="%s">' % xdef if xdef else ''
+    # x-default = the Arabic page on every site (agent_tasks/committee-20261218-0419-health-check)
+    x = '<link rel="alternate" hreflang="x-default" href="%s">' % (xdef or alt_ar)
     return ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">\n'
             f'<link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="en" href="{url}">{x}\n'
@@ -418,7 +419,7 @@ body = '''</head>
 </section>
 </main>
 
-<footer class="gut"><div class="in"><div style="flex:0 0 100%"><img class="flk" src="/i/em/l-mono-w.svg" alt="Calaverite" width="906" height="128" loading="lazy" style="width:185px;margin:0 0 8px"></div>
+<footer class="gut"><div class="in"><div style="flex:0 0 100%"><img class="flk" src="/i/em/l-mono-w.svg" alt="Calaverite" width="906" height="128" loading="lazy" style="margin:0 0 8px"></div>
   <div><span>Calaverite Holding Company</span><span>CR No. 7050541080</span><span>VAT No. 313093608700003</span></div>
   <div><a href="/en/">Home</a><a href="/en/privacy">Privacy</a><a class="ar" href="/leadership" lang="ar" hreflang="ar">العربية</a><span>© 2026</span></div>
 </div></footer>

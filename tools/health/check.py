@@ -11,7 +11,9 @@ Checks:
  2) the four sector sub-domains -> 301 to the matching calaverite.sa/sectors/<slug> page
  3) revenue paths (booking page, Zoho booking form, VÉRITÉ store and cart) -> status code only;
     any failure is flagged "حرج — إيراد"
- 4) SPF, DKIM (zmail), DMARC and CAA records for calaverite.sa
+ 4) MX first (mail must reach calaverite.sa), then SPF, DKIM (zmail), DMARC and CAA records
+ 5) moved paths on calaverite.sa (/advisory, /terms, /en/terms) -> 301 to the consulting site
+ (4 and 5 added by agent_tasks/committee-20261218-0419-health-check, tech-20261217-health-redirects)
 """
 import json, re, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
@@ -28,6 +30,11 @@ REDIRECTS = {  # sub-domain -> expected Location (AR root)
     "https://events.calaverite.sa/": "https://calaverite.sa/sectors/events",
     "https://culture.calaverite.sa/": "https://calaverite.sa/sectors/culture",
 }
+MOVED = {  # calaverite.sa path -> expected 301 Location on the consulting site
+    "https://calaverite.sa/advisory": "https://consulting.calaverite.sa/advisory",
+    "https://calaverite.sa/terms": "https://consulting.calaverite.sa/terms",
+    "https://calaverite.sa/en/terms": "https://consulting.calaverite.sa/en/terms",
+}
 REVENUE = {
     "consulting_booking_page": "https://consulting.calaverite.sa/advisory",
     "zoho_booking_form": "https://forms.zoho.com/sultancalav1/form/Untitled/formperma/wwh3JuNwXO-XubRnVViKw6kSsGOtlzAgW2nFTNuw7OY",
@@ -36,7 +43,8 @@ REVENUE = {
 }
 SEC_HEADERS = ["strict-transport-security", "x-content-type-options", "referrer-policy",
                "content-security-policy", "x-frame-options", "permissions-policy"]
-DNS = {
+DNS = {  # order matters: MX is checked first
+    "mx": ("calaverite.sa", "MX", lambda v: len(v) > 0 and all(len(x.split()) == 2 and not x.startswith("ERROR") for x in v)),
     "spf": ("calaverite.sa", "TXT", lambda v: any("v=spf1" in x for x in v)),
     "dkim_zmail": ("zmail._domainkey.calaverite.sa", "TXT", lambda v: any("v=DKIM1" in x or "k=rsa" in x for x in v)),
     "dmarc": ("_dmarc.calaverite.sa", "TXT", lambda v: any("v=DMARC1" in x for x in v)),
@@ -97,6 +105,14 @@ def main(out_path):
            "approval_ref": "approvals/tech-20261208-monitor-actions", "pages": [], "sitemaps": [],
            "redirects": [], "revenue": [], "dns": {}, "problems": [], "critical_revenue": []}
 
+    # DNS first, MX at the head (agent_tasks/committee-20261218-0419-health-check)
+    for key, (name, rtype, test) in DNS.items():
+        vals = dig(name, rtype)
+        ok = test(vals)
+        rep["dns"][key] = {"name": name, "type": rtype, "values": vals, "ok": ok}
+        if not ok:
+            rep["problems"].append(f"dns {key} ({name} {rtype}) missing or invalid")
+
     seen = set()
     for sm in SITEMAPS:
         urls, r = sitemap_urls(sm)
@@ -126,19 +142,21 @@ def main(out_path):
             if not ok:
                 rep["problems"].append(f"redirect {u} -> {r['status']} {loc or r.get('error')} (expected 301 {target})")
 
+    for u, want in MOVED.items():
+        r = fetch(u, follow=False)
+        loc = r["headers"].get("location", "")
+        ok = r["status"] == 301 and loc.rstrip("/") == want.rstrip("/")
+        rep["redirects"].append({"url": u, "status": r["status"], "location": loc, "expected": want, "ok": ok,
+                                 "error": r.get("error"), "kind": "moved_path"})
+        if not ok:
+            rep["problems"].append(f"redirect {u} -> {r['status']} {loc or r.get('error')} (expected 301 {want})")
+
     for name, u in REVENUE.items():
         r = fetch(u)
         ok = r["status"] == 200
         rep["revenue"].append({"name": name, "url": u, "status": r["status"], "ms": r["ms"], "ok": ok, "error": r.get("error")})
         if not ok:
             rep["critical_revenue"].append(f"حرج — إيراد: {name} {u} -> {r['status'] or r.get('error')}")
-
-    for key, (name, rtype, test) in DNS.items():
-        vals = dig(name, rtype)
-        ok = test(vals)
-        rep["dns"][key] = {"name": name, "type": rtype, "values": vals, "ok": ok}
-        if not ok:
-            rep["problems"].append(f"dns {key} ({name} {rtype}) missing or invalid")
 
     rep["status"] = "critical-revenue" if rep["critical_revenue"] else ("warn" if rep["problems"] else "ok")
     rep["summary"] = {"pages_checked": len(rep["pages"]), "pages_ok": sum(p["ok"] for p in rep["pages"]),
