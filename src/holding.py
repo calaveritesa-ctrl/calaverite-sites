@@ -80,7 +80,7 @@ def sectors():
 def leadership():
     # المرحلة 0: الأسماء العربية المعتمدة للشركات السابقة (content-20261205 بند 4)، «سابقة» للعضويات المنتهية، بلا سنة تأسيس لكالافيريت، وبلا سطر «3 مليارات».
     tl=[(t("Present","حاليًا"),t("Calaverite Holding","كالافيريت القابضة"),t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")),
-        ("2022 – 2025",t("Azoum United Contracting","عزوم المتحدة للمقاولات"),t("Partner — Relationship building and project origination","شريك — بناء العلاقات وجذب المشاريع")),
+        ("2022 – 2025",t("Azoum United Contracting","عزوم المتحدة للمقاولات"),t("Partner and Vice President, Business Development — Relationship building and project origination","شريك ونائب الرئيس لتطوير الأعمال — بناء العلاقات وجذب المشاريع")),
         ("2020 – 2022",t("Majdoul Real Estate","مجدول العقارية"),t("Co-Founder and Chief Executive Officer","شريك مؤسس ورئيس تنفيذي")),
         ("2016 – 2020",t("Othoob United Group","مجموعة عذوب المتحدة"),t("Co-Founder and Chief Executive Officer","شريك مؤسس ورئيس تنفيذي")),
         ("2014 – 2016",t("Al-Nawafel Contracting","النوافل للمقاولات"),t("Sales Manager, Prefabricated Buildings","مدير المبيعات، قطاع المباني الجاهزة"))]

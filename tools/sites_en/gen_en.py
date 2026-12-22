@@ -401,7 +401,7 @@ body = '''</head>
     <ul class="rows">
       <li class="rv"><b>Majdoul Real Estate</b><span class="r">Chief Executive Officer</span><span class="y">2020–2022<span class="tag">Former</span></span></li>
       <li class="rv"><b>Othoob United Group</b><span class="r">Co-Founder and Chief Executive Officer<small>Led a field operations team</small></span><span class="y">2016–2020<span class="tag">Former</span></span></li>
-      <li class="rv"><b>Azoum United Contracting</b><span class="r">Partner<small>Relationship building and project origination</small></span><span class="y">2022–2025<span class="tag">Former</span></span></li>
+      <li class="rv"><b>Azoum United Contracting</b><span class="r">Partner and Vice President, Business Development — Relationship building and project origination</span><span class="y">2022–2025<span class="tag">Former</span></span></li>
     </ul>
   </div>
 </section>
