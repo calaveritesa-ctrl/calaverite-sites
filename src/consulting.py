@@ -46,7 +46,7 @@ def ld_service():
     return _ld({"@context":"https://schema.org","@type":"ProfessionalService","@id":SITE['url']+'#service',"name":t("Calaverite Consulting","كالافيريت للاستشارات الإدارية"),
         "alternateName":t("كالافيريت للاستشارات الإدارية","Calaverite Consulting"),"description":t("Calaverite Consulting helps executive teams make clearer decisions on profitability, operations and governance.","كالافيريت للاستشارات الإدارية: نساعد الإدارات التنفيذية على قرارات أوضح في الربحية والتشغيل والحوكمة."),
         "url":base,"email":MAIL,"logo":SITE['url']+"img/icon.png","image":SITE['url']+"img/og.png","inLanguage":core.L,
-        "address":{"@type":"PostalAddress","streetAddress":"COLABS Narjis, Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},
+        "address":{"@type":"PostalAddress","streetAddress":"Othman Bin Affan Road, Al Narjis","addressLocality":"Riyadh","postalCode":"13324","addressCountry":"SA"},
         "parentOrganization":{"@type":"Organization","name":"Calaverite Holding Company","url":"https://calaverite.sa/","vatID":"313093608700003"},
         "areaServed":{"@type":"Country","name":"Saudi Arabia"},
         "makesOffer":offers})
@@ -168,7 +168,7 @@ def index():
 <div class="pg"><b>{t("30-day plan","خطة 30 يومًا")}</b><div class="chk"><em></em><i class="m"></i></div><div class="chk"><em></em><i></i></div><div class="chk"><em></em><i class="s"></i></div><div class="chk"><em></em><i class="m"></i></div><div class="chk"><em></em><i class="s"></i></div><small>{t("Page 6 of 6","صفحة 6 من 6")}</small></div></div></div></section>
 <section class="blk"><div class="wrap"><div class="sh"><h2>{t("How we work with clients","كيف نعمل مع عملائنا")}</h2></div>
 <div class="std4">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a,b in std)}</div>
-<div class="regline"><span>{t("Calaverite Holding Company, Unified CR","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري")} <b class="en">7050541080</b></span><span>{t("VAT No.","الرقم الضريبي")} <b class="en">313093608700003</b></span><span>{t("Payment by bank transfer to the company account only","الدفع بتحويل بنكي إلى حساب الشركة فقط")}</span><span>{t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</span></div></div></section>
+<div class="regline"><span>{t("Calaverite Holding Company, Unified CR","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري")} <b class="en">7050541080</b></span><span>{t("VAT No.","الرقم الضريبي")} <b class="en">313093608700003</b></span><span>{t("Payment by bank transfer to the company account only","الدفع بتحويل بنكي إلى حساب الشركة فقط")}</span><span>{t("Othman Bin Affan Road, Al Narjis, Riyadh 13324","طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</span></div></div></section>
 <section class="blk" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sh" style="margin-bottom:var(--s4)"><h2>{t("Frequently asked questions","الأسئلة الشائعة")}</h2></div>{faq_html(FAQ_MAIN())}</div></section>
 <section class="blk bookv" id="book"><div class="wrap"><div class="bkgrid"><div>
 <h2>{t("Request your first session","اطلب الجلسة الأولى")}</h2><p>{t("Answer five short questions and we reply with your quote within one business day.","أجب عن خمسة أسئلة قصيرة، ونرد خلال يوم عمل واحد بعرضك.")}</p>
@@ -488,7 +488,7 @@ def contact():
 <div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b>{mail_visible()}</b></div>
 <div><span>{t("Session hours","مواعيد الجلسات")}</span><b>{t("Sunday to Thursday, 2–4 pm (Riyadh time)","الأحد إلى الخميس، 2–4 مساءً بتوقيت الرياض")}</b></div>
 <div><span>{t("Response time","مدة الرد")}</span><b>{t("Within one business day","خلال يوم عمل واحد")}</b></div>
-<div><span>{t("Office","المكتب")}</span><b>{t("Collabs Al Narjis, Othman bin Affan Rd, Riyadh 13324","كولابز النرجس، طريق عثمان بن عفان، الرياض 13324")}</b></div>
+<div><span>{t("Office","المكتب")}</span><b>{t("Othman bin Affan Rd, Al Narjis, Riyadh 13324","طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</b></div>
 <div><span>{t("First Advisory Session","الجلسة الاستشارية الأولى")}</span><b><a href="advisory.html#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {booking_form()}</div></section>'''
     page(SITE,'contact.html',t('Contact — Calaverite Consulting','تواصل — كالافيريت للاستشارات'),t('Contact Calaverite Consulting.','تواصل مع كالافيريت للاستشارات الإدارية.'),'contact.html',body,nav())

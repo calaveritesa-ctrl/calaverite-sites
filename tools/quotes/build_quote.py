@@ -28,8 +28,8 @@ NAP = dict(
  name_ar='كالافيريت للاستشارات الإدارية', name_en='Calaverite Consulting',
  line_ar='أحد قطاعات كالافيريت القابضة', line_en='A division of Calaverite Holding',
  legal_ar='شركة كالافيريت القابضة', legal_en='Calaverite Holding Company',
- addr_ar='كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية',
- addr_en='COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia',
+ addr_ar='طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية',
+ addr_en='Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia',
  cr='7050541080', vat='313093608700003')
 VALID_DAYS = 14
 MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']

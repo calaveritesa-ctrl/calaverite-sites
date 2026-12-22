@@ -392,7 +392,7 @@ def group_links():
 def footer2(site, nav, email):
     links = ''.join(f'<li><a href="{core.clean(h)}">{n}</a></li>' for h, n in nav)
     legal = ''.join(f'<a href="{core.clean(h)}">{n}</a>' for h, n in site.get('legal_links', []))
-    addr = t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia", "كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")
+    addr = t("Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia", "طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")
     return f'''<footer class="ftr"><div class="wrap"><div class="cols">
 <div class="fl">{logo_svg(key=site['key'])}<p>{t(*site['brand_full'])}<br>{t(*site['brand_line']) + '<br>' if site.get('brand_line') else ''}{addr}</p></div>
 <div><h4>{t("This site","هذا الموقع")}</h4><ul>{links}</ul></div>

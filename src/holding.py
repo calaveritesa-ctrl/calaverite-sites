@@ -80,7 +80,7 @@ def sectors():
 def leadership():
     # المرحلة 0: الأسماء العربية المعتمدة للشركات السابقة (content-20261205 بند 4)، «سابقة» للعضويات المنتهية، بلا سنة تأسيس لكالافيريت، وبلا سطر «3 مليارات».
     tl=[(t("Present","حاليًا"),t("Calaverite Holding","كالافيريت القابضة"),t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")),
-        ("2022 – 2025",t("Azoum United Contracting","عزوم المتحدة للمقاولات"),t("Partner and Vice President, Business Development","شريك ونائب الرئيس لتطوير الأعمال")),
+        ("2022 – 2025",t("Azoum United Contracting","عزوم المتحدة للمقاولات"),t("Partner","شريك")),
         ("2020 – 2022",t("Majdoul Real Estate","مجدول العقارية"),t("Co-Founder and Chief Executive Officer","شريك مؤسس ورئيس تنفيذي")),
         ("2016 – 2020",t("Othoob United Group","مجموعة عذوب المتحدة"),t("Co-Founder and Chief Executive Officer","شريك مؤسس ورئيس تنفيذي")),
         ("2014 – 2016",t("Al-Nawafel Contracting","النوافل للمقاولات"),t("Sales Manager, Prefabricated Buildings","مدير المبيعات، قطاع المباني الجاهزة"))]
@@ -105,7 +105,7 @@ def contact():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Contact','تواصل'))],t("Contact","تواصل"),t("Contact us.","تواصل معنا."),t("For partnership, investment and business development enquiries.","لاستفسارات الشراكة والاستثمار وتطوير الأعمال."))}
 <section class="blk" style="padding-top:0"><div class="wrap split">
 <div class="kv"><div><span>{t("Email","البريد الإلكتروني")}</span><b><!--email_off--><a href="mailto:info@calaverite.sa" style="text-decoration:none">info@calaverite.sa</a><!--/email_off--></b></div>
-<div><span>{t("Head office","المقر الرئيسي")}</span><b>{t("COLABS Narjis, Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia","كولابز النرجس، طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")}</b></div>
+<div><span>{t("Head office","المقر الرئيسي")}</span><b>{t("Othman Bin Affan Road, Al Narjis, Riyadh 13324, Saudi Arabia","طريق عثمان بن عفان، حي النرجس، الرياض 13324، المملكة العربية السعودية")}</b></div>
 <div><span>{t("Response time","مدة الرد")}</span><b>{t("Within two business days","خلال يومي عمل")}</b></div>
 <div style="border-top:1px solid var(--line);padding-top:18px"><span>{t("Looking for advice for your business?","تبحث عن استشارة لمنشأتك؟")}</span><b><a href="{CONS()}#book" style="text-decoration:none">{t("Request your first session","اطلب الجلسة الأولى")} ›</a></b></div></div>
 {zoho_form(sector='holding')}
