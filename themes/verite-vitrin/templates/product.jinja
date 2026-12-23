@@ -157,7 +157,8 @@
         </details>
       </div>
 
-      <p class="vr-trust">{{ 'متجر موثّق، شهادة رقم' if is_ar else 'Verified store, certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>. {{ 'عطورنا مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are notified to the Saudi Food and Drug Authority.' }}</p>
+      <p class="vr-trust">{{ 'متجر موثّق، شهادة رقم' if is_ar else 'Verified store, certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>.</p>
+      <p class="vr-trust vr-trust--next">{{ 'عطورنا مسجّلة لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are registered with the Saudi Food and Drug Authority (SFDA).' }}</p>
     </div>
   </div>
 

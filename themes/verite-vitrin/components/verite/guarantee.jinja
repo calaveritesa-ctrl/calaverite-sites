@@ -9,7 +9,8 @@
   <ul class="vr-services">
     <li><h3>{{ 'الدفع' if is_ar else 'Payment' }}</h3><p>{{ 'مدى، Apple Pay والبطاقات، أو قسّطها مع تابي وتمارا.' if is_ar else 'mada, Apple Pay and cards, or pay in instalments with Tabby and Tamara.' }}</p></li>
     <li><h3>{{ 'الشحن' if is_ar else 'Shipping' }}</h3><p>{{ 'داخل المملكة وإلى دول العالم. تظهر أجرة الشحن حسب شركة الشحن قبل الدفع.' if is_ar else 'Within Saudi Arabia and worldwide. The shipping fee by carrier is shown before payment.' }}</p></li>
-    <li><h3>{{ 'متجر موثّق' if is_ar else 'Verified store' }}</h3><p>{{ 'شهادة التوثيق رقم' if is_ar else 'Authentication certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>. {{ 'عطورنا مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are notified to the Saudi Food and Drug Authority.' }}</p></li>
+    <li><h3>{{ 'متجر موثّق' if is_ar else 'Verified store' }}</h3><p>{{ 'شهادة التوثيق رقم' if is_ar else 'Authentication certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>.</p></li>
   </ul>
+  <p class="vr-sfda vr-sfda--band">{{ 'عطورنا مسجّلة لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are registered with the Saudi Food and Drug Authority (SFDA).' }}</p>
   {% endif %}
 </section>
