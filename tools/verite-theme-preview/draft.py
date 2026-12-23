@@ -100,6 +100,25 @@ INDEX_HEAD = ('<title>VÉRITÉ — معاينة التصميم</title>\n    '
               'تتنقل بين الواجهة وصفحة العطور وصفحة كل عطر وصفحة الضمان. مسودة تصميم متجر إلكتروني قبل الرفع.">')
 
 
+# ── bottle turn (DRAFT ONLY): on when all 72 real ONYX frames exist at 1200 and 600; otherwise the section stays hidden ──
+TURN_SRC = "/mnt/user-data/outputs/verite/product-360/ONYX/frames"
+def turn_frames(size):
+    d = os.path.join(TURN_SRC, size)
+    fs = [f for f in os.listdir(d) if f.lower().endswith((".png", ".webp", ".jpg"))] if os.path.isdir(d) else []
+    return [os.path.join(d, f) for f in sorted(fs, key=lambda f: int((re.findall(r"\d+", f) or [0])[-1]))]
+TURN = {s: turn_frames(s) for s in ("1200", "600")}
+if all(len(v) == 72 for v in TURN.values()):
+    for size, files in TURN.items():
+        os.makedirs(os.path.join(OUT_DIR, "img", "turn", size))
+        for i, f in enumerate(files):
+            Image.open(f).save(os.path.join(OUT_DIR, "img", "turn", size, "%02d.webp" % i), "WEBP", quality=86, method=4)
+    g["os"].environ["VR_SETTINGS"] = '{"verite_turn_frames": "img/turn/1200/{n}.webp", "verite_turn_name": "ONYX", "verite_turn_count": "72"}'
+    print("bottle turn: enabled")
+else:
+    os.environ.pop("VR_SETTINGS", None)
+    print("bottle turn: hidden (frames 1200=%d 600=%d)" % (len(TURN["1200"]), len(TURN["600"])))
+
+
 def rel_href(m):
     q, h = m.group(1), m.group(2)
     if not h.startswith("/") or h.startswith("//"):

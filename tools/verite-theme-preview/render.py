@@ -193,7 +193,9 @@ def render_sections(order, lang):
 
 def page(template, name, ctx, lang="ar", sections=None):
     env.globals["__sections_html"] = Markup(render_sections(sections, lang)) if sections else ""
-    base = dict(store=STORE, session=session(name, lang), settings=wrap({}), request=wrap({"path": "/"}))
+    # VR_SETTINGS: optional JSON of layout settings for a preview run, e.g. '{"verite_turn_frames": "file:///…/{n}.webp"}'
+    base = dict(store=STORE, session=session(name, lang), settings=wrap(json.loads(os.environ.get("VR_SETTINGS") or "{}")),
+                request=wrap({"path": "/"}))
     base.update(ctx)
     html = env.get_template(template).render(**base)
     html = html.replace("IMG/", IMG + "/")

@@ -6,8 +6,9 @@
  * 4. Campaign hero rotation per visit (theme setting) + video slots
  * 5. «السلة (n)» count in the header
  * 6. PDP: gallery dots/counter + mobile sticky buy bar
- * 7. Motion (Sultan 23 Dec 2026): soft reveal on scroll, hero depth, ONYX light pause off-screen,
- *    card → product View Transition naming, calm add-to-cart confirmation + «السلة (n)» tick.
+ * 7. Motion (Sultan 23 Dec 2026): kinetic headings (line-by-line mask reveal), soft reveal on scroll and
+ *    hero depth (native scroll-driven CSS where supported, IntersectionObserver / rAF fallback otherwise),
+ *    ONYX light pause off-screen, card → product View Transition naming, calm add-to-cart + «السلة (n)» tick.
  *    Transform/opacity only; nothing runs under prefers-reduced-motion.
  */
 (function () {
@@ -151,39 +152,158 @@
     /* 7. Motion ---------------------------------------------------------- */
     var hasIO = "IntersectionObserver" in window;
 
-    /* 7a. Soft reveal on scroll: only content that starts below the fold, once, staggered when several
-       arrive together. JS adds the hiding class itself, so nothing is hidden if this never runs. */
+    /* 7a. Kinetic headings: headings and perfume names rise line by line from behind a mask, once, on view.
+       Split by whole lines only (words are measured, never letters, so Arabic keeps its shaping); the original
+       text is put back when the lines land. The hero and product names are held hidden from the head
+       (html.vr-kin) and run on load; any other heading runs only if it starts below the fold. */
+    var kin = !reduce && hasIO && document.documentElement.classList.contains("vr-kin");
+    var KHEAD = ".vr-hero:not([hidden]) .vr-hero__name, .vr-hero:not([hidden]) .vr-hero__line, .vr-buy__name";
+    var KSEL = KHEAD + ", .vr-head > h1, .vr-head > h2, .vr-feature__name, .vr-closing__line, .vr-turn__name, .vr-turn__line";
+    var vh = window.innerHeight || 800;
+    var isBelow = function (el) { return el.getBoundingClientRect().top > vh * 0.92; };
+    var kAll = [], kNow = [], kLater = [];
+    if (kin) {
+      Array.prototype.forEach.call(document.querySelectorAll(KSEL), function (el) {
+        if (!el.getClientRects().length || getComputedStyle(el).display === "inline" || !el.textContent.trim()) return;
+        var head = el.matches(KHEAD);
+        if (head && !isBelow(el)) { if (performance.now() > 2200) return; kNow.push(el); }   // late script: already shown, do not replay
+        else if (isBelow(el)) { kLater.push(el); el.classList.add("vr-kh"); }
+        else return;
+        kAll.push(el);
+      });
+    }
+    // anything the head hid but this script will not animate is shown at once
+    if (document.documentElement.classList.contains("vr-kin")) {
+      Array.prototype.forEach.call(document.querySelectorAll(KHEAD), function (el) { if (kAll.indexOf(el) < 0) el.classList.add("vr-kh-run"); });
+    }
+    var kSplit = function (el) {
+      var lines = [];
+      if (!el.children.length) {
+        var text = el.textContent, spans = [];
+        el.textContent = "";
+        text.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(" ")); return; }
+          var sp = document.createElement("span"); sp.textContent = w; el.appendChild(sp); spans.push(sp);
+        });
+        var top = null;
+        spans.forEach(function (sp) {
+          var t = sp.offsetTop;
+          if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; }
+          lines[lines.length - 1].push(sp.textContent);
+        });
+        el.textContent = "";
+        lines = lines.map(function (ws) { return document.createTextNode(ws.join(" ")); });
+        el._vrKhRestore = function () { el.textContent = text; };
+      } else {
+        var kids = Array.prototype.slice.call(el.childNodes), frag = document.createDocumentFragment();
+        kids.forEach(function (n) { frag.appendChild(n); });
+        lines = [frag];
+        el._vrKhRestore = function () { el.textContent = ""; kids.forEach(function (n) { el.appendChild(n); }); };
+      }
+      var inners = lines.map(function (content, k) {
+        var o = document.createElement("span"), i = document.createElement("span");
+        o.className = "vr-kl"; i.className = "vr-kl__i"; i.style.setProperty("--vr-kl", Math.min(k, 3));
+        i.appendChild(content); o.appendChild(i); el.appendChild(o);
+        return i;
+      });
+      return inners;
+    };
+    var kRun = function (el, delay) {
+      if (el._vrKh) return; el._vrKh = 1;
+      var inners = kSplit(el);
+      el.style.setProperty("--vr-kh-d", delay + "ms");
+      el.classList.remove("vr-kh"); el.classList.add("vr-kh-run", "vr-kh-split");
+      var last = inners[inners.length - 1], restored = false;
+      var restore = function () {
+        if (restored) return; restored = true;
+        el._vrKhRestore(); el.style.removeProperty("--vr-kh-d"); el.classList.remove("vr-kh-split");
+      };
+      last.addEventListener("animationend", restore, { once: true });
+      setTimeout(restore, delay + inners.length * 80 + 1400);
+    };
+    if (kAll.length) {
+      var kGo = function () {
+        kNow.forEach(function (el, k) { kRun(el, 120 + k * 120); });
+        if (kLater.length) {
+          var kio = new IntersectionObserver(function (en) {
+            var k = 0;
+            en.filter(function (x) { return x.isIntersecting; }).forEach(function (x) { kio.unobserve(x.target); kRun(x.target, Math.min(k++, 4) * 80); });
+          }, { threshold: 0.6 });   // 60% in view: reachable even for a heading at the very end of the page
+          kLater.forEach(function (el) { kio.observe(el); });
+        }
+      };
+      // line breaks are measured once the house fonts are in, so the split matches what is on screen
+      var kStarted = false, kStart = function () { if (!kStarted) { kStarted = true; vh = window.innerHeight || vh; kGo(); } };
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(kStart, kStart); setTimeout(kStart, 900); } else kStart();
+      window.addEventListener("beforeprint", function () { kAll.forEach(function (el) { el.classList.remove("vr-kh"); el.classList.add("vr-kh-run"); }); });
+    }
+
+    /* 7b. Soft reveal on scroll: only content that starts below the fold, once, staggered when several
+       arrive together. JS adds the hiding class itself, so nothing is hidden if this never runs.
+       Where the browser has scroll-driven animations (animation-timeline: view()) the elements are tagged
+       .vr-sda and CSS drives them; the IntersectionObserver path below runs only as the fallback.
+       Kinetic headings are left out (their own motion), and a block holding one is revealed child by child. */
+    var sdaView = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
     if (!reduce && hasIO) {
       var sel = [".vr-coll .vr-head", ".vr-grid > .vr-card", ".vr-feature__fig", ".vr-feature__copy",
         ".vr-guarantee > *", ".vr-closing > *", ".vr-others .vr-head", ".vr-page", ".vr-footer__top > *",
         "main > [section-id]:not(.vr-coll):not(.vr-feature)"].join(",");
-      var vh = window.innerHeight || 800;
       var below = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) {
-        return el.getClientRects().length && el.getBoundingClientRect().top > vh * 0.92;
+        return el.getClientRects().length && isBelow(el);
       });
       below = below.filter(function (el) { return !below.some(function (p) { return p !== el && p.contains(el); }); });
-      var done = function (el) {
-        el.addEventListener("transitionend", function f(ev) {
-          if (ev.target !== el || ev.propertyName !== "transform") return;
-          el.removeEventListener("transitionend", f);
-          el.classList.remove("vr-rv", "is-in"); el.style.removeProperty("--vr-rv-d");
-        });
+      var expand = function (el) {
+        if (kAll.indexOf(el) >= 0) return [];
+        if (!kAll.some(function (k) { return el.contains(k); })) return [el];
+        return Array.prototype.reduce.call(el.children, function (a, c) { return a.concat(expand(c)); }, []);
       };
-      var rio = new IntersectionObserver(function (en) {
-        var k = 0;
-        en.filter(function (x) { return x.isIntersecting; })
-          .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 2 ? 1 : -1; })
-          .forEach(function (x) {
-            var el = x.target; rio.unobserve(el);
-            el.style.setProperty("--vr-rv-d", Math.min(k++, 4) * 70 + "ms");
-            done(el); el.classList.add("is-in");
+      below = below.reduce(function (a, el) { return a.concat(expand(el)); }, []);
+      if (sdaView) {
+        // Stagger along a row: elements that share a top edge enter one after another. The range is given in px and
+        // capped by the scroll that is left below each element, so one near the end of the page still lands fully.
+        var sdaRange = function () {
+          var docH = document.documentElement.scrollHeight, h = window.innerHeight || vh, rowTop = null, k = 0;
+          below.forEach(function (el) {
+            var r = el.getBoundingClientRect(), t = Math.round(r.top);
+            k = (rowTop !== null && Math.abs(t - rowTop) < 4) ? Math.min(k + 1, 4) : 0; rowTop = t;
+            var room = docH - (r.top + window.scrollY) - 4;
+            var b = Math.max(24, Math.min(h * (0.22 + k * 0.02), room)), a = Math.min(h * (0.02 + k * 0.02), b * 0.15);
+            el.style.setProperty("--vr-rv-a", Math.round(a) + "px");
+            el.style.setProperty("--vr-rv-b", Math.round(b) + "px");
           });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      below.forEach(function (el) { el.classList.add("vr-rv"); rio.observe(el); });
-      window.addEventListener("beforeprint", function () { below.forEach(function (el) { el.classList.remove("vr-rv", "is-in"); }); });
+        };
+        sdaRange();
+        below.forEach(function (el) { el.classList.add("vr-sda"); });
+        var sdaT = 0, sdaLater = function () { clearTimeout(sdaT); sdaT = setTimeout(sdaRange, 200); };
+        window.addEventListener("load", sdaLater);
+        window.addEventListener("resize", sdaLater, { passive: true });
+        window.addEventListener("beforeprint", function () { below.forEach(function (el) { el.classList.remove("vr-sda"); }); });
+      } else {
+        var done = function (el) {
+          el.addEventListener("transitionend", function f(ev) {
+            if (ev.target !== el || ev.propertyName !== "transform") return;
+            el.removeEventListener("transitionend", f);
+            el.classList.remove("vr-rv", "is-in"); el.style.removeProperty("--vr-rv-d");
+          });
+        };
+        var rio = new IntersectionObserver(function (en) {
+          var k = 0;
+          en.filter(function (x) { return x.isIntersecting; })
+            .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 2 ? 1 : -1; })
+            .forEach(function (x) {
+              var el = x.target; rio.unobserve(el);
+              el.style.setProperty("--vr-rv-d", Math.min(k++, 4) * 70 + "ms");
+              done(el); el.classList.add("is-in");
+            });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        below.forEach(function (el) { el.classList.add("vr-rv"); rio.observe(el); });
+        window.addEventListener("beforeprint", function () { below.forEach(function (el) { el.classList.remove("vr-rv", "is-in"); }); });
+      }
     }
 
-    /* 7b. Hero depth (wide screens, capable devices only) + the ONYX light rests when off screen */
+    /* 7c. Hero depth (wide screens, capable devices only) + the ONYX light rests when off screen.
+       Scroll-driven CSS (animation-timeline: scroll()) where supported; the rAF loop is the fallback only. */
     var hero = document.querySelector(".vr-hero:not([hidden])");
     var fig = hero && hero.querySelector(".vr-hero__fig");
     if (hero && hasIO) {
@@ -197,6 +317,8 @@
         fig.style.setProperty("--vr-plx", y.toFixed(1) + "px");
       };
       var onScroll = function () { if (onScreen && !ticking) { ticking = true; requestAnimationFrame(paint); } };
+      var sdaScroll = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
+      if (plx && sdaScroll) { fig.classList.add("is-sda"); plx = false; }
       if (plx) {
         fh = fig.offsetHeight;
         fig.classList.add("is-plx");
@@ -211,7 +333,7 @@
       }).observe(hero);
     }
 
-    /* 7c. Page transition: name the clicked card's bottle so it carries into its product page
+    /* 7d. Page transition: name the clicked card's bottle so it carries into its product page
        (cross-document View Transitions). The arriving page names its own image in the head script. */
     var lastCard = null;
     document.addEventListener("click", function (e) {
@@ -234,7 +356,7 @@
     });
     window.addEventListener("pageshow", function (e) { if (e.persisted) clearNames(); });
 
-    /* 7d. Add to cart: a calm ✓ «أُضيفت» for the theme's 1.5 s success window */
+    /* 7e. Add to cart: a calm ✓ «أُضيفت» for the theme's 1.5 s success window */
     var live = document.createElement("p");
     live.className = "vr-sr"; live.setAttribute("role", "status");
     document.body.appendChild(live);

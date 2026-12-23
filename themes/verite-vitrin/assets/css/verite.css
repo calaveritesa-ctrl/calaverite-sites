@@ -475,3 +475,70 @@ body.vr .badge { border-radius: 0; }
 }
 @keyframes vr-added { from { opacity: 0; transform: translate3d(0, 3px, 0); } }
 @keyframes vr-tick { 0% { opacity: .25; transform: translate3d(0, -4px, 0); } 100% { opacity: 1; transform: none; } }
+
+/* 7. kinetic headings (CEO approved 23/12, motion-2026) — headings and perfume names rise line by line
+      from behind a mask, once, when they come into view. verite.js splits by whole lines (never into
+      letters, so Arabic shaping is untouched), animates, then puts the original text back.
+      The hero and product names are held at opacity 0 from the head (html.vr-kin, set only when motion is
+      allowed) so they never flash; a failsafe shows them after 2.6 s if the script never runs.
+      Lines: padding gives the mask room for accents and Arabic marks; the negative margins cancel it
+      exactly, so the heading's height never changes (no layout shift). */
+html.vr-kin .vr-hero:not([hidden]) .vr-hero__name,
+html.vr-kin .vr-hero:not([hidden]) .vr-hero__line,
+html.vr-kin .vr-buy__name { opacity: 0; animation: vr-kh-safe 0s linear 2.6s forwards; }
+@keyframes vr-kh-safe { to { opacity: 1; } }
+.vr-kh { opacity: 0 !important; animation: none !important; }
+.vr-kh-run { opacity: 1 !important; animation: none !important; }
+.vr-kh-split { display: flow-root !important; }   /* keeps the mask's negative margins inside the heading: its box never moves */
+.vr-kl { display: block; overflow: hidden; padding-block: .22em; margin-top: -.44em; }
+.vr-kl:first-child { margin-top: -.22em; }
+.vr-kl:last-child { margin-bottom: -.22em; }
+.vr-kl__i { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .vr-kl__i {
+    animation: vr-kl-rise .9s var(--vr-ease-out) both;
+    animation-delay: calc(var(--vr-kh-d, 0ms) + var(--vr-kl, 0) * 80ms);
+  }
+}
+@keyframes vr-kl-rise {
+  from { transform: translate3d(0, calc(100% + .3em), 0); opacity: 0; }
+  55% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+/* 8. native scroll-driven motion (animation-timeline), where the browser supports it.
+      verite.js picks the same elements as before (below the fold only) and, when
+      CSS.supports("animation-timeline: view()"), tags them .vr-sda instead of starting the
+      IntersectionObserver / rAF fallback — so each element has exactly one animation.
+      Progress follows the scroll on the compositor; nothing runs under reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .vr-sda {
+      animation: vr-sda-rise var(--vr-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry var(--vr-rv-a, 2vh) entry var(--vr-rv-b, 22vh);   /* px per element, set by verite.js */
+    }
+    .vr-sda:focus-within, .vr-sda:focus-visible { animation: none; }   /* keyboard focus never lands on a half-faded block */
+  }
+}
+@keyframes vr-sda-rise { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
+
+/* hero depth on the root scroll timeline: same travel as the rAF fallback
+   (5.5% of the frame over the first ~46% of it), transform only */
+.vr-hero__fig { --vr-plx-run: calc(clamp(640px, 100vh - var(--vr-header-h), 1100px) * .458); }
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .vr-hero__fig.is-sda picture {
+      animation: vr-plx linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--vr-plx-run);
+    }
+    .vr-hero--onyx .vr-hero__fig.is-sda::after {
+      animation: vr-breathe 5s var(--vr-ease-io) 2.4s infinite alternate, vr-plx linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px var(--vr-plx-run);
+    }
+    .vr-hero--onyx.is-off .vr-hero__fig.is-sda::after { animation-play-state: paused, running; }
+  }
+}
+@keyframes vr-plx { from { transform: none; } to { transform: translate3d(0, 4.91%, 0); } }

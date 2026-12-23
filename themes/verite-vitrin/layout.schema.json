@@ -262,6 +262,79 @@
           ]
         },
         {
+          "id": "turn_frames",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة مع التمرير: رابط الإطارات (1200 بكسل)",
+            "en": "Bottle turn on scroll: frames URL (1200 px)"
+          },
+          "info": {
+            "ar": "قسم في الصفحة الرئيسية تدور فيه القارورة مع التمرير. يبقى مخفيًا ما دام هذا الحقل فارغًا. ضع {n} مكان رقم الإطار (00، 01، …)، مثال: https://…/onyx/1200/{n}.webp",
+            "en": "A home-page section where the bottle turns as the visitor scrolls. Hidden while this field is empty. Put {n} where the frame number goes (00, 01, …), e.g. https://…/onyx/1200/{n}.webp"
+          }
+        },
+        {
+          "id": "turn_frames_mobile",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة: رابط الإطارات الخفيفة للجوال (600 بكسل، اختياري)",
+            "en": "Bottle turn: light frames URL for mobile (600 px, optional)"
+          },
+          "info": {
+            "ar": "يُستخدم على الجوال ومع وضع توفير البيانات. إن تُرك فارغًا وكان الرابط الأول يحوي /1200/ استُبدل تلقائيًا بـ /600/.",
+            "en": "Used on phones and with Save-Data. If empty and the first URL contains /1200/, /600/ is used automatically."
+          }
+        },
+        {
+          "id": "turn_count",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة: عدد الإطارات",
+            "en": "Bottle turn: number of frames"
+          },
+          "info": {
+            "ar": "عدد الإطارات الموجودة فعلًا، من 00. تعمل الحركة بأي عدد من 2 فأكثر.",
+            "en": "The number of frames that exist, from 00. Works with any number from 2 up."
+          },
+          "default": "72"
+        },
+        {
+          "id": "turn_name",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة: اسم العطر",
+            "en": "Bottle turn: perfume name"
+          },
+          "info": {
+            "ar": "مثال: ONYX",
+            "en": "e.g. ONYX"
+          }
+        },
+        {
+          "id": "turn_line_ar",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة: سطر المزاج (عربي)",
+            "en": "Bottle turn: mood line (Arabic)"
+          },
+          "info": {
+            "ar": "مثال: يقظةٌ ليمونية",
+            "en": "e.g. يقظةٌ ليمونية"
+          }
+        },
+        {
+          "id": "turn_line_en",
+          "type": "text",
+          "label": {
+            "ar": "دوران القارورة: سطر المزاج (إنجليزي)",
+            "en": "Bottle turn: mood line (English)"
+          },
+          "info": {
+            "ar": "مثال: Lemon Awakening",
+            "en": "e.g. Lemon Awakening"
+          }
+        },
+        {
           "id": "collection_url",
           "type": "text",
           "label": {
