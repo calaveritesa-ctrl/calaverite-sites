@@ -6,6 +6,9 @@
  * 4. Campaign hero rotation per visit (theme setting) + video slots
  * 5. «السلة (n)» count in the header
  * 6. PDP: gallery dots/counter + mobile sticky buy bar
+ * 7. Motion (Sultan 23 Dec 2026): soft reveal on scroll, hero depth, ONYX light pause off-screen,
+ *    card → product View Transition naming, calm add-to-cart confirmation + «السلة (n)» tick.
+ *    Transform/opacity only; nothing runs under prefers-reduced-motion.
  */
 (function () {
   "use strict";
@@ -108,9 +111,14 @@
     /* 5. «السلة (n)»: mirror the base theme's cart badge into the header words */
     var badge = document.querySelector("[data-cart-badge]");
     var outs = document.querySelectorAll("[data-vr-cart-n]");
-    function sync() { var n = badge && !badge.hidden ? (parseInt(badge.textContent, 10) || 0) : 0; outs.forEach(function (o) { if (o.textContent !== String(n)) o.textContent = String(n); }); }
+    function setN(o, n, tick) {
+      if (o.textContent === String(n)) return;
+      o.textContent = String(n);
+      if (tick && !reduce) { o.classList.remove("is-tick"); void o.offsetWidth; o.classList.add("is-tick"); }
+    }
+    function sync() { var n = badge && !badge.hidden ? (parseInt(badge.textContent, 10) || 0) : 0; outs.forEach(function (o) { setN(o, n, true); }); }
     if (badge && "MutationObserver" in window) { new MutationObserver(sync).observe(badge, { childList: true, characterData: true, subtree: true, attributes: true }); }
-    try { if (window.zid && zid.cart && zid.cart.get) zid.cart.get().then(function (c) { var n = 0; ((c && c.products) || []).forEach(function (l) { n += Number(l.quantity) || 0; }); outs.forEach(function (o) { o.textContent = String(n); }); }).catch(function () {}); } catch (x) {}
+    try { if (window.zid && zid.cart && zid.cart.get) zid.cart.get().then(function (c) { var n = 0; ((c && c.products) || []).forEach(function (l) { n += Number(l.quantity) || 0; }); outs.forEach(function (o) { setN(o, n, false); }); }).catch(function () {}); } catch (x) {}
 
     /* WhatsApp tab after the first screen */
     var wa = document.querySelector(".vr-wa");
@@ -139,5 +147,107 @@
         if (b && !b.closest(".hidden")) b.click(); else actions.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
       });
     }
+
+    /* 7. Motion ---------------------------------------------------------- */
+    var hasIO = "IntersectionObserver" in window;
+
+    /* 7a. Soft reveal on scroll: only content that starts below the fold, once, staggered when several
+       arrive together. JS adds the hiding class itself, so nothing is hidden if this never runs. */
+    if (!reduce && hasIO) {
+      var sel = [".vr-coll .vr-head", ".vr-grid > .vr-card", ".vr-feature__fig", ".vr-feature__copy",
+        ".vr-guarantee > *", ".vr-closing > *", ".vr-others .vr-head", ".vr-page", ".vr-footer__top > *",
+        "main > [section-id]:not(.vr-coll):not(.vr-feature)"].join(",");
+      var vh = window.innerHeight || 800;
+      var below = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) {
+        return el.getClientRects().length && el.getBoundingClientRect().top > vh * 0.92;
+      });
+      below = below.filter(function (el) { return !below.some(function (p) { return p !== el && p.contains(el); }); });
+      var done = function (el) {
+        el.addEventListener("transitionend", function f(ev) {
+          if (ev.target !== el || ev.propertyName !== "transform") return;
+          el.removeEventListener("transitionend", f);
+          el.classList.remove("vr-rv", "is-in"); el.style.removeProperty("--vr-rv-d");
+        });
+      };
+      var rio = new IntersectionObserver(function (en) {
+        var k = 0;
+        en.filter(function (x) { return x.isIntersecting; })
+          .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 2 ? 1 : -1; })
+          .forEach(function (x) {
+            var el = x.target; rio.unobserve(el);
+            el.style.setProperty("--vr-rv-d", Math.min(k++, 5) * 80 + "ms");
+            done(el); el.classList.add("is-in");
+          });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      below.forEach(function (el) { el.classList.add("vr-rv"); rio.observe(el); });
+      window.addEventListener("beforeprint", function () { below.forEach(function (el) { el.classList.remove("vr-rv", "is-in"); }); });
+    }
+
+    /* 7b. Hero depth (wide screens, capable devices only) + the ONYX light rests when off screen */
+    var hero = document.querySelector(".vr-hero:not([hidden])");
+    var fig = hero && hero.querySelector(".vr-hero__fig");
+    if (hero && hasIO) {
+      var conn = navigator.connection || {};
+      var lowPower = conn.saveData || (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+      var plx = !reduce && !lowPower && fig && fig.querySelector("picture") && window.matchMedia("(min-width: 1024px)").matches;
+      var onScreen = true, ticking = false, fh = 0;
+      var paint = function () {
+        ticking = false;
+        var y = Math.max(0, Math.min(window.scrollY * 0.12, fh * 0.055));
+        fig.style.setProperty("--vr-plx", y.toFixed(1) + "px");
+      };
+      var onScroll = function () { if (onScreen && !ticking) { ticking = true; requestAnimationFrame(paint); } };
+      if (plx) {
+        fh = fig.offsetHeight;
+        fig.classList.add("is-plx");
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () { fh = fig.offsetHeight; onScroll(); }, { passive: true });
+        paint();
+      }
+      new IntersectionObserver(function (en) {
+        onScreen = en[0].isIntersecting;
+        hero.classList.toggle("is-off", !onScreen);
+        if (plx) fig.style.willChange = onScreen ? "transform" : "auto";
+      }).observe(hero);
+    }
+
+    /* 7c. Page transition: name the clicked card's bottle so it carries into its product page
+       (cross-document View Transitions). The arriving page names its own image in the head script. */
+    var lastCard = null;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.vr-card");
+      lastCard = (a && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) ? a : null;
+    });
+    var named = [];
+    var clearNames = function () { named.forEach(function (el) { el.style.viewTransitionName = ""; }); named = []; };
+    window.addEventListener("pageswap", function (e) {
+      if (!e.viewTransition) return;
+      var to = "", el = null;
+      try { to = (e.activation && e.activation.entry && e.activation.entry.url || "").split("#")[0]; } catch (x) {}
+      if (lastCard) { if (to && lastCard.href.split("#")[0] === to) el = lastCard.querySelector(".vr-card__tile img"); }
+      else el = document.querySelector(".vr-gal__slide:first-child img");
+      lastCard = null;
+      if (!el) return;
+      el.style.viewTransitionName = "vr-bottle"; named.push(el);
+      e.viewTransition.finished.then(clearNames, clearNames);
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) clearNames(); });
+
+    /* 7d. Add to cart: a calm ✓ «أُضيفت» for the theme's 1.5 s success window */
+    window.addEventListener("cart:updated", function (e) {
+      var d = (e && e.detail) || {};
+      if (!d.formId || d.action !== "add") return;
+      var b = document.querySelector('[data-add-to-cart-form="' + String(d.formId).replace(/"/g, "") + '"]');
+      if (!b) return;
+      var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), pl = document.createElementNS(NS, "polyline");
+      svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("aria-hidden", "true");
+      pl.setAttribute("points", "20 6 9 17 4 12"); svg.appendChild(pl);
+      var t = document.createElement("span"); t.textContent = b.getAttribute("data-success-text") || "";
+      b.replaceChildren(svg, t);
+      b.classList.add("is-added");
+      clearTimeout(b._vrAdded);
+      b._vrAdded = setTimeout(function () { b.classList.remove("is-added"); }, 1520);
+    });
   });
 })();

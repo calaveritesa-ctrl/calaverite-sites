@@ -68,6 +68,16 @@
       (function(){try{var o=location.origin,p=location.pathname.replace(/^\/(ar|en)(-[a-z]{2})?(?=\/|$)/i,"")||"/";
       [["ar",o+p],["en",o+"/en"+(p==="/"?"":p)],["x-default",o+p]].forEach(function(e){if(document.querySelector('link[hreflang="'+e[0]+'"]'))return;var l=document.createElement("link");l.rel="alternate";l.hreflang=e[0];l.href=e[1];document.head.appendChild(l)})}catch(e){}})();
       document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");
+      /* Motion: cross-document View Transitions where supported (the bottle image morphs from a card into its page);
+         elsewhere a short fade-in. Both off under reduced motion. Runs in the head so pagereveal is caught before first paint. */
+      (function(){try{var d=document.documentElement,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(rm)return;if(!("CSSViewTransitionRule" in window)){d.classList.add("vr-novt");return;}
+      addEventListener("pagereveal",function(e){var vt=e.viewTransition;if(!vt)return;var el=null,from="";
+      try{from=navigation.activation&&navigation.activation.from&&navigation.activation.from.url||"";}catch(x){}
+      el=document.querySelector(".vr-gal__slide:first-child img");
+      if(!el&&from){var u=from.split("#")[0];document.querySelectorAll("a.vr-card").forEach(function(a){if(!el&&a.href.split("#")[0]===u)el=a.querySelector(".vr-card__tile img");});}
+      if(el)el.style.viewTransitionName="vr-bottle";
+      var clr=function(){if(el)el.style.viewTransitionName="";};vt.finished.then(clr,clr);});}catch(e){}})();
     </script>
   </head>
   <body

@@ -22,7 +22,7 @@
       {% if loop.first or rotate %}
       {% set big = image_url(s.image, w=1600, q=84, f='auto') %}
       {% set small = image_url(s.image_mobile or s.image, w=900, q=84, f='auto') %}
-      <section class="vr-hero" data-vr-hero-slide {% if not loop.first %}hidden{% endif %} aria-labelledby="vr-hero-{{ loop.index }}">
+      <section class="vr-hero{{ ' vr-hero--onyx' if (s.name or '') | trim | upper == 'ONYX' }}" data-vr-hero-slide {% if not loop.first %}hidden{% endif %} aria-labelledby="vr-hero-{{ loop.index }}">
         <figure class="vr-hero__fig">
           {% if s.video_webm or s.video_mp4 %}
             {% with v_webm=s.video_webm, v_mp4=s.video_mp4, v_poster=big, v_label=((s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or ''))), v_eager=loop.first %}{% include 'components/verite/video.jinja' %}{% endwith %}
@@ -45,7 +45,7 @@
   {% else %}
     {# Fallback until campaign images are set in the Theme Editor: the ONYX campaign shipped with the theme.
        The line is ONYX's mood line from its Zid short description. #}
-    <section class="vr-hero" aria-labelledby="vr-hero-1">
+    <section class="vr-hero vr-hero--onyx" aria-labelledby="vr-hero-1">
       <figure class="vr-hero__fig">
         <picture>
           <source media="(min-width:1024px)" srcset="{{ 'media/onyx-campaign-1600.webp' | asset_url }}" />

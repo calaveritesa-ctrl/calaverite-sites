@@ -93,7 +93,7 @@
 
         <div data-product-actions style="display:grid;gap:10px">
           <div class="{{ 'hidden' if not can_buy }}" data-in-stock>
-            <button type="button" class="vr-btn" data-add-to-cart-form="product-form" data-success-text="{{ 'أُضيف إلى السلة' if is_ar else 'Added to cart' }}">
+            <button type="button" class="vr-btn" data-add-to-cart-form="product-form" data-success-text="{{ 'أُضيفت' if is_ar else 'Added' }}">
               {% if product.preorder_campaign %}{{ _("Preorder now") }}{% else %}{{ 'أضف إلى السلة' if is_ar else 'Add to cart' }}{% endif %}
             </button>
             <span id="product-view-add-to-cart"></span>

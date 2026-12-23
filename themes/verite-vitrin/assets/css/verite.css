@@ -3,7 +3,11 @@
    Approved by Sultan 23 Dec 2026 («كمل»).
    Off-white page, campaign light in full-bleed images, products on light
    stone, one strong colour: the black «أضف إلى السلة».
-   One motion only: the campaign image settles (reduced motion respected).
+   Motion (approved by Sultan 23 Dec 2026): quiet and slow — the campaign
+   image settles, sections rise softly into view, the hero has a little depth,
+   the ONYX light breathes, cards catch a sheen, the bottle carries into its
+   page, and «أضف إلى السلة» confirms calmly. Transform and opacity only;
+   all of it is off under prefers-reduced-motion. See the MOTION block below.
    ===================================================================== */
 
 :root {
@@ -122,7 +126,7 @@ body.vr :focus-visible { outline: 1px solid var(--vr-ink); outline-offset: 3px; 
 .vr-hero__copy .vr-link { margin-top: 8px; align-self: flex-start; }
 .vr-hero[hidden] { display: none; }
 @media (min-width: 1024px) {
-  .vr-hero { grid-template-columns: 1fr 1fr; height: calc(100vh - var(--vr-header-h)); min-height: 640px; max-height: 1100px; }
+  .vr-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: calc(100vh - var(--vr-header-h)); min-height: 640px; max-height: 1100px; }
   .vr-hero__fig { height: auto; }
   .vr-hero__fig img { object-position: 50% 55%; }
   .vr-hero__copy { justify-content: center; padding: 0 9vw; gap: 16px; }
@@ -148,7 +152,6 @@ body.vr :focus-visible { outline: 1px solid var(--vr-ink); outline-offset: 3px; 
 .vr-card { position: relative; display: block; }
 .vr-card__tile { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--vr-stone); overflow: hidden; }
 .vr-card__tile img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .9s var(--vr-ease); }
-.vr-card:hover .vr-card__tile img { transform: scale(1.02); }
 .vr-card__n { display: block; margin-top: 12px; font-size: 19px; letter-spacing: .06em; line-height: 1.3; }
 .vr-card__f { display: block; font-size: 12.5px; color: var(--vr-mute); line-height: 1.5; }
 .vr-card__p { display: block; font-size: 12.5px; color: var(--vr-mute); margin-top: 2px; }
@@ -333,7 +336,7 @@ body.vr .btn-outlined { border-color: var(--vr-ink); }
 body.vr .form-input, body.vr input[type="text"], body.vr input[type="email"], body.vr input[type="tel"] { border-radius: 0; }
 body.vr .badge { border-radius: 0; }
 
-/* the one motion is the hero settle; everything else is still */
+/* reduced motion: every animation, transition and view transition off — instant states only */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -373,3 +376,99 @@ body.vr .badge { border-radius: 0; }
 }
 .vr-vid__toggle:hover { background: var(--vr-paper); }
 .vr-gal__slide .vr-vid video { background: var(--vr-stone); }
+
+/* =====================================================================
+   MOTION — calm, slow, expensive. Transform + opacity only, zero layout shift.
+   Everything below is gated on (prefers-reduced-motion: no-preference) or
+   switched on by verite.js only when motion is allowed; the reduce rule
+   above also stops every animation and transition.
+   ===================================================================== */
+:root {
+  --vr-ease-out: cubic-bezier(0.16, 1, 0.3, 1);    /* entrances: long, soft landing */
+  --vr-ease-io: cubic-bezier(0.45, 0, 0.25, 1);    /* movement within the page */
+  --vr-ease-in: cubic-bezier(0.4, 0, 1, 1);        /* exits */
+}
+
+/* 1. soft reveal on scroll — classes are added by JS only, and only to content
+      below the fold: without JS (or under reduced motion) nothing is ever hidden. */
+.vr-rv { opacity: 0; transform: translate3d(0, 14px, 0); }
+.vr-rv.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .9s var(--vr-ease-out), transform 1.1s var(--vr-ease-out);
+  transition-delay: var(--vr-rv-d, 0ms);
+}
+
+/* 2. hero depth — on wide screens the picture is drawn 12% taller than its frame so a
+      gentle parallax (verite.js, transform only) never shows an edge. Static under reduced motion. */
+.vr-hero__fig { position: relative; }
+@media (min-width: 1024px) {
+  .vr-hero__fig picture { display: block; position: absolute; inset-inline: 0; top: -6%; height: 112%; }
+  .vr-hero__fig.is-plx picture, .vr-hero__fig.is-plx::after { transform: translate3d(0, var(--vr-plx, 0px), 0); }
+}
+
+/* 3. ONYX: the shaft of light breathes — an overlay only, the photograph is never altered.
+      A soft ivory column over the beam and a pool on the ledge, opacity 0 → .5 over a 10 s cycle. */
+.vr-hero--onyx .vr-hero__fig::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 9% 44% at 50% 18%, rgba(255, 246, 222, .55), rgba(255, 246, 222, 0) 70%),
+    radial-gradient(ellipse 30% 7% at 50% 71%, rgba(255, 244, 214, .45), rgba(255, 244, 214, 0) 72%);
+  mix-blend-mode: soft-light;
+}
+@media (min-width: 1024px) { .vr-hero--onyx .vr-hero__fig::after { inset: -6% 0 auto; height: 112%; } }  /* same box as the picture */
+@media (prefers-reduced-motion: no-preference) {
+  .vr-hero--onyx .vr-hero__fig::after { animation: vr-breathe 10s var(--vr-ease-io) 2.4s infinite alternate; }
+  .vr-hero--onyx.is-off .vr-hero__fig::after { animation-play-state: paused; }
+}
+@keyframes vr-breathe { from { opacity: 0; } to { opacity: .5; } }
+
+/* 4. product cards — pointer devices only: the bottle leans in (≤1.03) and a soft sheen
+      crosses the stone once, in the reading direction. No hover effects on touch. */
+.vr-card__tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, 0) 58%);
+  transform: translate3d(-100%, 0, 0);
+}
+[dir="rtl"] .vr-card__tile::after { transform: translate3d(100%, 0, 0) scaleX(-1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .vr-card:hover .vr-card__tile img, .vr-card:focus-visible .vr-card__tile img { transform: scale(1.03); }
+  .vr-card__tile img { transition: transform 1.2s var(--vr-ease-out); }
+  .vr-card:hover .vr-card__tile::after, .vr-card:focus-visible .vr-card__tile::after {
+    opacity: 1; transform: translate3d(100%, 0, 0);
+    transition: transform 1.1s var(--vr-ease-io), opacity .25s linear;
+  }
+  [dir="rtl"] .vr-card:hover .vr-card__tile::after, [dir="rtl"] .vr-card:focus-visible .vr-card__tile::after { transform: translate3d(-100%, 0, 0) scaleX(-1); }
+}
+
+/* 5. page transition — the bottle image carries from its card into its product page
+      (cross-document View Transitions; names are set by JS for that one image only).
+      The header stays still; everything else cross-fades. Elsewhere: a short fade-in. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .vr-hdr { view-transition-name: vr-hdr; }
+  ::view-transition-old(root) { animation: .22s var(--vr-ease-in) both vr-vt-out; }
+  ::view-transition-new(root) { animation: .38s var(--vr-ease-out) .06s both vr-vt-in; }
+  ::view-transition-group(vr-hdr) { animation-duration: 0s; }
+  ::view-transition-group(vr-bottle) { animation-duration: .55s; animation-timing-function: var(--vr-ease-io); background: var(--vr-stone); overflow: clip; }
+  ::view-transition-old(vr-bottle), ::view-transition-new(vr-bottle) {
+    height: 100%; width: 100%; object-fit: contain; mix-blend-mode: multiply;
+    animation-duration: .55s; animation-timing-function: var(--vr-ease-io);
+  }
+  html.vr-novt body.vr > main { animation: vr-vt-in .32s var(--vr-ease-out) both; }
+}
+@keyframes vr-vt-out { to { opacity: 0; } }
+@keyframes vr-vt-in { from { opacity: 0; } }
+
+/* 6. add to cart — the button settles into a calm ✓ «أُضيفت» for ~1.5 s (ink stays ink while it
+      is briefly disabled), and the «السلة (n)» number ticks softly when it changes. */
+.vr-btn.is-added, .vr-btn.is-added[disabled] { background: var(--vr-ink); color: var(--vr-paper) !important; cursor: default; }
+.vr-btn.is-added { gap: 10px; }
+.vr-btn.is-added svg { width: 16px; height: 16px; stroke-width: 1.5; }
+[data-vr-cart-n] { display: inline-block; min-width: 1ch; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .vr-btn.is-added > * { animation: vr-added .42s var(--vr-ease-out) both; }
+  .vr-btn.is-added > svg { animation-delay: .06s; }
+  [data-vr-cart-n].is-tick { animation: vr-tick .6s var(--vr-ease-out) both; }
+}
+@keyframes vr-added { from { opacity: 0; transform: translate3d(0, 3px, 0); } }
+@keyframes vr-tick { 0% { opacity: .25; transform: translate3d(0, -4px, 0); } 100% { opacity: 1; transform: none; } }

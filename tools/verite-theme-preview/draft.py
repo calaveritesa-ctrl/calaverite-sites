@@ -79,6 +79,16 @@ NOTE_JS = """<script>
     var s = !c && e.target.closest && e.target.closest('[data-vr-soon],[data-vr-lang],[data-auth-guest]');
     if(!c && !s) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    // Preview the live add-to-cart feel (the theme's 1.5 s success state, its cart:updated event, the badge the header mirrors).
+    var add = c && (c.matches('[data-add-to-cart-form]') ? c : (c.closest('.vr-sticky') ? document.querySelector('[data-add-to-cart-form]') : null));
+    if(add && !add.disabled){
+      var orig = add.innerHTML, badge = document.querySelector('[data-cart-badge]');
+      add.disabled = true; add.textContent = add.getAttribute('data-success-text') || '';
+      window.dispatchEvent(new CustomEvent('cart:updated', {detail:{formId:add.getAttribute('data-add-to-cart-form'), action:'add'}}));
+      if(badge){ badge.textContent = String((parseInt(badge.textContent,10)||0)+1); badge.hidden = false; }
+      setTimeout(function(){ add.innerHTML = orig; add.disabled = false; }, 1500);
+      if(add !== c) return;
+    }
     show(c||s, c?CART:SOON);
   }, true);
 })();
