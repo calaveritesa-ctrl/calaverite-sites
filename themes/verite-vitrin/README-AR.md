@@ -81,7 +81,7 @@
 | روابط hreflang | `layout.jinja` |
 | سطر البيانات النظامية وشارة التوثيق ورابط التذييل | `footer.jinja` |
 | شريط الموافقة (`vr_consent_v1`) | `components/verite/consent.jinja` و`verite.js`، بنفس المفتاح |
-| نموذج الإرجاع (verite-returns وTurnstile) | `assets/js/verite-returns.js` |
+| زر طلب الإرجاع عبر واتساب (بدل النموذج) | `assets/js/verite-returns.js` |
 | صفحة 404 المخصصة | `templates/404_not_found.jinja` |
 | إخفاء المنتج نفسه من «قد يعجبك» والعناوين المكررة | لم يعد لازمًا |
 
