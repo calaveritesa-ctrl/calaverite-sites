@@ -112,11 +112,11 @@ def contact():
 </div></section>'''
     page(SITE,'contact.html',t('Contact — Calaverite Holding','تواصل — كالافيريت القابضة'),t('Contact Calaverite Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
 
-# صفحة «انضم إلينا» (hr-20261206-careers، طلب سلطان 6 ديسمبر 2026) — مسودة «قاعدة خبراء كالافيريت» 23/12/2026 (غير منشورة).
+# صفحة «انضم إلينا» (hr-20261206-careers) — مسودة «شبكة خبراء كالافيريت» 23/12/2026، المراجعة 2 بعد ملاحظة سلطان (غير منشورة).
 # CAREERS_FORM_URL: نموذج Zoho العام للسير (يبقى مسارًا ثانويًا للوظائف المستقبلية).
 CAREERS_FORM_URL="https://forms.zohopublic.com/sultancalav1/form/CalaveriteCareers/formperma/Q8DjNK3qWNZzOEWOeGilPZRqY6NjLZz4kw3WkyUyXlg"
 HR_MAIL='hr@calaverite.sa'
-# قاعدة الخبراء: يُرسل النموذج إلى Worker «calaverite-experts» (نمط verite-returns). فارغ = مسودة، الإرسال معطّل.
+# شبكة الخبراء: يُرسل النموذج إلى Worker «calaverite-experts» (نمط verite-returns). فارغ = مسودة، الإرسال معطّل.
 EXPERTS_ENDPOINT=''          # مثال بعد النشر: https://experts.calaverite.sa/submit
 TURNSTILE_SITEKEY=''         # مفتاح الموقع العام من Cloudflare Turnstile
 EXPERTS_MAIL='experts@calaverite.sa'
@@ -168,6 +168,7 @@ CAREERS_CSS='''<style>
 .xpf .status{font-size:15px;border-radius:4px;padding:14px 16px;margin:0}
 .xpf .status.ok{background:var(--soft);color:var(--ink)}.xpf .status.bad{background:#fdecea;color:#8c1d18}
 .xpf .draft{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.xp-steps{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid #000}.xp-steps li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2);font-size:17px}.xp-steps li span{font-size:13px;color:var(--muted);min-width:22px;padding-top:4px;font-feature-settings:"tnum"}
 .xp-data{max-width:860px}.xp-data p{color:var(--ink2)}.xp-data b{color:var(--ink)}
 @media (max-width:1000px){.xp-terms{grid-template-columns:1fr;gap:var(--s3)}.xp-areas{grid-template-columns:1fr}}
 @media (max-width:640px){.xpf{padding:var(--s3) 16px}.xpf .row2{grid-template-columns:1fr}}
@@ -175,7 +176,7 @@ CAREERS_CSS='''<style>
 def careers():
     mail=f'<!--email_off--><a href="mailto:{EXPERTS_MAIL}" dir="ltr" style="text-decoration:none">{EXPERTS_MAIL}</a><!--/email_off-->'
     areas=expert_areas()
-    alist="".join((f'<li class="pri"><span>{i:02d}</span><b>{n}</b><em>{t("Current priority","أولوية حالية")}</em></li>' if k=='waqf' else f'<li><span>{i:02d}</span>{n}</li>') for i,(k,n) in enumerate(areas,1))
+    alist="".join((f'<li class="pri"><span>{i:02d}</span><b>{n}</b><em>{t("Priority","أولوية")}</em></li>' if k=='waqf' else f'<li><span>{i:02d}</span>{n}</li>') for i,(k,n) in enumerate(areas,1))
     chips="".join(f'<label class="chip"><input type="checkbox" name="areas" value="{k}"><span>{n}</span></label>' for k,n in areas)
     eng=[('project',t("Per project","بالمشروع")),('parttime',t("Part-time","دوام جزئي")),('advisory',t("Advisory / review","استشاري أو مراجع"))]
     engchips="".join(f'<label class="chip"><input type="checkbox" name="engagement" value="{k}"><span>{n}</span></label>' for k,n in eng)
@@ -183,14 +184,14 @@ def careers():
     yopts="".join(f'<option value="{v}">{n}</option>' for v,n in yrs)
     live=bool(EXPERTS_ENDPOINT)
     ts=f'<div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-language="{core.L}"></div>' if live and TURNSTILE_SITEKEY else ''
-    consent=t(f"I agree that Calaverite Holding Company processes my data and CV only to assess me for its projects and bids, keeps them for {RETENTION_MONTHS} months from submission, and that I may withdraw this consent or ask for deletion at any time by writing to ",
-              f"أوافق على أن تعالج شركة كالافيريت القابضة بياناتي وسيرتي لغرض واحد هو تقييمي لمشاريعها ومنافساتها، وأن تحتفظ بها {RETENTION_MONTHS} شهرًا من تاريخ الإرسال، ويحق لي سحب هذه الموافقة أو طلب الحذف في أي وقت عبر ")
+    consent=t(f"I agree that Calaverite Holding Company may process my details and CV only to assess me for its projects, and keep them for {RETENTION_MONTHS} months. I may withdraw this consent or request deletion at any time via ",
+              f"أوافق على أن تعالج شركة كالافيريت القابضة بياناتي وسيرتي لتقييمي لمشاريعها فقط، وأن تحتفظ بها {RETENTION_MONTHS} شهرًا، ولي سحب موافقتي أو طلب حذفها في أي وقت عبر ")
     form=f'''<form class="xpf" id="xpf" novalidate data-endpoint="{EXPERTS_ENDPOINT}" aria-describedby="xpf-note">
 <div class="row2"><div><label for="xp-name">{t("Full name","الاسم الكامل")}</label><input id="xp-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
 <div><label for="xp-city">{t("City","المدينة")}</label><input id="xp-city" name="city" type="text" autocomplete="address-level2" required maxlength="60"></div></div>
 <div class="row2"><div><label for="xp-email">{t("Email","البريد الإلكتروني")}</label><input id="xp-email" name="email" type="email" dir="ltr" autocomplete="email" required maxlength="160"></div>
 <div><label for="xp-phone">{t("Mobile","الجوال")}</label><input id="xp-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" required maxlength="20"></div></div>
-<fieldset><legend>{t("Areas of expertise","مجالات الخبرة")} <span class="xo">{t("(choose up to three)","(اختر حتى ثلاثة)")}</span></legend><div class="chipset" data-max="3">{chips}</div></fieldset>
+<fieldset><legend>{t("Areas of expertise","مجالات الخبرة")} <span class="xo">{t("(choose up to three)","(اختر حتى ثلاثة)")}</span></legend><div class="chipset" data-max="3" role="group">{chips}</div></fieldset>
 <div class="row2"><div><label for="xp-years">{t("Years of experience in this field","سنوات الخبرة في المجال")}</label><select id="xp-years" name="years" required>{yopts}</select></div>
 <div><label for="xp-li">{t("LinkedIn profile","حساب لينكدإن")} <span class="xo">{t("(optional)","(اختياري)")}</span></label><input id="xp-li" name="linkedin" type="url" dir="ltr" placeholder="https://www.linkedin.com/in/…" maxlength="200"></div></div>
 <fieldset><legend>{t("How would you like to work with us?","كيف تفضّل العمل معنا؟")}</legend><div class="chipset">{engchips}</div></fieldset>
@@ -198,15 +199,15 @@ def careers():
 <div><label for="xp-cv">{t("CV (PDF, up to 5 MB)","السيرة الذاتية (PDF، حتى 5 ميجابايت)")}</label><div class="file"><input id="xp-cv" name="cv" type="file" accept="application/pdf,.pdf" required></div><p class="hint">{t("Please do not include your national ID or iqama number.","نرجو ألا تتضمن السيرة رقم الهوية أو الإقامة.")}</p></div>
 <div><label for="xp-note">{t("A line on your most relevant project","سطر عن أقرب مشروع نفّذته لمجالك")} <span class="xo">{t("(optional)","(اختياري)")}</span></label><textarea id="xp-note" name="note" maxlength="500"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="xp-web">Website</label><input id="xp-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<div><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}<bdi dir="ltr">{EXPERTS_MAIL}</bdi>. {t("I have read the data notice on this page.","وقد اطلعت على إشعار البيانات في هذه الصفحة.")}</span></label></div>
-{ts}<button class="btn btn--ac" type="submit"{"" if live else " aria-disabled=\"true\""}>{t("Join the expert pool","انضم إلى قاعدة الخبراء")}</button>
+<div><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}<bdi dir="ltr">{EXPERTS_MAIL}</bdi>{t(", ","، ")}{t("as set out in the data notice below.","كما في إشعار البيانات أدناه.")}</span></label></div>
+{ts}<button class="btn btn--ac" type="submit"{"" if live else " aria-disabled=\"true\""}>{t("Join the network","انضم إلى الشبكة")}</button>
 <p class="status" role="status" aria-live="polite" hidden></p>
 {"" if live else f'<p class="draft" id="xpf-note">{t("Draft preview — submission is not connected yet.","معاينة مسودة — الإرسال غير مفعّل بعد.")}</p>'}
 </form>'''
     js='''<script>(function(){var f=document.getElementById('xpf');if(!f)return;var AR=document.documentElement.lang==='ar';
-var M={req:AR?'هذا الحقل مطلوب.':'This field is required.',mail:AR?'أدخل بريدًا صحيحًا.':'Enter a valid email.',tel:AR?'أدخل رقم جوال صحيحًا.':'Enter a valid mobile number.',area:AR?'اختر مجالًا واحدًا على الأقل.':'Choose at least one area.',eng:AR?'اختر طريقة واحدة على الأقل.':'Choose at least one option.',pdf:AR?'ارفع ملف PDF لا يتجاوز 5 ميجابايت.':'Upload a PDF up to 5 MB.',ok:AR?'وصلنا طلبك. سنراجع سيرتك ونتواصل معك حين يتوافق تخصصك مع مشروع قائم.':'Received. We will review your CV and contact you when your expertise matches a live project.',bad:AR?'تعذّر الإرسال. حاول مرة أخرى أو راسلنا على experts@calaverite.sa':'Could not send. Try again or email experts@calaverite.sa',draft:AR?'هذه مسودة؛ الإرسال غير مفعّل بعد.':'Draft: submission is not connected yet.'};
+var M={req:AR?'هذا الحقل مطلوب.':'This field is required.',mail:AR?'أدخل بريدًا صحيحًا.':'Enter a valid email.',tel:AR?'أدخل رقم جوال صحيحًا.':'Enter a valid mobile number.',area:AR?'اختر مجالًا واحدًا على الأقل.':'Choose at least one area.',eng:AR?'اختر طريقة واحدة على الأقل.':'Choose at least one option.',pdf:AR?'ارفع ملف PDF لا يتجاوز 5 ميجابايت.':'Upload a PDF up to 5 MB.',ok:AR?'شكرًا لك، وصلتنا خبرتك. نتواصل معك حين يحتاج أحد مشاريعنا إلى تخصصك.':'Thank you. We have your details and will be in touch when one of our projects needs your expertise.',bad:AR?'تعذّر الإرسال. حاول مرة أخرى أو راسلنا على experts@calaverite.sa':'Could not send. Try again or email experts@calaverite.sa',draft:AR?'هذه مسودة؛ الإرسال غير مفعّل بعد.':'Draft: submission is not connected yet.'};
 var set=f.querySelector('[data-max]');set.addEventListener('change',function(e){var c=set.querySelectorAll('input:checked');if(c.length>3)e.target.checked=false;});
-function mark(el,msg){var w=el.closest('fieldset')||(el.closest('.file')?el.closest('.file').parentNode:el.closest('div'));var p=w.querySelector('.err');if(msg){if(!p){p=document.createElement('p');p.className='err';w.appendChild(p);}p.textContent=msg;el.setAttribute('aria-invalid','true');}else{if(p)p.remove();el.removeAttribute('aria-invalid');}return !msg;}
+function mark(el,msg){var w=el.closest('fieldset')||(el.closest('.file')?el.closest('.file').parentNode:el.closest('div'));var p=w.querySelector('.err');if(msg){if(!p){p=document.createElement('p');p.className='err';p.id='e-'+(el.name||el.id);el.setAttribute('aria-describedby',p.id);w.appendChild(p);}p.textContent=msg;el.setAttribute('aria-invalid','true');}else{if(p)p.remove();el.removeAttribute('aria-invalid');}return !msg;}
 function check(){var ok=true,first=null;function g(el,m){if(!mark(el,m)){ok=false;first=first||el;}}
 ['name','city','years'].forEach(function(n){var el=f.elements[n];g(el,el.value.trim()?'':M.req);});
 var em=f.elements.email;g(em,/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em.value.trim())?'':M.mail);
@@ -220,32 +221,32 @@ var url=f.dataset.endpoint;if(!url){st.className='status bad';st.textContent=M.d
 var b=f.querySelector('button[type=submit]');b.disabled=true;var fd=new FormData(f);fd.append('lang',AR?'ar':'en');
 fetch(url,{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){if(j&&j.ok){f.reset();st.className='status ok';st.textContent=M.ok+(j.ref?' ('+j.ref+')':'');}else{st.className='status bad';st.textContent=M.bad;}st.hidden=false;b.disabled=false;}).catch(function(){st.className='status bad';st.textContent=M.bad;st.hidden=false;b.disabled=false;});});})();</script>'''
     tsjs='<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if live and TURNSTILE_SITEKEY else ''
-    terms=[(t("A pool, not a vacancy","قاعدة خبراء، لا وظيفة شاغرة"),t("We are not offering a salary or a position now. We keep your CV to call on your expertise when a project needs it.","لا نعرض الآن راتبًا ولا وظيفة. نحتفظ بسيرتك لنستعين بخبرتك حين يحتاجها مشروع.")),
-           (t("Contracted on award","التعاقد عند الترسية"),t("When a bid needs your profile, we ask your consent first. If the project is awarded, we sign a project engagement with agreed scope and fees.","إذا احتاج عرض إلى تخصصك نطلب موافقتك أولًا، وإذا رُسّي المشروع نوقّع معك عقد مهمة بنطاق وأتعاب متفق عليها.")),
-           (t("Your data, your choice","بياناتك بقرارك"),t(f"Used only to assess you for our projects, kept {RETENTION_MONTHS} months, and deleted on request at any time.",f"تُستخدم لتقييمك لمشاريعنا فقط، وتُحفظ {RETENTION_MONTHS} شهرًا، وتُحذف بطلبك في أي وقت."))]
-    tblock="".join(f'<div><span class="n">0{i}</span><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(terms,1))
+    offer=[(t("Work that matters","مشاريع ذات أثر"),t("Studies, strategies and transformation programmes for government, non-profit and waqf entities, and for owners in real estate and construction.","دراسات واستراتيجيات وبرامج تحوّل لجهات حكومية وغير ربحية ووقفية، ولملاك المشاريع في العقار والمقاولات.")),
+           (t("A defined role","دور محدد"),t("You join the project team with a clear scope, deliverables and timeline, in a team led by Calaverite.","تنضم إلى فريق المشروع بنطاق ومخرجات وجدول واضحة، ضمن فريق تقوده كالافيريت.")),
+           (t("Flexibility that fits","مرونة تناسبك"),t("Per project, part-time, or as an adviser and reviewer — matched to your expertise and time.","بالمشروع، أو بدوام جزئي، أو مستشارًا ومراجعًا، بما يناسب خبرتك ووقتك."))]
+    oblock="".join(f'<div><span class="n">0{i}</span><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(offer,1))
+    steps=[(t("Share your expertise","سجّل خبرتك")),(t("We match it to our projects","نطابقها مع مشاريعنا")),(t("We contact you when a project needs you, and ask your consent before naming you in any proposal","نتواصل معك عند حاجة مشروع لخبرتك، ونأخذ موافقتك قبل إدراج اسمك في أي عرض")),(t("We contract for the project once it is awarded, with agreed scope and fees","يكون التعاقد على المشروع عند ترسيته، بنطاق وأتعاب متفق عليها"))]
+    slist="".join(f'<li><span>0{i}</span>{x}</li>' for i,x in enumerate(steps,1))
     body=f'''<section class="hero xp-hero"><div class="wrap">{core.crumbs([(core.clean('index.html'),t('Home','الرئيسية')),(None,t('Join us','انضم إلينا'))])}
-<p class="kicker">{t("Calaverite Expert Pool","قاعدة خبراء كالافيريت")}</p>
-<h1 class="lm">{t("Bring your expertise to our projects.","خبرتك في مشاريعنا القادمة.")}</h1>
-<p class="lead">{t("We are building a pool of specialists and independent experts in consulting, the non-profit sector, real estate and contracting, whom we engage project by project, on award.","نبني قاعدة من المختصين والخبراء المستقلين في الاستشارات والقطاع غير الربحي والعقار والمقاولات، نتعاقد معهم مشروعًا بمشروع عند الترسية.")}</p>
-<div class="ctas"><a class="btn btn--ac" href="#apply">{t("Join the expert pool","انضم إلى قاعدة الخبراء")}</a><a class="tlink" style="color:#000" href="#data">{t("How we handle your data","كيف نتعامل مع بياناتك")}</a></div></div></section>
-<section class="blk" style="padding-top:0"><div class="wrap"><div class="xp-terms">{tblock}</div></div></section>
-<section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Areas we draw on","المجالات التي نستعين بها")}</h2><p>{t("Current priority: awqaf and waqf asset specialists, especially with experience in the Makkah region.","الأولوية الحالية: مختصو الأوقاف والأصول الوقفية، ويُفضّل من له خبرة في منطقة مكة المكرمة.")}</p></div><ul class="xp-areas">{alist}</ul></div></section>
-<section class="blk" id="apply"><div class="wrap split57" style="align-items:start"><div><h2>{t("Join the pool","انضم إلى القاعدة")}</h2><p class="sub">{t("Two minutes and one PDF. We read every CV and tag it by expertise.","دقيقتان وملف PDF واحد. نقرأ كل سيرة ونصنّفها حسب التخصص.")}</p>
-<ul class="need"><li>{t("Your CV is reviewed and tagged by expertise.","تُراجع سيرتك وتُصنّف حسب تخصصك.")}</li><li>{t("When a bid needs you, we contact you for consent before naming you.","حين يحتاجك عرض نتواصل معك لأخذ موافقتك قبل ذكر اسمك.")}</li><li>{t("On award, we sign a project engagement with you.","عند الترسية نوقّع معك عقد مهمة.")}</li></ul>
-<p class="fine">{t("Submitting does not create a job offer or a commitment to engage.","الإرسال لا يُعد عرض عمل ولا التزامًا بالتعاقد.")}</p>
-<p class="fine">{t("Looking for a permanent role? ","تبحث عن وظيفة دائمة؟ ")}<a href="{CAREERS_FORM_URL}" target="_blank" rel="noopener">{t("Use the general CV form","استخدم نموذج السيرة العام")} ↗</a></p></div>
+<p class="kicker">{t("Calaverite Expert Network","شبكة خبراء كالافيريت")}</p>
+<h1 class="lm">{t("Join Calaverite.","انضم إلى كالافيريت.")}</h1>
+<p class="lead">{t("Bring your expertise to the national projects Calaverite bids for and leads — in government, the non-profit and waqf sector, real estate and consulting.","شارك بخبرتك في المشاريع الوطنية التي تتقدم لها كالافيريت وتقودها، في القطاع الحكومي والقطاع غير الربحي والأوقاف والعقار والاستشارات.")}</p>
+<div class="ctas"><a class="btn btn--ac" href="#apply">{t("Join the network","انضم إلى الشبكة")}</a><a class="tlink" style="color:#000" href="#how">{t("How we work together","كيف نعمل معًا")}</a></div></div></section>
+<section class="blk" style="padding-top:0" aria-label="{t("What we offer","ما نقدمه")}"><div class="wrap"><div class="xp-terms">{oblock}</div></div></section>
+<section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Who we are looking for","من نبحث عنه")}</h2><p>{t("Specialists and independent experts with at least three years of hands-on experience. Our current priority is awqaf and waqf asset specialists.","مختصون وخبراء مستقلون بخبرة عملية لا تقل عن ثلاث سنوات، والأولوية حاليًا لمختصي الأوقاف والأصول الوقفية.")}</p></div><ul class="xp-areas">{alist}</ul></div></section>
+<section class="blk" id="apply"><div class="wrap split57" style="align-items:start"><div id="how"><h2>{t("How we work together","كيف نعمل معًا")}</h2><p class="sub">{t("Register in two minutes with one PDF. We reach out when a project needs your expertise, and we contract for the project once it is awarded.","سجّل في دقيقتين بملف PDF واحد. نتواصل معك عند حاجة مشروع لخبرتك، ويكون التعاقد على المشروع عند ترسيته.")}</p>
+<ol class="xp-steps">{slist}</ol>
+<p class="fine">{t("Looking for a full-time role? ","تبحث عن وظيفة بدوام كامل؟ ")}<a href="{CAREERS_FORM_URL}" target="_blank" rel="noopener">{t("Send your CV through the general form","أرسل سيرتك عبر النموذج العام")} ↗</a></p></div>
 {form}</div></section>
-<section class="blk" id="data" style="background:var(--soft)"><div class="wrap xp-data"><h2 style="font-size:30px">{t("Your data","بياناتك")}</h2>
+<section class="blk" id="data" style="background:var(--soft)"><div class="wrap xp-data"><h2 style="font-size:30px">{t("Your data","خصوصية بياناتك")}</h2>
 <p><b>{t("Controller: ","الجهة المسؤولة: ")}</b>{t("Calaverite Holding Company, Unified CR 7050541080, Riyadh.","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري 7050541080، الرياض.")}</p>
-<p><b>{t("Purpose: ","الغرض: ")}</b>{t("assessing you for Calaverite projects and bids, and contacting you about them. Nothing else, and no marketing.","تقييمك لمشاريع كالافيريت ومنافساتها والتواصل معك بشأنها فقط، ولا نستخدمها في التسويق.")}</p>
-<p><b>{t("Legal basis: ","الأساس النظامي: ")}</b>{t("your consent under the Personal Data Protection Law.","موافقتك وفق نظام حماية البيانات الشخصية.")}</p>
-<p><b>{t("Retention: ","مدة الحفظ: ")}</b>{t(f"{RETENTION_MONTHS} months from submission, then deletion, unless you renew or a signed engagement requires longer.",f"{RETENTION_MONTHS} شهرًا من تاريخ الإرسال ثم تُحذف، ما لم تجدد موافقتك أو يقتضِ عقد موقّع مدة أطول.")}</p>
-<p><b>{t("Naming you in a bid: ","ذكر اسمك في عرض: ")}</b>{t("only with your separate written consent for that bid.","لا يكون إلا بموافقتك الكتابية المستقلة لذلك العرض.")}</p>
-<p><b>{t("Where it is held: ","أين تُحفظ: ")}</b>{t("with our email and hosting providers (Zoho, Cloudflare), possibly outside the Kingdom, in line with the rules on transfers abroad.","لدى مزودي البريد والاستضافة (Zoho وCloudflare)، وقد تُعالج خارج المملكة وفق ضوابط نقل البيانات الشخصية خارجها.")}</p>
-<p><b>{t("Your rights: ","حقوقك: ")}</b>{t("access, correction, deletion and withdrawal of consent at any time via ","الاطلاع والتصحيح والحذف وسحب الموافقة في أي وقت عبر ")}{mail}{t(", answered within 30 days. You may also complain to SDAIA.","، ونرد خلال 30 يومًا، ويحق لك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).")}</p>
-<p style="font-size:14px;color:var(--muted)">{t("We never ask for a national ID or iqama number or for any sensitive data.","لا نطلب رقم الهوية أو الإقامة أو أي بيانات حساسة.")}</p></div></section>{js}{tsjs}'''
-    page(SITE,'careers.html',t('Join the expert pool — Calaverite','انضم إلى قاعدة خبراء كالافيريت'),t('Join the Calaverite expert pool: specialists and independent experts engaged project by project, on award.','انضم إلى قاعدة خبراء كالافيريت: مختصون وخبراء مستقلون نتعاقد معهم مشروعًا بمشروع عند الترسية.'),None,body,nav(),extra_head=CAREERS_CSS)
+<p><b>{t("Purpose and basis: ","الغرض والأساس: ")}</b>{t("assessing you for Calaverite projects and contacting you about them, based on your consent under the Personal Data Protection Law. No marketing use.","تقييمك لمشاريع كالافيريت والتواصل معك بشأنها، بناءً على موافقتك وفق نظام حماية البيانات الشخصية، دون أي استخدام تسويقي.")}</p>
+<p><b>{t("Retention: ","مدة الحفظ: ")}</b>{t(f"{RETENTION_MONTHS} months from submission, then deletion, unless you renew your consent or a signed engagement requires otherwise.",f"{RETENTION_MONTHS} شهرًا من تاريخ الإرسال ثم تُحذف، ما لم تجدد موافقتك أو يقتضِ عقد موقّع غير ذلك.")}</p>
+<p><b>{t("In proposals: ","في العروض: ")}</b>{t("your name and CV appear in a proposal only with your separate written consent for that proposal.","لا يظهر اسمك وسيرتك في أي عرض إلا بموافقتك الكتابية المستقلة لذلك العرض.")}</p>
+<p><b>{t("Storage: ","مكان الحفظ: ")}</b>{t("with our email and hosting providers (Zoho, Cloudflare), possibly outside the Kingdom, in line with the rules on transfers abroad.","لدى مزودي البريد والاستضافة (Zoho وCloudflare)، وقد تُعالج خارج المملكة وفق ضوابط نقل البيانات الشخصية.")}</p>
+<p><b>{t("Your rights: ","حقوقك: ")}</b>{t("access, correction, deletion and withdrawal of consent at any time via ","الاطلاع والتصحيح والحذف وسحب الموافقة في أي وقت عبر ")}{mail}{t(", answered within 30 days. You may also complain to SDAIA. We never ask for a national ID or iqama number.","، ونرد خلال 30 يومًا، ولك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا). ولا نطلب رقم الهوية أو الإقامة.")}</p></div></section>{js}{tsjs}'''
+    page(SITE,'careers.html',t('Join Calaverite — Expert Network','انضم إلى كالافيريت — شبكة الخبراء'),t('Join the Calaverite Expert Network and bring your expertise to national projects in government, the non-profit and waqf sector, real estate and consulting.','انضم إلى شبكة خبراء كالافيريت وشارك بخبرتك في مشاريع وطنية في القطاع الحكومي والقطاع غير الربحي والأوقاف والعقار والاستشارات.'),None,body,nav(),extra_head=CAREERS_CSS)
+
 
 def privacy():
     body=f'''<section class="hero"><div class="wrap legal"><p class="eyebrow" style="color:var(--muted)">{t("Privacy","الخصوصية")}</p><h1 style="font-size:42px">{t("Privacy Notice","إشعار الخصوصية")}</h1></div></section>
