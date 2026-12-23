@@ -141,7 +141,7 @@ def campaign(name):
     if not os.path.isdir(d):
         return None
     fs = sorted(f for f in os.listdir(d) if "4x5" in f and f.endswith(".jpg"))
-    lifted = [f for f in fs if "LIFTED" in f]
+    lifted = sorted((f for f in fs if "LIFTED" in f), key=lambda f: "_WHITE" not in f)  # current label paper first
     f = (lifted or fs or [None])[0]
     if not f:
         return None
