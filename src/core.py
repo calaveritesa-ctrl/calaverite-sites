@@ -5,6 +5,9 @@ svg=open(os.path.join(SRC,'logo.svg')).read()
 LW,LH=re.search(r'viewBox="0 0 (\d+) (\d+)"',svg).groups()
 LPATH=re.search(r'd="([^"]+)"',svg).group(1)
 L='ar'
+# صفحة الخبراء مخفية مؤقتًا حتى يلصق سلطان أسرار Zoho وTurnstile (23/12/2026). للإرجاع: True أو git revert.
+CAREERS_LIVE=False
+
 def t(en,ar): return ar if L=='ar' else en
 def logo(cls,sub):
     return f'<span class="logo {cls}"><svg viewBox="0 0 {LW} {LH}" role="img" aria-label="CALAVERITE"><path d="{LPATH}"/></svg><small>{sub}</small></span>'
@@ -418,7 +421,7 @@ def footer(site,nav):
     leg=" · ".join(f'<a href="{clean(h)}">{n}</a>' for h,n in legal) if legal else ''
     links="".join(f'<a href="{clean(h)}">{n}</a>' for h,n in nav)
     def u(x): return x+('' if L=='ar' else 'en/')
-    grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)+f'<a href="{u(HOLD)}careers">{t("Join us","انضم إلينا")}</a>'
+    grp=f'<a href="{u(HOLD)}"{" class=me" if site["key"]=="holding" else ""}>{t("CALAVERITE Holding","كالافيريت القابضة")}</a>'+"".join(f'<a href="{u(s["url"])}"{" class=me" if s["key"]==site["key"] else ""}>{t(*s["name"])}</a>' for s in SECTORS)+(f'<a href="{u(HOLD)}careers">{t("Join us","انضم إلينا")}</a>' if CAREERS_LIVE else '')
     # design-20261207-4: official accounts in the footer (holding + consulting first; LinkedIn after the page exists)
     soc=''
     if site['key'] in ('holding','consulting'):

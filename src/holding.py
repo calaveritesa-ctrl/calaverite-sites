@@ -8,7 +8,7 @@ SITE=dict(key='holding',url='https://calaverite.sa/',sub='HOLDING COMPANY',ac='#
   images=['sultan-aldalbahi.webp','sultan-aldalbahi.jpg'],
   legal_links=[('privacy.html',None)],
   nf_links=[('index.html',('Home','الرئيسية')),('sectors.html',('Sectors','القطاعات'))],
-  redirects='/advisory https://consulting.calaverite.sa/advisory 301\n/en/advisory https://consulting.calaverite.sa/en/advisory 301\n/advisory.html https://consulting.calaverite.sa/advisory 301\n/terms https://consulting.calaverite.sa/terms 301\n/en/terms https://consulting.calaverite.sa/en/terms 301\n/terms.html https://consulting.calaverite.sa/terms 301\n/governance.html /governance 301\n')
+  redirects='/advisory https://consulting.calaverite.sa/advisory 301\n/en/advisory https://consulting.calaverite.sa/en/advisory 301\n/advisory.html https://consulting.calaverite.sa/advisory 301\n/terms https://consulting.calaverite.sa/terms 301\n/en/terms https://consulting.calaverite.sa/en/terms 301\n/terms.html https://consulting.calaverite.sa/terms 301\n/governance.html /governance 301\n'+('' if core.CAREERS_LIVE else '/careers / 302\n/careers.html / 302\n/en/careers /en/ 302\n/en/careers.html /en/ 302\n'))
 def nav(): return [('about.html',t('About','من نحن')),('sectors.html',t('Sectors','القطاعات')),('governance.html',t('Governance','الحوكمة')),('leadership.html',t('Leadership','القيادة')),('contact.html',t('Contact','تواصل'))]
 def page(site,fname,title,desc,active,body,navl,extra_head=''): ds.page2(site,fname,title,desc,active,body,navl,extra_head=extra_head)
 def img(n): return '/img/'+n
@@ -329,11 +329,12 @@ def sector_redirects():
         open(os.path.join(root,'index.html'),'w',encoding='utf-8').write(f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{ar}"><meta http-equiv="refresh" content="0; url={ar}"><title>{S["name"][1]} — كالافيريت القابضة</title></head><body><p><a href="{ar}">{S["name"][1]}</a> · <a href="{en}" lang="en">{S["name"][0]}</a></p></body></html>')
 
 def build():
-    pages=['index.html','about.html','governance.html','sectors.html','leadership.html','contact.html','privacy.html','careers.html']
+    pages=['index.html','about.html','governance.html','sectors.html','leadership.html','contact.html','privacy.html']+(['careers.html'] if core.CAREERS_LIVE else [])
     for lang in ('ar','en'):
         core.L=lang
         SITE['legal_links']=[('privacy.html',t('Privacy notice','إشعار الخصوصية'))]
-        index();about();governance();sectors();leadership();contact();privacy();careers()
+        index();about();governance();sectors();leadership();contact();privacy()
+        if core.CAREERS_LIVE: careers()
         for S in SECTORS:
             if S.get('slug'): sector_page(S)
     ds.finish2(SITE,pages+['sectors/'+S['slug']+'.html' for S in SECTORS if S.get('slug')])
