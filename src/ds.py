@@ -387,7 +387,7 @@ def header2(site, nav, active, fname, cta=None):
 def group_links():
     from data import SECTORS
     hl = core.HOLD + ('' if core.L == 'ar' else 'en/')
-    return f'<li><a href="{hl}">{t("Calaverite Holding","كالافيريت القابضة")}</a></li>' + ''.join(f'<li><a href="{surl(s)}">{t(*s["name"])}</a></li>' for s in SECTORS)
+    return f'<li><a href="{hl}">{t("Calaverite Holding","كالافيريت القابضة")}</a></li>' + ''.join(f'<li><a href="{surl(s)}">{t(*s["name"])}</a></li>' for s in SECTORS) + (f'<li><a href="{hl}careers">{t("Join us","انضم إلينا")}</a></li>' if core.CAREERS_LIVE else '')
 
 def footer2(site, nav, email):
     links = ''.join(f'<li><a href="{core.clean(h)}">{n}</a></li>' for h, n in nav)

@@ -120,6 +120,9 @@ HR_MAIL='hr@calaverite.sa'
 EXPERTS_ENDPOINT='https://calaverite-experts.calaverite-sa.workers.dev/submit'
 TURNSTILE_SITEKEY='0x4AAAAAAG-ouyw-WXHR9XN-'  # مفتاح الموقع العام (ويدجت Turnstile «calaverite-experts»)
 EXPERTS_MAIL='experts@calaverite.sa'
+# نموذج Zoho Forms (الخطة المجانية) — نفس الرابط العام لنموذج CalaveriteCareers بعد تحويله إلى «شبكة خبراء كالافيريت» (24/12/2026)
+EXPERTS_FORM_PERMA='Q8DjNK3qWNZzOEWOeGilPZRqY6NjLZz4kw3WkyUyXlg'
+EXPERTS_FORM_URL='https://forms.zohopublic.com/sultancalav1/form/CalaveriteCareers/formperma/'+EXPERTS_FORM_PERMA
 RETENTION_MONTHS=24
 def expert_areas(): return [
   ('waqf',t("Awqaf (endowments) and waqf asset revival","الأوقاف وإحياء الأصول الوقفية")),
@@ -182,45 +185,12 @@ def careers():
     engchips="".join(f'<label class="chip"><input type="checkbox" name="engagement" value="{k}"><span>{n}</span></label>' for k,n in eng)
     yrs=[('','—'),('3-5',t("3–5 years","3–5 سنوات")),('6-10',t("6–10 years","6–10 سنوات")),('11-15',t("11–15 years","11–15 سنة")),('16+',t("16 years or more","16 سنة فأكثر"))]
     yopts="".join(f'<option value="{v}">{n}</option>' for v,n in yrs)
-    live=bool(EXPERTS_ENDPOINT)
-    ts=f'<div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-language="{core.L}"></div>' if live and TURNSTILE_SITEKEY else ''
-    consent=t(f"I agree that Calaverite Holding Company may process my details and CV only to assess me for its projects, and keep them for {RETENTION_MONTHS} months. I may withdraw this consent or request deletion at any time via ",
-              f"أوافق على أن تعالج شركة كالافيريت القابضة بياناتي وسيرتي لتقييمي لمشاريعها فقط، وأن تحتفظ بها {RETENTION_MONTHS} شهرًا، ولي سحب موافقتي أو طلب حذفها في أي وقت عبر ")
-    form=f'''<form class="xpf" id="xpf" novalidate data-endpoint="{EXPERTS_ENDPOINT}" aria-describedby="xpf-note">
-<div class="row2"><div><label for="xp-name">{t("Full name","الاسم الكامل")}</label><input id="xp-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
-<div><label for="xp-city">{t("City","المدينة")}</label><input id="xp-city" name="city" type="text" autocomplete="address-level2" required maxlength="60"></div></div>
-<div class="row2"><div><label for="xp-email">{t("Email","البريد الإلكتروني")}</label><input id="xp-email" name="email" type="email" dir="ltr" autocomplete="email" required maxlength="160"></div>
-<div><label for="xp-phone">{t("Mobile","الجوال")}</label><input id="xp-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" required maxlength="20"></div></div>
-<fieldset><legend>{t("Areas of expertise","مجالات الخبرة")} <span class="xo">{t("(choose up to three)","(اختر حتى ثلاثة)")}</span></legend><div class="chipset" data-max="3" role="group">{chips}</div></fieldset>
-<div class="row2"><div><label for="xp-years">{t("Years of experience in this field","سنوات الخبرة في المجال")}</label><select id="xp-years" name="years" required>{yopts}</select></div>
-<div><label for="xp-li">{t("LinkedIn profile","حساب لينكدإن")} <span class="xo">{t("(optional)","(اختياري)")}</span></label><input id="xp-li" name="linkedin" type="url" dir="ltr" placeholder="https://www.linkedin.com/in/…" maxlength="200"></div></div>
-<fieldset><legend>{t("How would you like to work with us?","كيف تفضّل العمل معنا؟")}</legend><div class="chipset">{engchips}</div></fieldset>
-<div><label for="xp-rate">{t("Expected day rate, SAR","الأجر اليومي المتوقع بالريال")} <span class="xo">{t("(optional)","(اختياري)")}</span></label><input id="xp-rate" name="rate" type="number" inputmode="numeric" min="0" step="50" dir="ltr"></div>
-<div><label for="xp-cv">{t("CV (PDF, up to 5 MB)","السيرة الذاتية (PDF، حتى 5 ميجابايت)")}</label><div class="file"><input id="xp-cv" name="cv" type="file" accept="application/pdf,.pdf" required></div><p class="hint">{t("Please do not include your national ID or iqama number.","نرجو ألا تتضمن السيرة رقم الهوية أو الإقامة.")}</p></div>
-<div><label for="xp-note">{t("A line on your most relevant project","سطر عن أقرب مشروع نفّذته لمجالك")} <span class="xo">{t("(optional)","(اختياري)")}</span></label><textarea id="xp-note" name="note" maxlength="500"></textarea></div>
-<div class="hp" aria-hidden="true"><label for="xp-web">Website</label><input id="xp-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<div><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}<bdi dir="ltr">{EXPERTS_MAIL}</bdi>{t(", ","، ")}{t("as set out in the data notice below.","كما في إشعار البيانات أدناه.")}</span></label></div>
-{ts}<button class="btn btn--ac" type="submit"{"" if live else " aria-disabled=\"true\""}>{t("Join the network","انضم إلى الشبكة")}</button>
-<p class="status" role="status" aria-live="polite" hidden></p>
-{"" if live else f'<p class="draft" id="xpf-note">{t("Draft preview — submission is not connected yet.","معاينة مسودة — الإرسال غير مفعّل بعد.")}</p>'}
-</form>'''
-    js='''<script>(function(){var f=document.getElementById('xpf');if(!f)return;var AR=document.documentElement.lang==='ar';
-var M={req:AR?'هذا الحقل مطلوب.':'This field is required.',mail:AR?'أدخل بريدًا صحيحًا.':'Enter a valid email.',tel:AR?'أدخل رقم جوال صحيحًا.':'Enter a valid mobile number.',area:AR?'اختر مجالًا واحدًا على الأقل.':'Choose at least one area.',eng:AR?'اختر طريقة واحدة على الأقل.':'Choose at least one option.',pdf:AR?'ارفع ملف PDF لا يتجاوز 5 ميجابايت.':'Upload a PDF up to 5 MB.',ok:AR?'شكرًا لك، وصلتنا خبرتك. نتواصل معك حين يحتاج أحد مشاريعنا إلى تخصصك.':'Thank you. We have your details and will be in touch when one of our projects needs your expertise.',bad:AR?'تعذّر الإرسال. حاول مرة أخرى أو راسلنا على experts@calaverite.sa':'Could not send. Try again or email experts@calaverite.sa',draft:AR?'هذه مسودة؛ الإرسال غير مفعّل بعد.':'Draft: submission is not connected yet.'};
-var set=f.querySelector('[data-max]');set.addEventListener('change',function(e){var c=set.querySelectorAll('input:checked');if(c.length>3)e.target.checked=false;});
-function mark(el,msg){var w=el.closest('fieldset')||(el.closest('.file')?el.closest('.file').parentNode:el.closest('div'));var p=w.querySelector('.err');if(msg){if(!p){p=document.createElement('p');p.className='err';p.id='e-'+(el.name||el.id);el.setAttribute('aria-describedby',p.id);w.appendChild(p);}p.textContent=msg;el.setAttribute('aria-invalid','true');}else{if(p)p.remove();el.removeAttribute('aria-invalid');}return !msg;}
-function check(){var ok=true,first=null;function g(el,m){if(!mark(el,m)){ok=false;first=first||el;}}
-['name','city','years'].forEach(function(n){var el=f.elements[n];g(el,el.value.trim()?'':M.req);});
-var em=f.elements.email;g(em,/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em.value.trim())?'':M.mail);
-var ph=f.elements.phone;var d=ph.value.replace(/[\\u0660-\\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^\\d+]/g,'');g(ph,/^(\\+?9665|05)\\d{8}$/.test(d)||/^\\+\\d{8,15}$/.test(d)?'':M.tel);
-var a=f.querySelector('[name=areas]');g(a,f.querySelectorAll('[name=areas]:checked').length?'':M.area);
-var e=f.querySelector('[name=engagement]');g(e,f.querySelectorAll('[name=engagement]:checked').length?'':M.eng);
-var cv=f.elements.cv,fl=cv.files&&cv.files[0];g(cv,fl&&/\\.pdf$/i.test(fl.name)&&fl.size<=5242880?'':M.pdf);
-var cs=f.elements.consent;g(cs,cs.checked?'':M.req);if(first)first.focus();return ok;}
-f.addEventListener('submit',function(ev){ev.preventDefault();var st=f.querySelector('.status');st.hidden=true;if(!check())return;
-var url=f.dataset.endpoint;if(!url){st.className='status bad';st.textContent=M.draft;st.hidden=false;return;}
-var b=f.querySelector('button[type=submit]');b.disabled=true;var fd=new FormData(f);fd.append('lang',AR?'ar':'en');
-fetch(url,{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){if(j&&j.ok){f.reset();st.className='status ok';st.textContent=M.ok+(j.ref?' ('+j.ref+')':'');}else{st.className='status bad';st.textContent=M.bad;}st.hidden=false;b.disabled=false;}).catch(function(){st.className='status bad';st.textContent=M.bad;st.hidden=false;b.disabled=false;});});})();</script>'''
-    tsjs='<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if live and TURNSTILE_SITEKEY else ''
+    # النموذج: Zoho Forms المجاني «شبكة خبراء كالافيريت» (تحويل نموذج CalaveriteCareers، اعتماد سلطان 24/12/2026 «تمام»)؛ الإشعار إلى experts@ مع نسخة إلى sultan@.
+    ftitle=t("Calaverite Expert Network form","نموذج شبكة خبراء كالافيريت")
+    form=f'''<div class="xpz" id="zf_div_{EXPERTS_FORM_PERMA}" dir="rtl" lang="ar"><iframe title="{ftitle}" aria-label="{ftitle}" src="{EXPERTS_FORM_URL}?zf_rszfm=1" loading="lazy" style="width:100%;height:1900px;border:0;display:block"></iframe>
+<p class="fine" dir="{"rtl" if core.L=="ar" else "ltr"}" lang="{core.L}" style="margin:12px 0 0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{EXPERTS_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+    js='''<script>window.addEventListener("message",function(e){if(!/^https:\\/\\/forms\\.zohopublic\\.com$/.test(e.origin)||typeof e.data!=="string")return;var d=e.data.split("|");if(d.length<2)return;var w=document.getElementById("zf_div_"+d[0]);if(!w)return;var f=w.getElementsByTagName("iframe")[0],h=parseInt(d[1],10);if(f&&h>0)f.style.height=(h+15)+"px";},false);</script>'''
+    tsjs=''
     offer=[(t("Work that matters","مشاريع ذات أثر"),t("Studies, strategies and transformation programmes for government, non-profit and waqf entities, and for owners in real estate and construction.","دراسات واستراتيجيات وبرامج تحوّل لجهات حكومية وغير ربحية ووقفية، ولملاك المشاريع في العقار والمقاولات.")),
            (t("A defined role","دور محدد"),t("You join the project team with a clear scope, deliverables and timeline, in a team led by Calaverite.","تنضم إلى فريق المشروع بنطاق ومخرجات وجدول واضحة، ضمن فريق تقوده كالافيريت.")),
            (t("Flexibility that fits","مرونة تناسبك"),t("Per project, part-time, or as an adviser and reviewer — matched to your expertise and time.","بالمشروع، أو بدوام جزئي، أو مستشارًا ومراجعًا، بما يناسب خبرتك ووقتك."))]
@@ -236,7 +206,7 @@ fetch(url,{method:'POST',body:fd}).then(function(r){return r.json().catch(functi
 <section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Who we are looking for","من نبحث عنه")}</h2><p>{t("Specialists and independent experts with at least three years of hands-on experience. Our current priority is awqaf and waqf asset specialists.","مختصون وخبراء مستقلون بخبرة عملية لا تقل عن ثلاث سنوات، والأولوية حاليًا لمختصي الأوقاف والأصول الوقفية.")}</p></div><ul class="xp-areas">{alist}</ul></div></section>
 <section class="blk" id="apply"><div class="wrap split57" style="align-items:start"><div id="how"><h2>{t("How we work together","كيف نعمل معًا")}</h2><p class="sub">{t("Register in two minutes with one PDF. We reach out when a project needs your expertise, and we contract for the project once it is awarded.","سجّل في دقيقتين بملف PDF واحد. نتواصل معك عند حاجة مشروع لخبرتك، ويكون التعاقد على المشروع عند ترسيته.")}</p>
 <ol class="xp-steps">{slist}</ol>
-<p class="fine">{t("Looking for a full-time role? ","تبحث عن وظيفة بدوام كامل؟ ")}<a href="{CAREERS_FORM_URL}" target="_blank" rel="noopener">{t("Send your CV through the general form","أرسل سيرتك عبر النموذج العام")} ↗</a></p></div>
+<p class="fine">{t("Looking for a full-time role? Send your CV to ","تبحث عن وظيفة بدوام كامل؟ أرسل سيرتك إلى ")}<!--email_off--><a href="mailto:{HR_MAIL}" dir="ltr">{HR_MAIL}</a><!--/email_off--></p></div>
 {form}</div></section>
 <section class="blk" id="data" style="background:var(--soft)"><div class="wrap xp-data"><h2 style="font-size:30px">{t("Your data","خصوصية بياناتك")}</h2>
 <p><b>{t("Controller: ","الجهة المسؤولة: ")}</b>{t("Calaverite Holding Company, Unified CR 7050541080, Riyadh.","شركة كالافيريت القابضة، الرقم الموحد للسجل التجاري 7050541080، الرياض.")}</p>

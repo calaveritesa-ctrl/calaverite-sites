@@ -5,8 +5,8 @@ svg=open(os.path.join(SRC,'logo.svg')).read()
 LW,LH=re.search(r'viewBox="0 0 (\d+) (\d+)"',svg).groups()
 LPATH=re.search(r'd="([^"]+)"',svg).group(1)
 L='ar'
-# صفحة الخبراء مخفية مؤقتًا حتى يلصق سلطان أسرار Zoho وTurnstile (23/12/2026). للإرجاع: True أو git revert.
-CAREERS_LIVE=False
+# صفحة الخبراء ظاهرة (24/12/2026): النموذج على Zoho Forms المجاني بدل الـ Worker — اعتماد سلطان «تمام».
+CAREERS_LIVE=True
 
 def t(en,ar): return ar if L=='ar' else en
 def logo(cls,sub):
