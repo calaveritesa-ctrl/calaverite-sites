@@ -39,3 +39,40 @@
     html.js .vr-turn__fig { width: min(46vw, 760px, calc(100svh - var(--vr-header-h) - 190px)); }
   }
 }
+
+/* ── Opening of the home page (CEO 23/12): VÉRITÉ · the bottle · ONYX · mood line · a quiet scroll cue ── */
+.vr-turn--top { border-top: 0; }
+.vr-turn__mark { margin: 0; font-size: 12px; line-height: 1; letter-spacing: .42em; padding-inline-start: .42em; color: var(--vr-mute); }
+.vr-turn--top .vr-turn__name { font-size: 40px; letter-spacing: .2em; padding-inline-start: .2em; font-weight: 400; }
+.vr-turn__cue { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .vr-turn--top .vr-turn__stage { gap: 14px; padding-block: 18px 20px; }
+  html.js .vr-turn--top .vr-turn__fig { width: min(118vw, calc(100svh - var(--vr-header-h) - 236px)); }
+  html.js .vr-turn__cue {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 2px 0 0;
+    font-size: 12px; line-height: 1; letter-spacing: .06em; color: var(--vr-mute); transition: opacity .6s var(--vr-ease, ease);
+  }
+  [data-lang="en"] .vr-turn__cue { letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
+  html.js .vr-turn__cue::after { content: ""; width: 1px; height: 26px; background: currentColor; opacity: .55; transform-origin: top; animation: vr-cue 2.8s ease-in-out 1.2s infinite; transform: scaleY(0); }
+  html.js .vr-turn.is-moved .vr-turn__cue { opacity: 0; }
+  @media (min-width: 1024px) {
+    html.js .vr-turn--top .vr-turn__fig { width: min(46vw, 760px, calc(100svh - var(--vr-header-h) - 270px)); }
+    .vr-turn--top .vr-turn__name { font-size: 52px; }
+  }
+}
+@keyframes vr-cue { 0% { transform: scaleY(0); opacity: .55; } 45% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (min-width: 1024px) { .vr-turn--top .vr-turn__name { font-size: 52px; } }
+
+/* the campaign hero is now the second section: its depth follows its own pass through the screen, not the page top */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .vr-turn--top ~ .vr-hero .vr-hero__fig { view-timeline: --vr-hero-v block; }
+    .vr-turn--top ~ .vr-hero .vr-hero__fig.is-sda picture { animation-timeline: --vr-hero-v; animation-range: entry 0% exit 100%; }
+    .vr-turn--top ~ .vr-hero--onyx .vr-hero__fig.is-sda::after { animation-timeline: auto, --vr-hero-v; animation-range: normal, entry 0% exit 100%; }
+  }
+}
+/* fixed line boxes on the opener: a late web font can't change the stage's height (CLS 0) */
+.vr-turn--top .vr-turn__mark { height: 12px; }
+.vr-turn--top .vr-turn__name { height: 1.1em; white-space: nowrap; }
+.vr-turn--top .vr-turn__line { height: 1.7em; white-space: nowrap; }
+.vr-turn--top .vr-turn__cue { height: 46px; box-sizing: border-box; }

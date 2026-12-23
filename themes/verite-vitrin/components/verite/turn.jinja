@@ -1,4 +1,5 @@
-{# Bottle turn on scroll (home). Renders nothing until the theme setting «دوران القارورة مع التمرير» has a frames URL.
+{# Bottle turn on scroll — the OPENING of the home page (CEO 23/12). First screen: VÉRITÉ, the front frame, the name
+   (the page h1), the mood line and a quiet scroll cue; the front frame is the LCP image (preloaded in home.jinja). Renders nothing until the theme setting «دوران القارورة مع التمرير» has a frames URL.
    A sticky stage: as the visitor scrolls through ~190–200vh the bottle makes one full turn (front → front), frames drawn
    to a canvas by js/verite-turn.js. Without JS or under reduced motion: a still front frame, normal height.
    Settings: verite_turn_frames ({n} = 00, 01, …), verite_turn_frames_mobile (optional 600 px set), verite_turn_count,
@@ -12,26 +13,28 @@
 {% if not t_line and t_name | upper == 'ONYX' %}{% set t_line = 'يقظةٌ ليمونية' if is_ar else 'Lemon Awakening' %}{% endif %}
 {% set t_front = t_frames | replace('{n}', '00') %}
 {% set t_front_s = t_small | replace('{n}', '00') if t_small else '' %}
-<link rel="stylesheet" href="{{ 'css/verite-turn.css?v=vr1.0.1' | asset_url }}" />
-<section class="vr-turn" data-vr-turn
+<link rel="stylesheet" href="{{ 'css/verite-turn.css?v=vr1.1.0' | asset_url }}" />
+<section class="vr-turn vr-turn--top" data-vr-turn
          data-frames="{{ t_frames | e }}" data-frames-mobile="{{ t_small | e }}"
          data-count="{{ settings.verite_turn_count | default(72, true) }}"
          {% if t_name %}aria-labelledby="vr-turn-name"{% else %}aria-label="VÉRITÉ"{% endif %}>
   <div class="vr-turn__stage">
+    <p class="vr-turn__mark vr-latin" aria-hidden="true">VÉRITÉ</p>
     <figure class="vr-turn__fig">
       <img class="vr-turn__still" src="{{ t_front_s or t_front }}"
-           {% if t_front_s %}srcset="{{ t_front_s }} 600w, {{ t_front }} 1200w" sizes="(min-width:1024px) 72vh, 118vw"{% endif %}
+           {% if t_front_s %}srcset="{{ t_front_s }} 600w, {{ t_front }} 1200w" sizes="(min-width:1024px) 62vh, 118vw"{% endif %}
            alt="{{ ('قارورة ' ~ (t_name or 'VÉRITÉ') ~ ' من الأمام') if is_ar else ('The ' ~ (t_name or 'VÉRITÉ') ~ ' bottle, front') }}"
-           width="1200" height="1200" loading="lazy" decoding="async" />
+           width="1200" height="1200" fetchpriority="high" decoding="async" />
       <canvas class="vr-turn__cv" data-vr-turn-canvas aria-hidden="true"></canvas>
     </figure>
     {% if t_name or t_line %}
     <div class="vr-turn__copy">
-      {% if t_name %}<h2 class="vr-turn__name vr-latin" id="vr-turn-name">{{ t_name }}</h2>{% endif %}
+      {% if t_name %}<h1 class="vr-turn__name vr-latin" id="vr-turn-name">{{ t_name }}</h1>{% else %}<h1 class="vr-sr">VÉRITÉ</h1>{% endif %}
       {% if t_line %}<p class="vr-turn__line">{{ t_line }}</p>{% endif %}
     </div>
     {% endif %}
+    <p class="vr-turn__cue" aria-hidden="true">{{ 'مرّر لتدور القارورة' if is_ar else 'Scroll to turn' }}</p>
   </div>
 </section>
-<script defer src="{{ 'js/verite-turn.js?v=vr1.0.1' | asset_url }}"></script>
+<script defer src="{{ 'js/verite-turn.js?v=vr1.1.0' | asset_url }}"></script>
 {% endif %}

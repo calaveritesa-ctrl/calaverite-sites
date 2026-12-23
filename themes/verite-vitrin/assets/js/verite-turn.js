@@ -78,6 +78,7 @@
     var run = r.height - stage.offsetHeight;
     var p = run > 0 ? Math.max(0, Math.min(1, (top - r.top) / run)) : 0;
     target = p * N;
+    sec.classList.toggle("is-moved", p > 0.015);   // the scroll cue fades once the turn begins
   }
 
   function tick() {

@@ -3,14 +3,31 @@
 {% block title %}{{ store.name }}{% endblock %}
 
 {% block head_extra %}
-  {% if not (settings.verite_hero_slides or []) %}
-    <link rel="preload" as="image" href="{{ 'media/onyx-campaign-900.webp' | asset_url }}" media="(max-width: 1023px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="{{ 'media/onyx-campaign-1600.webp' | asset_url }}" media="(min-width: 1024px)" fetchpriority="high" />
+  {% set tf = (settings.verite_turn_frames or '') | trim %}
+  {% set turn_top = tf and '{n}' in tf %}
+  {% if turn_top %}
+    {% set ts = (settings.verite_turn_frames_mobile or '') | trim %}
+    {% if not ts and '/1200/' in tf %}{% set ts = tf | replace('/1200/', '/600/') %}{% endif %}
+    {# the page opens on the turning bottle: its front frame is the LCP image #}
+    <link rel="preload" as="image" fetchpriority="high" href="{{ tf | replace('{n}', '00') }}"
+          {% if ts %}imagesrcset="{{ ts | replace('{n}', '00') }} 600w, {{ tf | replace('{n}', '00') }} 1200w" imagesizes="(min-width:1024px) 62vh, 118vw"{% endif %} />
+  {% elif not (settings.verite_hero_slides or []) %}
+    {# ONYX campaign: native 2400×3000 master (no upscaling), served by width so retina phones and desktops get 1600/2400. #}
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+          imagesrcset="{{ 'media/onyx-campaign-900.avif' | asset_url }} 900w, {{ 'media/onyx-campaign-1600.avif' | asset_url }} 1600w, {{ 'media/onyx-campaign-2400.avif' | asset_url }} 2400w"
+          imagesizes="(min-width:1024px) max(50vw, 90vh), max(100vw, 432px)" />
   {% endif %}
 {% endblock %}
 
 {% block content %}
   {% set is_ar = (session.lang | default('ar')) != 'en' %}
+  {% set tf = (settings.verite_turn_frames or '') | trim %}
+  {% set turn_top = tf and '{n}' in tf %}
+  {% set hx = 'h2' if turn_top else 'h1' %}
+
+  {# ───────────── 0. Opening: the bottle turns as you scroll (CEO 23/12: «فكرة العطر اللي يدور حلو تصير فوق»).
+       Renders nothing until frames are set in the Theme Editor; then the campaign hero below becomes the second section. ───────────── #}
+  {% include 'components/verite/turn.jinja' %}
   {% set lp = '' if is_ar else '/en' %}
   {% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
   {% set slides = settings.verite_hero_slides or [] %}
@@ -20,23 +37,25 @@
   {% if slides | length > 0 %}
     {% for s in slides %}
       {% if loop.first or rotate %}
-      {% set big = image_url(s.image, w=1600, q=84, f='auto') %}
-      {% set small = image_url(s.image_mobile or s.image, w=900, q=84, f='auto') %}
+      {% set big = image_url(s.image, w=1600, q=90, f='auto') %}
+      {% set big_set = image_url(s.image, w=1600, q=90, f='auto') ~ ' 1600w, ' ~ image_url(s.image, w=2400, q=90, f='auto') ~ ' 2400w' %}
+      {% set small = image_url(s.image_mobile or s.image, w=900, q=90, f='auto') %}
+      {% set small_set = small ~ ' 900w, ' ~ image_url(s.image_mobile or s.image, w=1600, q=90, f='auto') ~ ' 1600w' %}
       <section class="vr-hero{{ ' vr-hero--onyx' if (s.name or '') | trim | upper == 'ONYX' }}" data-vr-hero-slide {% if not loop.first %}hidden{% endif %} aria-labelledby="vr-hero-{{ loop.index }}">
         <figure class="vr-hero__fig">
           {% if s.video_webm or s.video_mp4 %}
             {% with v_webm=s.video_webm, v_mp4=s.video_mp4, v_poster=big, v_label=((s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or ''))), v_eager=loop.first %}{% include 'components/verite/video.jinja' %}{% endwith %}
           {% else %}
           <picture>
-            <source media="(min-width:1024px)" srcset="{{ big }}" />
-            <img src="{{ small }}" alt="{{ (s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or '')) }}" width="900" height="1125" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
+            <source media="(min-width:1024px)" sizes="max(50vw, 90vh)" srcset="{{ big_set }}" />
+            <img src="{{ small }}" sizes="max(100vw, 432px)" srcset="{{ small_set }}" alt="{{ (s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or '')) }}" width="900" height="1125" {% if loop.first and not turn_top %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
           </picture>
           {% endif %}
         </figure>
         <div class="vr-hero__copy">
           <span class="vr-hero__name vr-latin vr-block" id="vr-hero-{{ loop.index }}">{{ s.name }}</span>
           {% set line = s.line_ar if is_ar else s.line_en %}
-          {% if line %}<h1 class="vr-hero__line">{{ line }}</h1>{% else %}<h1 class="vr-sr">VÉRITÉ</h1>{% endif %}
+          {% if line %}<{{ hx }} class="vr-hero__line">{{ line }}</{{ hx }}>{% elif not turn_top %}<h1 class="vr-sr">VÉRITÉ</h1>{% endif %}
           {% if s.url %}<a class="vr-link" href="{{ lp ~ s.url if not s.url.startswith('http') else s.url }}">{{ ('اكتشف ' ~ s.name) if is_ar else ('Discover ' ~ s.name) }}</a>{% endif %}
         </div>
       </section>
@@ -47,14 +66,16 @@
        The line is ONYX's mood line from its Zid short description. #}
     <section class="vr-hero vr-hero--onyx" aria-labelledby="vr-hero-1">
       <figure class="vr-hero__fig">
+        {% set sz = '(min-width:1024px) max(50vw, 90vh), max(100vw, 432px)' %}
         <picture>
-          <source media="(min-width:1024px)" srcset="{{ 'media/onyx-campaign-1600.webp' | asset_url }}" />
-          <img src="{{ 'media/onyx-campaign-900.webp' | asset_url }}" alt="{{ 'زجاجة ONYX على رخام زيتي في شعاع ضوء' if is_ar else 'The ONYX bottle on olive marble in a shaft of light' }}" width="900" height="1125" fetchpriority="high" decoding="async" />
+          <source type="image/avif" sizes="{{ sz }}" srcset="{{ 'media/onyx-campaign-900.avif' | asset_url }} 900w, {{ 'media/onyx-campaign-1600.avif' | asset_url }} 1600w, {{ 'media/onyx-campaign-2400.avif' | asset_url }} 2400w" />
+          <source type="image/webp" sizes="{{ sz }}" srcset="{{ 'media/onyx-campaign-900.webp' | asset_url }} 900w, {{ 'media/onyx-campaign-1600.webp' | asset_url }} 1600w, {{ 'media/onyx-campaign-2400.webp' | asset_url }} 2400w" />
+          <img src="{{ 'media/onyx-campaign-1600.jpg' | asset_url }}" sizes="{{ sz }}" srcset="{{ 'media/onyx-campaign-900.jpg' | asset_url }} 900w, {{ 'media/onyx-campaign-1600.jpg' | asset_url }} 1600w, {{ 'media/onyx-campaign-2400.jpg' | asset_url }} 2400w" alt="{{ 'زجاجة ONYX على رخام زيتي في شعاع ضوء' if is_ar else 'The ONYX bottle on olive marble in a shaft of light' }}" width="2400" height="3000" {% if turn_top %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" />
         </picture>
       </figure>
       <div class="vr-hero__copy">
         <span class="vr-hero__name vr-latin vr-block" id="vr-hero-1">ONYX</span>
-        <h1 class="vr-hero__line">{{ 'يقظةٌ ليمونية.' if is_ar else 'Lemon Awakening.' }}</h1>
+        <{{ hx }} class="vr-hero__line">{{ 'يقظةٌ ليمونية.' if is_ar else 'Lemon Awakening.' }}</{{ hx }}>
         <a class="vr-link" href="{{ url_for('product_details', slug='verite-onyx-perfume') }}">{{ 'اكتشف ONYX' if is_ar else 'Discover ONYX' }}</a>
       </div>
     </section>
@@ -62,9 +83,6 @@
 
   {# ───────────── 2. Merchant sections: «العطور» grid + one story per perfume ───────────── #}
   {% template_components %}
-
-  {# ───────────── 2b. The bottle turns as you scroll (hidden until frames are set in the Theme Editor) ───────────── #}
-  {% include 'components/verite/turn.jinja' %}
 
   {# ───────────── 3. The Golden Guarantee ───────────── #}
   {% include 'components/verite/guarantee.jinja' %}
