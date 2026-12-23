@@ -209,9 +209,9 @@ def page(template, name, ctx, lang="ar", sections=None):
 ORDER = ["verite-signature-perfume", "verite-noir-perfume", "verite-onyx-perfume", "verite-aurum-perfume", "verite-embre-perfume"]
 home_sections = [("sections/verite-collection.jinja", {"products": {"results": [by[s] for s in ORDER]}})]
 MEDIA = "file://" + os.path.join(THEME, "assets", "media")
-# NOIR: its real film in the story section (poster = a still of the film). The hero already tells ONYX.
+# NOIR story: a still (its product shot on stone) until its campaign image exists. The hero already tells ONYX.
 home_sections.append(("sections/verite-chapter.jinja", {"products": {"results": [by["verite-noir-perfume"]]},
-                      "house_film": True, "flip": True}))
+                      "flip": True}))
 for p in products:
     p["related_products"] = [O({k: v for k, v in by[s_].items() if k != "related_products"}) for s_ in ORDER if s_ != p["slug"]]
 
@@ -225,10 +225,6 @@ for lang in (["ar", "en"] if os.environ.get("VR_EN") else ["ar"]):
             "products": wrap({"results": [by[s] for s in ORDER], "count": len(ORDER), "page": 1})}, lang))
     if "product" in which:
         print(page("templates/product.jinja", "product", {"product": by["verite-onyx-perfume"]}, lang))
-        MED = "file://" + os.path.join(THEME, "assets", "media")
-        print(page("templates/product.jinja", "product-noir", {"product": by["verite-noir-perfume"], "settings": wrap({
-            "verite_pdp_videos": [{"slug": "verite-noir-perfume", "poster": f"{MED}/verite-noir-film-1350.webp",
-                                   "video_webm": f"{MED}/verite-noir-film-900.webm", "video_mp4": f"{MED}/verite-noir-film-900.mp4"}]})}, lang))
     if "cart" in which:
         print(page("templates/cart.jinja", "cart", {"cart": wrap({"products_count": 1, "total_value": 475, "gift_card_details": {}, "totals": []})}, lang))
     if "404" in which:

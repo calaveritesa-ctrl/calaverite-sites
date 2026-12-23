@@ -27,15 +27,6 @@
       }
     },
     {
-      "id": "house_film",
-      "type": "checkbox",
-      "label": {
-        "ar": "استخدم فيلم NOIR المضمّن في الثيم",
-        "en": "Use the NOIR film bundled with the theme"
-      },
-      "default": false
-    },
-    {
       "id": "video_webm",
       "type": "text",
       "label": {

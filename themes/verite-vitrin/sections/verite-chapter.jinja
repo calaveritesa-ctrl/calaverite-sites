@@ -6,9 +6,10 @@
 {% set fr = namespace(tag='', mood='', rest='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
 {% with p=product %}{% include 'components/verite/parse-fragrance.jinja' %}{% endwith %}
 {% set campaign = settings.image %}
-{% set v_webm_ = settings.video_webm or (('media/verite-noir-film-900.webm' | asset_url) if settings.house_film else '') %}
-{% set v_mp4_ = settings.video_mp4 or (('media/verite-noir-film-900.mp4' | asset_url) if settings.house_film else '') %}
-{% set poster_ = image_url(campaign, w=1200, q=84, f='auto') if campaign else (('media/verite-noir-film-1350.webp' | asset_url) if settings.house_film else (image_url(fr.img, w=1200, q=84, f='auto') if fr.img else '')) %}
+{# Video stays empty by default: nothing plays until a video is set in the editor. #}
+{% set v_webm_ = settings.video_webm or '' %}
+{% set v_mp4_ = settings.video_mp4 or '' %}
+{% set poster_ = image_url(campaign, w=1200, q=84, f='auto') if campaign else (image_url(fr.img, w=1200, q=84, f='auto') if fr.img else '') %}
 {% set img = campaign or fr.img %}
 {% set href = url_for('product_details', slug=product.slug) %}
 <section section-id="{{ sectionId }}" class="vr-feature {{ 'vr-feature--flip' if settings.flip }}" aria-labelledby="vr-ft-{{ sectionId }}">
