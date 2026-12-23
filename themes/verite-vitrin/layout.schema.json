@@ -207,6 +207,61 @@
           ]
         },
         {
+          "id": "pdp_360",
+          "type": "list",
+          "label": {
+            "ar": "عرض 360° في معرض صفحة المنتج",
+            "en": "360° view in the product gallery"
+          },
+          "item_label": {
+            "ar": "عطر",
+            "en": "Perfume"
+          },
+          "settings": [
+            {
+              "id": "slug",
+              "type": "text",
+              "label": {
+                "ar": "رابط المنتج المختصر (slug)",
+                "en": "Product slug"
+              },
+              "info": {
+                "ar": "مثال: verite-onyx-perfume",
+                "en": "e.g. verite-onyx-perfume"
+              }
+            },
+            {
+              "id": "frames",
+              "type": "text",
+              "label": {
+                "ar": "رابط الإطارات (1200 بكسل)",
+                "en": "Frames URL (1200 px)"
+              },
+              "info": {
+                "ar": "ضع {n} مكان رقم الإطار (00 إلى 71)، مثال: https://…/onyx/1200/{n}.webp",
+                "en": "Put {n} where the frame number goes (00 to 71), e.g. https://…/onyx/1200/{n}.webp"
+              }
+            },
+            {
+              "id": "frames_mobile",
+              "type": "text",
+              "label": {
+                "ar": "رابط الإطارات الخفيفة للجوال (600 بكسل، اختياري)",
+                "en": "Light frames URL for mobile (600 px, optional)"
+              }
+            },
+            {
+              "id": "count",
+              "type": "text",
+              "label": {
+                "ar": "عدد الإطارات",
+                "en": "Number of frames"
+              },
+              "default": "72"
+            }
+          ]
+        },
+        {
           "id": "collection_url",
           "type": "text",
           "label": {

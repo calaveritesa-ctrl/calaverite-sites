@@ -1,0 +1,30 @@
+{# 360° view of the bottle. Renders nothing unless the theme setting «عرض 360°» has a row for this product's slug.
+   Frames are not requested until the visitor opens the view (lazy). Expects: product, fr, is_ar.
+   Setting row: slug, frames (URL with {n} for the frame number 00..), frames_mobile (optional, light set), count (default 72). #}
+{% for s3 in (settings.verite_pdp_360 or []) if s3.slug and s3.slug == product.slug and s3.frames %}{% if loop.first %}
+<link rel="stylesheet" href="{{ 'css/verite-360.css?v=vr1.0.0' | asset_url }}" />
+<button type="button" class="vr360-chip" data-vr360-open
+        aria-haspopup="dialog" aria-controls="vr360-dialog"
+        aria-label="{{ ('عرض العطر ' ~ (fr.latin or product.name) ~ ' بزاوية 360 درجة') if is_ar else ('View ' ~ (fr.latin or product.name) ~ ' in 360°') }}">
+  <span class="vr360-chip__mark" aria-hidden="true"></span><span class="vr360-chip__txt" dir="ltr">360°</span>
+</button>
+<dialog class="vr360" id="vr360-dialog" data-vr360
+        data-frames="{{ s3.frames | e }}" data-frames-mobile="{{ (s3.frames_mobile or '') | e }}"
+        data-count="{{ s3.count | default(72, true) }}"
+        aria-label="{{ ('VÉRITÉ ' ~ (fr.latin or product.name)) ~ (' — عرض 360°' if is_ar else ' — 360° view') }}">
+  <div class="vr360__bar" aria-hidden="true"><span data-vr360-progress></span></div>
+  <button type="button" class="vr360__close" data-vr360-close aria-label="{{ 'إغلاق' if is_ar else 'Close' }}">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+  </button>
+  <div class="vr360__stage" data-vr360-stage tabindex="0" role="slider"
+       aria-valuemin="0" aria-valuemax="355" aria-valuenow="0" aria-valuetext="0°"
+       aria-label="{{ 'تدوير القارورة. استخدم الأسهم.' if is_ar else 'Rotate the bottle. Use the arrow keys.' }}"
+       data-label-deg="{{ 'درجة' if is_ar else '°' }}">
+    <canvas data-vr360-canvas aria-hidden="true"></canvas>
+  </div>
+  <p class="vr360__hint" data-vr360-hint>{{ 'اسحب للتدوير' if is_ar else 'Drag to rotate' }}</p>
+  <p class="vr360__status" role="status" aria-live="polite" data-vr360-status
+     data-loading="{{ 'جارٍ التحميل' if is_ar else 'Loading' }}" data-ready="{{ 'جاهز للتدوير' if is_ar else 'Ready to rotate' }}" data-error="{{ 'تعذّر تحميل العرض' if is_ar else 'The view could not be loaded' }}"></p>
+</dialog>
+<script defer src="{{ 'js/verite-360.js?v=vr1.0.0' | asset_url }}"></script>
+{% endif %}{% endfor %}
