@@ -47,7 +47,6 @@
       </div>
       {% if slide_count > 1 %}
         <div class="vr-gal__dots" data-vr-dots aria-hidden="true">{% for i in range(slide_count) %}<span class="{{ 'is-on' if loop.first }}"></span>{% endfor %}</div>
-        <span class="vr-gal__count" data-vr-count aria-hidden="true">1 / {{ slide_count }}</span>
       {% endif %}
     </div>
 
@@ -58,20 +57,18 @@
         <a href="{{ lp ~ collection_url }}">{{ 'العطور' if is_ar else 'Perfumes' }}</a>
       </nav>
 
-      <div class="vr-buy__row">
-        <h1 class="vr-buy__name vr-latin vr-block">{{ fr.latin or product.name }}</h1>
-        <div class="vr-buy__price">
-          <p data-product-price>{{ product.formatted_sale_price if product.formatted_sale_price else product.formatted_price }}</p>
-          <s data-product-price-old class="{{ 'hidden' if not product.formatted_sale_price }}">{{ product.formatted_price if product.formatted_sale_price else '' }}</s>
-          <span data-product-discount class="hidden"></span>
-          <span class="vr-buy__vat">{{ 'شامل الضريبة' if is_ar else 'incl. VAT' }}</span>
-          <span data-product-sku-wrapper class="hidden"><span data-product-sku>{{ product.sku }}</span></span>
-        </div>
-      </div>
+      <h1 class="vr-buy__name vr-latin vr-block">{{ fr.latin or product.name }}</h1>
       {% if fr.mood %}<p class="vr-buy__mood">{{ fr.mood }}</p>{% endif %}
       <p class="vr-buy__sub">{{ 'عطر مركّز، 50 مل، للجنسين' if is_ar else 'Extrait de parfum, 50 ml, unisex' }}</p>
       {% if fr.story %}<p class="vr-buy__lede">{{ fr.story }}</p>{% endif %}
 
+      <div class="vr-buy__price">
+        <p data-product-price>{{ product.formatted_sale_price if product.formatted_sale_price else product.formatted_price }}</p>
+        <s data-product-price-old class="{{ 'hidden' if not product.formatted_sale_price }}">{{ product.formatted_price if product.formatted_sale_price else '' }}</s>
+        <span data-product-discount class="hidden"></span>
+        <span class="vr-buy__vat">{{ 'شامل الضريبة' if is_ar else 'incl. VAT' }}</span>
+        <span data-product-sku-wrapper class="hidden"><span data-product-sku>{{ product.sku }}</span></span>
+      </div>
       {% if product.badge %}{% with product=product %}{% include 'components/products/merchant-badge.jinja' %}{% endwith %}{% endif %}
       {% if product.preorder_campaign %}{% include 'vitrin:products/preorder_badge.jinja' %}{% endif %}
       {# hidden hooks kept for variants.js #}
@@ -143,7 +140,7 @@
         </details>
         {% endif %}
         <details>
-          <summary>{{ 'طريقة الاستعمال' if is_ar else 'How to wear it' }}</summary>
+          <summary>{{ 'طريقة الاستعمال' if is_ar else 'How to use it' }}</summary>
           <div class="vr-acc__body">{{ 'ابدأ بالعيّنة والعلبة الأساسية مغلقة. رشّة على المعصم وأخرى عند العنق، على بُعد كفّ من الجلد، ولا تفرك المعصمين.' if is_ar else 'Start with the sample, the main box still closed. One spray on the wrist and one at the neck, a hand’s width from the skin, and don’t rub your wrists.' }}</div>
         </details>
         <details>

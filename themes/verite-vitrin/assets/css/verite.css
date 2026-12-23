@@ -219,16 +219,16 @@ body.vr :focus-visible { outline: 1px solid var(--vr-ink); outline-offset: 3px; 
 .vr-gal__count { position: absolute; bottom: 14px; inset-inline-end: 16px; font-size: 12px; color: var(--vr-mute); direction: ltr; }
 .vr-buy { padding: 22px var(--vr-gutter) 0; }
 .vr-buy .vr-crumbs { display: none; }
-.vr-buy__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .vr-buy__name { font-size: 34px; letter-spacing: .08em; line-height: 1.1; margin: 0; }
-.vr-buy__price { font-size: 14px; color: var(--vr-mute); white-space: nowrap; text-align: end; }
+.vr-buy__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 17px; margin-top: 18px; }
 .vr-buy__price [data-product-price] { margin: 0; display: inline; }
 .vr-buy__price s { margin-inline-start: 6px; }
-.vr-buy__vat { display: block; font-size: 11.5px; }
+.vr-buy__vat { font-size: 12px; color: var(--vr-mute); }
 .vr-buy__sub { font-size: 13px; color: var(--vr-mute); margin: 4px 0 0; }
-.vr-buy__lede { font-family: var(--vr-display); font-size: 18.5px; line-height: 1.75; margin: 14px 0 0; }
+.vr-buy__lede { font-family: var(--vr-display); font-size: 17.5px; line-height: 1.75; margin: 14px 0 0; }
 [data-lang="en"] .vr-buy__lede { font-family: var(--vr-latin); font-size: 21px; line-height: 1.45; }
-.vr-buy form { margin-top: 20px; }
+.vr-buy form { margin-top: 14px; }
+@media (min-width: 1024px) { .vr-others .vr-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
 .vr-buy__widgets { display: grid; gap: 10px; margin-top: 14px; }
 .vr-buy__widgets:empty { display: none; }
 .vr-qty { margin-bottom: 12px; }
@@ -255,7 +255,7 @@ body.vr :focus-visible { outline: 1px solid var(--vr-ink); outline-offset: 3px; 
   .vr-buy { position: sticky; top: var(--vr-header-h); padding: 40px 4vw 48px; max-width: 560px; }
   .vr-buy .vr-crumbs { display: flex; }
   .vr-buy__name { font-size: 52px; }
-  .vr-buy__lede { font-size: 21px; }
+  .vr-buy__lede { font-size: 19px; }
   .vr-others { padding-block: 96px; }
 }
 /* mobile sticky buy bar */
