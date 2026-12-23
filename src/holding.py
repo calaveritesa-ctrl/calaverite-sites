@@ -112,13 +112,13 @@ def contact():
 </div></section>'''
     page(SITE,'contact.html',t('Contact — Calaverite Holding','تواصل — كالافيريت القابضة'),t('Contact Calaverite Holding.','تواصل مع كالافيريت القابضة.'),'contact.html',body,nav())
 
-# صفحة «انضم إلينا» (hr-20261206-careers) — مسودة «شبكة خبراء كالافيريت» 23/12/2026، المراجعة 2 بعد ملاحظة سلطان (غير منشورة).
+# صفحة «انضم إلينا» (hr-20261206-careers) — «شبكة خبراء كالافيريت» 23/12/2026، منشورة بأمر سلطان «سو صفحة الخبراء».
 # CAREERS_FORM_URL: نموذج Zoho العام للسير (يبقى مسارًا ثانويًا للوظائف المستقبلية).
 CAREERS_FORM_URL="https://forms.zohopublic.com/sultancalav1/form/CalaveriteCareers/formperma/Q8DjNK3qWNZzOEWOeGilPZRqY6NjLZz4kw3WkyUyXlg"
 HR_MAIL='hr@calaverite.sa'
 # شبكة الخبراء: يُرسل النموذج إلى Worker «calaverite-experts» (نمط verite-returns). فارغ = مسودة، الإرسال معطّل.
-EXPERTS_ENDPOINT=''          # مثال بعد النشر: https://experts.calaverite.sa/submit
-TURNSTILE_SITEKEY=''         # مفتاح الموقع العام من Cloudflare Turnstile
+EXPERTS_ENDPOINT='https://calaverite-experts.calaverite-sa.workers.dev/submit'
+TURNSTILE_SITEKEY='0x4AAAAAAG-ouyw-WXHR9XN-'  # مفتاح الموقع العام (ويدجت Turnstile «calaverite-experts»)
 EXPERTS_MAIL='experts@calaverite.sa'
 RETENTION_MONTHS=24
 def expert_areas(): return [
