@@ -1,0 +1,37 @@
+{# Bottle turn on scroll (home). Renders nothing until the theme setting «دوران القارورة مع التمرير» has a frames URL.
+   A sticky stage: as the visitor scrolls through ~230vh the bottle makes one full turn (front → front), frames drawn
+   to a canvas by js/verite-turn.js. Without JS or under reduced motion: a still front frame, normal height.
+   Settings: verite_turn_frames ({n} = 00, 01, …), verite_turn_frames_mobile (optional 600 px set), verite_turn_count,
+   verite_turn_name, verite_turn_line_ar / _en. Expects: is_ar. #}
+{% set t_frames = (settings.verite_turn_frames or '') | trim %}
+{% if t_frames and '{n}' in t_frames %}
+{% set t_small = (settings.verite_turn_frames_mobile or '') | trim %}
+{% if not t_small and '/1200/' in t_frames %}{% set t_small = t_frames | replace('/1200/', '/600/') %}{% endif %}
+{% set t_name = (settings.verite_turn_name or '') | trim %}
+{% set t_line = ((settings.verite_turn_line_ar if is_ar else settings.verite_turn_line_en) or '') | trim %}
+{% if not t_line and t_name | upper == 'ONYX' %}{% set t_line = 'يقظةٌ ليمونية' if is_ar else 'Lemon Awakening' %}{% endif %}
+{% set t_front = t_frames | replace('{n}', '00') %}
+{% set t_front_s = t_small | replace('{n}', '00') if t_small else '' %}
+<link rel="stylesheet" href="{{ 'css/verite-turn.css?v=vr1.0.0' | asset_url }}" />
+<section class="vr-turn" data-vr-turn
+         data-frames="{{ t_frames | e }}" data-frames-mobile="{{ t_small | e }}"
+         data-count="{{ settings.verite_turn_count | default(72, true) }}"
+         {% if t_name %}aria-labelledby="vr-turn-name"{% else %}aria-label="VÉRITÉ"{% endif %}>
+  <div class="vr-turn__stage">
+    <figure class="vr-turn__fig">
+      <img class="vr-turn__still" src="{{ t_front_s or t_front }}"
+           {% if t_front_s %}srcset="{{ t_front_s }} 600w, {{ t_front }} 1200w" sizes="(min-width:1024px) 72vh, 86vw"{% endif %}
+           alt="{{ ('قارورة ' ~ (t_name or 'VÉRITÉ') ~ ' من الأمام') if is_ar else ('The ' ~ (t_name or 'VÉRITÉ') ~ ' bottle, front') }}"
+           width="1200" height="1200" loading="lazy" decoding="async" />
+      <canvas class="vr-turn__cv" data-vr-turn-canvas aria-hidden="true"></canvas>
+    </figure>
+    {% if t_name or t_line %}
+    <div class="vr-turn__copy">
+      {% if t_name %}<h2 class="vr-turn__name vr-latin" id="vr-turn-name">{{ t_name }}</h2>{% endif %}
+      {% if t_line %}<p class="vr-turn__line">{{ t_line }}</p>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+<script defer src="{{ 'js/verite-turn.js?v=vr1.0.0' | asset_url }}"></script>
+{% endif %}

@@ -15,7 +15,8 @@ with sync_playwright() as p:
     pg.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))")
     pg.wait_for_timeout(600)
     pg.wait_for_timeout(1200)
-    pg.add_style_tag(content=".vr-consent{display:none!important} .vr-sticky{display:none!important}")
+    # full-page captures do not move scroll timelines: show scroll-driven / kinetic content in its landed state
+    pg.add_style_tag(content=".vr-consent{display:none!important} .vr-sticky{display:none!important} .vr-sda{animation:none!important} .vr-kh{opacity:1!important}")
     pg.evaluate("document.querySelectorAll('video').forEach(v=>{v.pause()})")
     pg.wait_for_timeout(800)
     pg.wait_for_timeout(300)

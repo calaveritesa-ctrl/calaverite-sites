@@ -68,6 +68,8 @@
       (function(){try{var o=location.origin,p=location.pathname.replace(/^\/(ar|en)(-[a-z]{2})?(?=\/|$)/i,"")||"/";
       [["ar",o+p],["en",o+"/en"+(p==="/"?"":p)],["x-default",o+p]].forEach(function(e){if(document.querySelector('link[hreflang="'+e[0]+'"]'))return;var l=document.createElement("link");l.rel="alternate";l.hreflang=e[0];l.href=e[1];document.head.appendChild(l)})}catch(e){}})();
       document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");
+      /* Kinetic headings: hold the hero / product names until verite.js reveals them line by line (CSS shows them after 2.6 s regardless). */
+      try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vr-kin");}catch(e){}
       /* Motion: cross-document View Transitions where supported (the bottle image morphs from a card into its page);
          elsewhere a short fade-in. Both off under reduced motion. Runs in the head so pagereveal is caught before first paint. */
       (function(){try{var d=document.documentElement,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
