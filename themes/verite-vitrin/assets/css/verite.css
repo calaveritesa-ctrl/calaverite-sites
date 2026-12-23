@@ -10,6 +10,8 @@
    all of it is off under prefers-reduced-motion. See the MOTION block below.
    ===================================================================== */
 
+/* width-matched stand-in while Cormorant loads (no header or heading shift) */
+@font-face { font-family: "VR Latin Fallback"; font-weight: 500; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"); size-adjust: 96.6%; ascent-override: 95.6%; descent-override: 29.7%; line-gap-override: 0%; }
 :root {
   --vr-paper: #fbfbf9;   /* page */
   --vr-stone: #f1f0ec;   /* product stages */
@@ -18,8 +20,8 @@
   --vr-line: #e2e0da;    /* hairlines */
   --vr-gold: #9a8a62;    /* guarantee mark only (decorative) */
 
-  --vr-display: "Amiri", "Cormorant Garamond", serif;
-  --vr-latin: "Cormorant Garamond", "Amiri", serif;
+  --vr-display: "Amiri", "Cormorant Garamond", "VR Latin Fallback", serif;
+  --vr-latin: "Cormorant Garamond", "VR Latin Fallback", "Amiri", serif;
   --vr-ui: "VR Sans", system-ui, sans-serif;
 
   --vr-gutter: 20px;
@@ -150,8 +152,9 @@ body.vr :focus-visible { outline: 1px solid var(--vr-ink); outline-offset: 3px; 
   .vr-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 20px; }
 }
 .vr-card { position: relative; display: block; }
-.vr-card__tile { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--vr-stone); overflow: hidden; }
+.vr-card__tile { position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--vr-stone); overflow: hidden; }
 .vr-card__tile img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .9s var(--vr-ease); }
+.vr-card__tile img { position: relative; z-index: 1; }
 .vr-card__n { display: block; margin-top: 12px; font-size: 19px; letter-spacing: .06em; line-height: 1.3; }
 .vr-card__f { display: block; font-size: 12.5px; color: var(--vr-mute); line-height: 1.5; }
 .vr-card__p { display: block; font-size: 12.5px; color: var(--vr-mute); margin-top: 2px; }
@@ -391,10 +394,10 @@ body.vr .badge { border-radius: 0; }
 
 /* 1. soft reveal on scroll — classes are added by JS only, and only to content
       below the fold: without JS (or under reduced motion) nothing is ever hidden. */
-.vr-rv { opacity: 0; transform: translate3d(0, 14px, 0); }
+.vr-rv { opacity: 0; transform: translate3d(0, 12px, 0); }
 .vr-rv.is-in {
   opacity: 1; transform: none;
-  transition: opacity .9s var(--vr-ease-out), transform 1.1s var(--vr-ease-out);
+  transition: opacity .7s var(--vr-ease-out), transform .9s var(--vr-ease-out);
   transition-delay: var(--vr-rv-d, 0ms);
 }
 
@@ -402,7 +405,7 @@ body.vr .badge { border-radius: 0; }
       gentle parallax (verite.js, transform only) never shows an edge. Static under reduced motion. */
 .vr-hero__fig { position: relative; }
 @media (min-width: 1024px) {
-  .vr-hero__fig picture { display: block; position: absolute; inset-inline: 0; top: -6%; height: 112%; }
+  .vr-hero__fig picture { display: block; position: absolute; inset-inline: 0; top: -6%; height: 112%; overflow: hidden; }
   .vr-hero__fig.is-plx picture, .vr-hero__fig.is-plx::after { transform: translate3d(0, var(--vr-plx, 0px), 0); }
 }
 
@@ -417,16 +420,16 @@ body.vr .badge { border-radius: 0; }
 }
 @media (min-width: 1024px) { .vr-hero--onyx .vr-hero__fig::after { inset: -6% 0 auto; height: 112%; } }  /* same box as the picture */
 @media (prefers-reduced-motion: no-preference) {
-  .vr-hero--onyx .vr-hero__fig::after { animation: vr-breathe 10s var(--vr-ease-io) 2.4s infinite alternate; }
+  .vr-hero--onyx .vr-hero__fig::after { animation: vr-breathe 5s var(--vr-ease-io) 2.4s infinite alternate; }
   .vr-hero--onyx.is-off .vr-hero__fig::after { animation-play-state: paused; }
 }
 @keyframes vr-breathe { from { opacity: 0; } to { opacity: .5; } }
 
 /* 4. product cards — pointer devices only: the bottle leans in (≤1.03) and a soft sheen
-      crosses the stone once, in the reading direction. No hover effects on touch. */
+      crosses the stone behind the bottle once, in the reading direction. No hover effects on touch. */
 .vr-card__tile::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, 0) 58%);
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 64%);
   transform: translate3d(-100%, 0, 0);
 }
 [dir="rtl"] .vr-card__tile::after { transform: translate3d(100%, 0, 0) scaleX(-1); }
@@ -454,7 +457,7 @@ body.vr .badge { border-radius: 0; }
     height: 100%; width: 100%; object-fit: contain; mix-blend-mode: multiply;
     animation-duration: .55s; animation-timing-function: var(--vr-ease-io);
   }
-  html.vr-novt body.vr > main { animation: vr-vt-in .32s var(--vr-ease-out) both; }
+  html.vr-novt body.vr > main { animation: vr-vt-in .32s var(--vr-ease-out) backwards; }
 }
 @keyframes vr-vt-out { to { opacity: 0; } }
 @keyframes vr-vt-in { from { opacity: 0; } }

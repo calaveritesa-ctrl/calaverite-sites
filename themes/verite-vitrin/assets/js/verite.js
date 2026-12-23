@@ -175,7 +175,7 @@
           .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 2 ? 1 : -1; })
           .forEach(function (x) {
             var el = x.target; rio.unobserve(el);
-            el.style.setProperty("--vr-rv-d", Math.min(k++, 5) * 80 + "ms");
+            el.style.setProperty("--vr-rv-d", Math.min(k++, 4) * 70 + "ms");
             done(el); el.classList.add("is-in");
           });
       }, { rootMargin: "0px 0px -8% 0px" });
@@ -227,6 +227,7 @@
       if (lastCard) { if (to && lastCard.href.split("#")[0] === to) el = lastCard.querySelector(".vr-card__tile img"); }
       else el = document.querySelector(".vr-gal__slide:first-child img");
       lastCard = null;
+      if (el) { var r = el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= window.innerHeight) el = null; }
       if (!el) return;
       el.style.viewTransitionName = "vr-bottle"; named.push(el);
       e.viewTransition.finished.then(clearNames, clearNames);
@@ -234,6 +235,9 @@
     window.addEventListener("pageshow", function (e) { if (e.persisted) clearNames(); });
 
     /* 7d. Add to cart: a calm ✓ «أُضيفت» for the theme's 1.5 s success window */
+    var live = document.createElement("p");
+    live.className = "vr-sr"; live.setAttribute("role", "status");
+    document.body.appendChild(live);
     window.addEventListener("cart:updated", function (e) {
       var d = (e && e.detail) || {};
       if (!d.formId || d.action !== "add") return;
@@ -247,7 +251,14 @@
       b.replaceChildren(svg, t);
       b.classList.add("is-added");
       clearTimeout(b._vrAdded);
-      b._vrAdded = setTimeout(function () { b.classList.remove("is-added"); }, 1520);
+      var lang = document.documentElement.lang || "ar";
+      live.textContent = lang.indexOf("en") === 0 ? "Added to cart" : "أُضيفت إلى السلة";
+      var sb = document.querySelector(".vr-sticky .vr-btn"), sbText = sb && (sb._vrText || (sb._vrText = sb.textContent));
+      if (sb) { sb.textContent = "✓ " + t.textContent; sb.classList.add("is-added"); }
+      b._vrAdded = setTimeout(function () {
+        b.classList.remove("is-added"); live.textContent = "";
+        if (sb) { sb.classList.remove("is-added"); sb.textContent = sbText; }
+      }, 1520);
     });
   });
 })();

@@ -177,6 +177,15 @@ def inline(m):
     data = open(os.path.join(OUT_DIR, m.group(1)), "rb").read()
     return 'url("data:font/woff2;base64,' + base64.b64encode(data).decode() + '")'
 css = "\n".join(re.sub(r'url\("(assets/fonts/[^"]+)"\)', inline, f) for f in faces)
+# data: URIs cannot be preloaded like the live font files, so the draft blocks briefly instead of using "optional".
+css = css.replace("font-display:optional", "font-display:block")
+# the live store takes its favicon from Zid; the static draft ships a typeset «V» (Cormorant Garamond outline).
+shutil.copy2(os.path.join(HERE_, "favicon.svg"), os.path.join(OUT_DIR, "assets", "favicon.svg"))
+for f in os.listdir(OUT_DIR):
+    if f.endswith(".html"):
+        fn = os.path.join(OUT_DIR, f); h = open(fn, encoding="utf-8").read()
+        h = h.replace("</head>", '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />\n</head>', 1)
+        open(fn, "w", encoding="utf-8").write(h)
 open(os.path.join(OUT_DIR, "assets", "fonts.css"), "w").write("/* VÉRITÉ draft fonts — IBM Plex Sans Arabic, Amiri, Cormorant Garamond (OFL) */\n" + css + "\n")
 shutil.rmtree(os.path.join(OUT_DIR, "assets", "fonts"))
 # theme.js draws country flags from a CDN in the (closed) sign-in dialog: drop them in the draft.
