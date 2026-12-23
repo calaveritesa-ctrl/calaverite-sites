@@ -1,0 +1,89 @@
+{% extends "layout.jinja" %}
+
+{% block title %}{{ store.name }} – {{ _('Cart') }}{% endblock %}
+
+{% block content %}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+{% set lp = '' if is_ar else '/en' %}
+{% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
+<header class="vr-cat-head">
+  <h1>{{ 'السلة' if is_ar else 'Your cart' }}</h1>
+</header>
+<section class="vr-cart">
+  {% if cart.products_count > 0 %}
+    <div class="cart-with-products vr-cart__grid">
+      <div>
+        {% include 'vitrin:cart/progressive_discount.jinja' %}
+        {% include 'components/cart/shipping-progress.jinja' %}
+        <div class="mt-4 space-y-4" data-cart-products-list>
+          {% include 'vitrin:v2/cart/products_list.jinja' %}
+          {% if store.settings.checkout.gift_order_settings.is_gift_order_enabled == '1' and not cart.gift_card_details.card_product_id and not cart.gift_card_details.card_design %}
+            <div class="mt-4">{% include 'components/cart/gift-card-display.jinja' %}</div>
+          {% endif %}
+        </div>
+        <p class="vr-cart__note" style="margin-top:28px">
+          {{ 'الضمان الذهبي: تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.' if is_ar else 'The Golden Guarantee: a sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.' }}
+        </p>
+        <a href="{{ lp ~ collection_url }}" class="vr-link" style="margin-top:18px">{{ 'متابعة التسوق' if is_ar else 'Continue shopping' }}</a>
+      </div>
+      <aside class="vr-cart__aside" aria-label="{{ 'ملخص الطلب' if is_ar else 'Order summary' }}">
+        {% include 'vitrin:cart/customer_wallet_progress.jinja' %}
+        {% include 'components/cart/loyalty-program.jinja' %}
+        {% include 'components/cart/gift-order.jinja' %}
+        <div class="flex flex-col gap-4">
+          {% include 'components/cart/order-summary.jinja' %}
+          {% include 'components/cart/checkout-buttons.jinja' %}
+          {% include 'components/cart/coupon-code.jinja' %}
+          {% include 'vitrin:shared/bank_discounts.jinja' %}
+          <div data-payment-widgets>{% include 'vitrin:cart/payment_widgets.jinja' %}</div>
+          {% include 'vitrin:checkout/apple-pay-quick-checkout.jinja' %}
+        </div>
+        <p class="vr-cart__note">{{ 'الأسعار شاملة الضريبة. تظهر أجرة الشحن حسب الشركة قبل الدفع.' if is_ar else 'Prices include VAT. The shipping fee by carrier is shown before payment.' }}</p>
+      </aside>
+    </div>
+  {% else %}
+    <div class="vr-empty">
+      <p>{{ 'سلتك فارغة.' if is_ar else 'Your cart is empty.' }}</p>
+      <a class="vr-btn" href="{{ lp ~ collection_url }}">{{ 'اختر عطرك' if is_ar else 'Find your perfume' }}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block footer_scripts %}
+  {# Cart Controller - Modular cart page functionality #}
+  <script
+    src="{{ 'dist/cart-controller.js?v=9.52.0' | asset_url }}"
+    defer
+  ></script>
+  <!-- prettier-ignore-start -->
+  <script>
+    // Initialize CartPage module after DOM is ready
+    document.addEventListener("DOMContentLoaded", function () {
+    // This must happen BEFORE any cart operations to prevent default HTML replacement
+    (function registerHandler() {
+      if (window.ZidCart && window.ZidCart.registerCustomHandler) {
+        window.ZidCart.registerCustomHandler();
+      } else {
+        // If ZidCart isn't ready yet, try again on next tick
+        setTimeout(registerHandler, 10);
+      }
+    })();
+      CartPage.init({
+        cart: {{ cart | tojson }},
+        loyaltyEnabled: {{ (store.settings.checkout.is_loyalty_enabled | default(false)) | tojson }},
+        cartTotalValue: {{ cart.total_value | default(0) }},
+        storeCurrencyCode: "{{ session.currency.code }}",
+        cartCurrencyCode: "{{ cart.currency.cart_currency.code if cart.currency else session.currency.code }}",
+        translations: {
+          forPointsGetDiscount: "{{ _('For %(points)s points get %(discount)s discount') }}",
+          itemsCount: "{{ _('%(count)s items') }}",
+          freeShippingApplied: "{{ _('Free shipping applied!') }}",
+          addMoreForFreeShipping: "{{ _('Add %(total)s more to get free shipping') }}",
+          loyalty: "{{ _('Loyalty') }}"
+        }
+      });
+    });
+  </script>
+  <!-- prettier-ignore-end -->
+{% endblock %}

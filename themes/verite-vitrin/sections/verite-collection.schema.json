@@ -1,0 +1,14 @@
+{
+  "template": "sections/verite-collection.jinja",
+  "name": { "ar": "VÉRITÉ — رف المجموعة", "en": "VÉRITÉ — Collection shelf" },
+  "icon": "shopping-bag-line",
+  "settings": [
+    { "id": "products", "type": "products", "label": { "ar": "العطور (الأول يظهر كبيرًا)", "en": "Perfumes (first one is featured)" } },
+    { "id": "latin_label", "type": "text", "label": { "ar": "السطر اللاتيني", "en": "Latin line" }, "default": "La Première" },
+    { "id": "title_ar", "type": "text", "label": { "ar": "العنوان (عربي)", "en": "Title (Arabic)" }, "default": "المجموعة الأولى" },
+    { "id": "title_en", "type": "text", "label": { "ar": "العنوان (إنجليزي)", "en": "Title (English)" }, "default": "The first collection" },
+    { "id": "note_ar", "type": "textarea", "label": { "ar": "سطر السعر الهادئ (عربي)", "en": "Quiet price line (Arabic)" }, "default": "خمسة عطور للجنسين، 50 مل لكل منها، وسعر واحد: 475 ر.س شامل الضريبة." },
+    { "id": "note_en", "type": "textarea", "label": { "ar": "سطر السعر الهادئ (إنجليزي)", "en": "Quiet price line (English)" }, "default": "Five unisex perfumes, 50 ml each, one price: SAR 475 incl. VAT." }
+  ],
+  "meta": { "type": "products" }
+}

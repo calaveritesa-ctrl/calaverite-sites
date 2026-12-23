@@ -1,0 +1,190 @@
+{% extends "layout.jinja" %}
+
+{% block title %}{{ product.name }} – {{ store.name }}{% endblock %}
+
+{% block content %}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+{% set lp = '' if is_ar else '/en' %}
+{% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
+{% if product %}
+  {% set selected_product = selected_product if selected_product is defined else product.selected_product %}
+  {% set has_preorder = product.effective_preorder_campaign is not none %}
+  {% set can_preorder = product.can_be_preordered %}
+  {% set preorder_stock_behavior = product.preorder_stock_behavior %}
+  {% set can_buy = (selected_product and (selected_product.in_stock or can_preorder)) %}
+{% else %}
+  {% set has_preorder = false %}{% set can_preorder = false %}{% set preorder_stock_behavior = '' %}{% set can_buy = false %}
+{% endif %}
+{% set fr = namespace(tag='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
+{% with p=product %}{% include 'components/verite/parse-fragrance.jinja' %}{% endwith %}
+{% set images = product.images or [] %}
+
+<article class="vr-pdp" data-has-preorder="{{ 'true' if has_preorder else 'false' }}" data-can-preorder="{{ 'true' if can_preorder else 'false' }}" data-stock-behavior="{{ preorder_stock_behavior or '' }}">
+  <div class="vr-pdp__top" id="product-main-section">
+
+    {# ── Gallery: real product photography from Zid only ── #}
+    <div class="vr-gallery product-gallery-column" aria-label="{{ 'صور العطر' if is_ar else 'Product images' }}">
+      <div class="vr-gallery__track" data-vr-gallery tabindex="0">
+        {% for im in images %}
+          {% set src = im.image.full_size or im.image.large %}
+          <figure class="vr-gallery__slide" style="margin:0">
+            <a href="{{ image_url(src, w=2400, q=90, f='auto') }}" target="_blank" rel="noopener" aria-label="{{ 'عرض الصورة بالحجم الكامل' if is_ar else 'View full-size image' }}"><img src="{{ image_url(src, w=1200, q=85, f='auto') }}"
+                 srcset="{{ image_url(src, w=700, q=85, f='auto') }} 700w, {{ image_url(src, w=1200, q=85, f='auto') }} 1200w, {{ image_url(src, w=1800, q=85, f='auto') }} 1800w"
+                 sizes="(min-width:1024px) 58vw, 100vw" alt="VÉRITÉ {{ fr.latin }}{{ (' ' ~ loop.index) if loop.index > 1 }}"
+                 width="1200" height="1500" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" /></a>
+          </figure>
+        {% else %}
+          <figure class="vr-gallery__slide" style="margin:0"></figure>
+        {% endfor %}
+      </div>
+      {% if images | length > 1 %}
+        <div class="vr-gallery__dots" data-vr-dots aria-hidden="true">{% for im in images %}<span class="{{ 'is-on' if loop.first }}"></span>{% endfor %}</div>
+      {% endif %}
+    </div>
+
+    {# ── Buy column ── #}
+    <div class="vr-buy product-details-column" id="header">
+      <nav class="vr-crumbs" aria-label="{{ 'مسار التصفح' if is_ar else 'Breadcrumb' }}">
+        <a href="{{ lp or '/' }}">{{ 'الرئيسية' if is_ar else 'Home' }}</a><span aria-hidden="true">/</span>
+        <a href="{{ lp ~ collection_url }}">{{ 'العطور' if is_ar else 'Perfumes' }}</a>
+      </nav>
+
+      <h1 class="vr-buy__name" lang="en">{{ fr.latin or product.name }}</h1>
+      {% if is_ar and fr.ar %}<p class="vr-buy__ar" style="margin-bottom:0">{{ fr.ar }}</p>{% endif %}
+      {% if fr.tag %}<p class="vr-buy__tag">{{ fr.tag }}</p>{% endif %}
+      <p class="vr-buy__spec">{{ '50 مل، للجنسين' if is_ar else 'Extrait de parfum, 50 ml, unisex' }}{% if fr.family %}. {{ fr.family }}{% endif %}</p>
+
+      {% if product.badge %}{% with product=product %}{% include 'components/products/merchant-badge.jinja' %}{% endwith %}{% endif %}
+      {% if product.preorder_campaign %}{% include 'vitrin:products/preorder_badge.jinja' %}{% endif %}
+      {# hidden hooks kept for variants.js #}
+      <span data-sold-count-badge class="!hidden"><span data-sold-count-text></span></span>
+      <span data-low-stock-badge class="!hidden"><span data-low-stock-text></span></span>
+
+      <div class="vr-buy__price">
+        <p data-product-price>{{ product.formatted_sale_price if product.formatted_sale_price else product.formatted_price }}</p>
+        <span data-product-price-old class="{{ 'hidden' if not product.formatted_sale_price }}" style="text-decoration:line-through">{{ product.formatted_price if product.formatted_sale_price else '' }}</span>
+        <span data-product-discount class="hidden"></span>
+        <small>{{ 'شامل الضريبة' if is_ar else 'incl. VAT' }}</small>
+        <span data-product-sku-wrapper class="hidden"><span data-product-sku>{{ product.sku }}</span></span>
+      </div>
+
+      <form id="product-form" onsubmit="return false">
+        <input type="hidden" name="product_id" id="product-id" value="{{ product.selected_product.id }}" />
+        {% with product=product %}{% include 'components/products/custom-input-fields.jinja' %}{% endwith %}
+        {% if product.has_options or product.has_fields %}
+          {% with options=product.options, product=product, style='list' %}{% include 'components/products/product-options.jinja' %}{% endwith %}
+        {% endif %}
+        <div class="vr-qty {{ 'hidden' if not product.in_stock }}" data-quantity-wrapper>
+          <label for="product-quantity" class="vr-sr">{{ 'الكمية' if is_ar else 'Quantity' }}</label>
+          {% with id='product-quantity', quantity=1, min=1, max=product.quantity if not product.is_infinite and product.quantity > 0 else (1 if can_preorder else none) %}
+            {% include 'components/ui/quantity-input.jinja' %}
+          {% endwith %}
+        </div>
+        {% if product.product_class == 'dynamic_bundle' %}{% include 'vitrin:products/bundle-products.jinja' %}{% endif %}
+
+        <div data-product-actions style="display:grid;gap:10px">
+          <div class="{{ 'hidden' if not can_buy }}" data-in-stock>
+            <button type="button" class="vr-btn" data-add-to-cart-form="product-form" data-success-text="{{ 'أُضيفت إلى السلة' if is_ar else 'Added to cart' }}">
+              {% if product.preorder_campaign %}{{ _("Preorder now") }}{% else %}{{ 'أضف إلى السلة' if is_ar else 'Add to cart' }}{% endif %}
+            </button>
+            <span id="product-view-add-to-cart"></span>
+          </div>
+          {% if can_buy and not safeget(store, 'settings.general.availability.closed_now') and store.settings.checkout.show_checkout_as_popup and not product.preorder_campaign %}
+            <button type="button" data-buy-now-form="product-form" class="vr-btn vr-btn--ghost btn-buy-now">{{ 'اشترِ الآن' if is_ar else 'Buy now' }}</button>
+          {% endif %}
+          {% if not can_buy or product.has_options or product.has_fields %}
+            <div class="{{ 'hidden' if can_buy }}" data-out-of-stock style="display:grid;gap:10px">
+              <button type="button" disabled class="vr-btn">{{ 'نفدت الكمية حاليًا' if is_ar else 'Currently unavailable' }}</button>
+              <button type="button" class="vr-btn vr-btn--ghost" data-notify-me-btn command="show-modal" commandfor="notify-me-dialog">{{ 'أبلغني عند توفره' if is_ar else 'Notify me when available' }}</button>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="vr-buy__widgets">
+          {% include 'vitrin:checkout/checkout_dialog.jinja' %}
+          {% include 'vitrin:products/loyalty_points_widget.jinja' %}
+          {% if store.settings.checkout.gift_order_settings.is_gift_order_enabled == '1' and (settings.gifting_product_page | default(true)) %}
+            {% include 'components/products/gift-order-link.jinja' %}
+          {% endif %}
+          {% include 'vitrin:shared/bank_discounts.jinja' %}
+          {% include 'vitrin:products/payment_widgets.jinja' %}
+          {% include 'vitrin:products/preorder_countdown.jinja' %}
+          {% include 'vitrin:checkout/apple-pay-quick-checkout.jinja' %}
+        </div>
+      </form>
+
+      <aside class="vr-mini-guarantee vr-frame" aria-labelledby="vr-mg">
+        <div class="vr-frame__in">
+          <h2 id="vr-mg">{{ 'الضمان الذهبي' if is_ar else 'The Golden Guarantee' }}</h2>
+          <p>{% if is_ar %}تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.{% else %}A sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.{% endif %}</p>
+          <a href="{{ lp }}/pages/refund-exchange-policy">{{ 'سياسة الاستبدال والإرجاع' if is_ar else 'Returns and exchange policy' }}</a>
+        </div>
+      </aside>
+
+      <div class="vr-acc">
+        <details>
+          <summary>{{ 'الشحن والتوصيل' if is_ar else 'Shipping and delivery' }}</summary>
+          <div>{{ 'داخل المملكة من 26 ر.س، ونوصل إلى دول العالم. تظهر أجرة الشحن حسب الشركة قبل الدفع.' if is_ar else 'From SAR 26 within Saudi Arabia, and we deliver worldwide. The shipping fee by carrier is shown before payment.' }} <a href="{{ lp }}/shipping-and-payment">{{ 'تفاصيل الشحن' if is_ar else 'Shipping details' }}</a></div>
+        </details>
+        <details>
+          <summary>{{ 'الدفع' if is_ar else 'Payment' }}</summary>
+          <div>{{ 'مدى، Apple Pay والبطاقات، أو قسّطها مع تابي وتمارا. شريك قطاف من stc ومكافآت الراجحي.' if is_ar else 'mada, Apple Pay and cards, or pay in instalments with Tabby and Tamara. Partner of stc Qitaf and Al Rajhi Mokafaa.' }}</div>
+        </details>
+        <details>
+          <summary>{{ 'اسألنا' if is_ar else 'Ask us' }}</summary>
+          <div>{{ 'نرد على واتساب في أوقات العمل.' if is_ar else 'We answer on WhatsApp during working hours.' }} <a href="https://wa.me/{{ settings.verite_whatsapp | default('966559667720', true) }}?text={{ ('استفسار عن ' ~ fr.latin) | urlencode }}" rel="noopener">{{ 'اسألنا على واتساب' if is_ar else 'Ask on WhatsApp' }}</a></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  {# ── Scent story ── #}
+  <section class="vr-story vr-dark" aria-labelledby="vr-story-t">
+    <h2 class="vr-sr" id="vr-story-t">{{ 'قصة العطر' if is_ar else 'The scent' }}</h2>
+    {% if fr.story %}<p class="vr-story__quote" data-reveal>{{ fr.story }}</p>{% endif %}
+    {% if fr.top or fr.heart or fr.base %}
+      <ol class="vr-pyramid" data-reveal>
+        <li><h3>{{ 'الافتتاحية' if is_ar else 'Top notes' }}</h3><p>{{ fr.top }}</p></li>
+        <li><h3>{{ 'القلب' if is_ar else 'Heart notes' }}</h3><p>{{ fr.heart }}</p></li>
+        <li><h3>{{ 'القاعدة' if is_ar else 'Base notes' }}</h3><p>{{ fr.base }}</p></li>
+      </ol>
+      {% if fr.family %}<p class="vr-family-line">{{ 'العائلة العطرية: ' if is_ar else 'Family: ' }}{{ fr.family }}</p>{% endif %}
+    {% endif %}
+  </section>
+
+  {# ── Ritual: a real sequence ── #}
+  <section class="vr-ritual" aria-labelledby="vr-rit">
+    <header class="vr-head" data-reveal>
+      <h2 class="vr-head__title" id="vr-rit">{{ 'طريقة الاستعمال' if is_ar else 'How to wear it' }}</h2>
+    </header>
+    <ol class="vr-ritual__grid" style="list-style:none;padding:0" data-reveal>
+      <li><span class="vr-ritual__n" aria-hidden="true">1</span><h3>{{ 'ابدأ بالعيّنة' if is_ar else 'Start with the sample' }}</h3><p>{{ 'افتح العيّنة أولًا وعِش معها يومًا كاملًا، والعلبة الأساسية مغلقة.' if is_ar else 'Open the sample first and spend a full day with it, the main box still closed.' }}</p></li>
+      <li><span class="vr-ritual__n" aria-hidden="true">2</span><h3>{{ 'على الجلد' if is_ar else 'On the skin' }}</h3><p>{{ 'رشّة على المعصم وأخرى عند العنق، على بُعد كفّ من الجلد.' if is_ar else 'One spray on the wrist and one at the neck, a hand’s width from the skin.' }}</p></li>
+      <li><span class="vr-ritual__n" aria-hidden="true">3</span><h3>{{ 'دعه يستقر' if is_ar else 'Let it settle' }}</h3><p>{{ 'لا تفرك المعصمين. يظهر القلب بعد دقائق، ثم تتكشّف القاعدة مع الوقت.' if is_ar else 'Don’t rub your wrists. The heart opens after a few minutes, then the base unfolds with time.' }}</p></li>
+    </ol>
+  </section>
+
+  <p class="vr-trust">{{ 'متجر موثّق، شهادة رقم' if is_ar else 'Verified store, certificate No.' }} <span dir="ltr">0000353128</span>. {{ 'عطورنا مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are notified to the Saudi Food and Drug Authority.' }}</p>
+
+  {# ── The rest of the house ── #}
+  {% set others = (product.related_products or []) %}
+  <section class="vr-others" aria-labelledby="vr-oth">
+    <header class="vr-head">
+      <h2 class="vr-head__title" id="vr-oth">{{ 'بقية عطور الدار' if is_ar else 'The rest of the house' }}</h2>
+    </header>
+    <div class="vr-others__list">
+      {% if others | length > 0 %}
+        {% for o in others[:4] %}<a href="{{ url_for('product_details', slug=o.slug) }}"><span class="vr-caps">{{ (o.name or '').split('—')[0] | trim }}</span><span>{{ (o.short_description or '') | striptags | truncate(60) }}</span></a>{% endfor %}
+      {% else %}
+        {% set house = [['SIGNATURE','verite-signature-perfume','وقارٌ منعش','Fresh composure'],['NOIR','verite-noir-perfume','غموضٌ آسر','Captivating mystery'],['ONYX','verite-onyx-perfume','يقظةٌ ليمونية','Lemon awakening'],['AURUM','verite-aurum-perfume','نعومةٌ مخملية','Velvet softness'],['EMBER','verite-embre-perfume','دفءٌ مُعتّق','Slow warmth']] %}
+        {% for h in house if h[1] != product.slug %}{% if loop.index <= 4 %}<a href="{{ url_for('product_details', slug=h[1]) }}"><span class="vr-caps">{{ h[0] }}</span><span>{{ h[2] if is_ar else h[3] }}</span></a>{% endif %}{% endfor %}
+      {% endif %}
+    </div>
+  </section>
+</article>
+
+<div class="vr-sticky" data-vr-sticky aria-hidden="true">
+  <span class="vr-caps vr-sticky__name">{{ fr.latin }}</span>
+  <button type="button" class="vr-btn" tabindex="-1">{{ 'أضف إلى السلة' if is_ar else 'Add to cart' }}</button>
+</div>
+{% endblock %}

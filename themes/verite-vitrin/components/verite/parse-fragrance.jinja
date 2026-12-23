@@ -1,0 +1,29 @@
+{#
+  Reads the fragrance story and notes from the product's own Zid description, so the
+  merchant keeps one source of truth. Expects: p (product), fr (namespace), is_ar.
+  Recognised lines: العائلة/Family, الافتتاحية/Top, القلب/Heart, القاعدة/Base.
+  The first other paragraph is the story. Price, guarantee and payment lines are skipped
+  because the theme renders those itself.
+#}
+{% set fr.tag = (p.short_description or '') | striptags | trim %}
+{% set fr.latin = ((p.name or '').split('—')[0] | trim) %}
+{% set _parts = (p.name or '').split('—') %}
+{% set fr.ar = (_parts[1] | trim) if _parts | length > 1 else '' %}
+{% set _raw = (p.description or '') | replace('</p>', ' ¶ ') | replace('<br />', ' ¶ ') | replace('<br/>', ' ¶ ') | replace('<br>', ' ¶ ') | striptags %}
+{% for _line in _raw.split('¶') %}
+  {% set l = _line | trim %}
+  {% if l %}
+    {% set _v = (l.split(':', 1)[1] | trim) if ':' in l else '' %}
+    {% if l.startswith('العائلة') or l.startswith('Family') %}{% set fr.family = _v | replace(' · ', '، ' if is_ar else ', ') %}
+    {% elif l.startswith('الافتتاحية') or l.startswith('Top') %}{% set fr.top = _v %}
+    {% elif l.startswith('القلب') or l.startswith('Heart') %}{% set fr.heart = _v %}
+    {% elif l.startswith('القاعدة') or l.startswith('Base') %}{% set fr.base = _v %}
+    {% elif not fr.story and not ('الضمان' in l or 'Guarantee' in l or 'مدى' in l or 'mada' in l or '50 مل' in l or '50 ml' in l) %}{% set fr.story = l %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% if p.main_image and p.main_image.image %}
+  {% set fr.img = p.main_image.image.large or p.main_image.image.full_size %}
+{% elif p.images and p.images | length > 0 %}
+  {% set fr.img = p.images[0].image.full_size or p.images[0].image.large %}
+{% endif %}

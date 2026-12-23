@@ -1,0 +1,20 @@
+{# Listing card: tile + quiet price + add-to-cart (uses the base theme's cart JS hooks). Expects product, is_ar. #}
+{% set has_opts = product.has_options or product.has_fields %}
+{% set out = (product.is_infinite == false and product.quantity is not none and product.quantity <= 0) and not product.can_be_preordered %}
+{% with featured=false, show_price=false, priority=(loop is defined and loop.index <= 2) %}
+  {% include 'components/verite/product-tile.jinja' %}
+{% endwith %}
+<div class="vr-card__add">
+  {% if out %}
+    <button type="button" class="vr-link" style="background-color:transparent;border:0;cursor:pointer" data-notify-me-trigger="{{ product.id }}">{{ 'أبلغني عند توفره' if is_ar else 'Notify me' }}</button>
+  {% elif has_opts %}
+    <button type="button" class="vr-link" style="background-color:transparent;border:0;cursor:pointer" data-open-quick-view="true" data-product-id="{{ product.id }}">{{ 'اختر' if is_ar else 'Select' }}</button>
+  {% else %}
+    <button type="button" class="vr-link" style="background-color:transparent;border:0;cursor:pointer;color:inherit" data-add-to-cart="{{ product.id }}">{{ 'أضف إلى السلة' if is_ar else 'Add to cart' }}</button>
+    <div data-quantity-section hidden>
+      {% with id='card-qty-' ~ product.id, product_id=product.id, quantity=1, show_delete=true, full_width=true %}
+        {% include 'components/ui/quantity-input.jinja' %}
+      {% endwith %}
+    </div>
+  {% endif %}
+</div>

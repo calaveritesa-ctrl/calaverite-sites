@@ -1,0 +1,140 @@
+{#
+  VÉRITÉ — Vitrin theme layout
+  Base: zidsa/growth-theme (MIT). Every platform hook of the base layout is kept:
+  vitrin_head / vitrin_body, region dialog, notify-me + quick-view dialogs,
+  window.layoutConfig, productTranslations, notifyMeTranslations, zidCustomStyles,
+  dist/theme.js, loyalty script, footer_scripts block.
+#}
+{% set card_columns_desktop = settings.product_card_columns_desktop | default('3') %}
+{% set card_columns_mobile = settings.product_card_columns_mobile | default('1') %}
+{% set card_image_aspect_ratio = settings.product_card_image_aspect_ratio | default('portrait') %}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+<!DOCTYPE html>
+<html
+  class="no-js"
+  lang="{{ session.lang | default('ar') }}"
+  dir="{{ session.locale.language.direction | default('rtl' if is_ar else 'ltr') }}"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    {% vitrin_head %}
+
+    {# Font system — Sultan's exception 23/12/2026 «اعتمد»:
+       Amiri = Arabic display only · "VR Sans" (IBM Plex Sans Arabic + IBM Plex Sans) = all UI and small text ·
+       Cormorant Garamond = Latin wordmark and Latin display only. All self-hosted (OFL). #}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'fonts/plex-arabic-arabic-400.woff2' | asset_url }}" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'fonts/cormorant-garamond-latin-500-normal.woff2' | asset_url }}" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'fonts/amiri-arabic-400-normal.woff2' | asset_url }}" />
+    <!-- prettier-ignore-start -->
+    <style>
+      @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url("{{ 'fonts/cormorant-garamond-latin-300-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("{{ 'fonts/cormorant-garamond-latin-400-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("{{ 'fonts/cormorant-garamond-latin-500-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("{{ 'fonts/cormorant-garamond-latin-400-italic.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;src:url("{{ 'fonts/amiri-arabic-400-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;src:url("{{ 'fonts/amiri-arabic-700-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"VR Sans";font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;src:url("{{ 'fonts/plex-arabic-arabic-400.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"VR Sans";font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url("{{ 'fonts/ibm-plex-sans-latin-400-normal.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"VR Sans";font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;src:url("{{ 'fonts/plex-arabic-arabic-500.woff2' | asset_url }}") format("woff2")}
+      @font-face{font-family:"VR Sans";font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url("{{ 'fonts/ibm-plex-sans-latin-500-normal.woff2' | asset_url }}") format("woff2")}
+      :root{
+        --font-family: "VR Sans", system-ui, sans-serif;
+        --background: {{ settings.theme_background | default('#F4EEE4', true) }};
+        --foreground: {{ settings.theme_foreground | default('#1B1917', true) }};
+        --primary: {{ settings.theme_primary | default('#000000', true) }};
+        --primary-foreground: {{ settings.theme_primary_foreground | default('#F4EEE4', true) }};
+        --secondary: {{ settings.theme_secondary | default('#EAE3D7', true) }};
+        --muted: {{ settings.theme_muted | default('#5E5850', true) }};
+        --accent: {{ settings.theme_accent | default('#B98A4B', true) }};
+        --border: {{ settings.theme_border | default('#C9BFAF', true) }};
+        --input: {{ settings.theme_input | default('#5E5850', true) }};
+        --ring: {{ settings.theme_ring | default('#B98A4B', true) }};
+        --radius: 0px;
+        --cols-mobile: {{ card_columns_mobile }};
+        --cols-desktop: {{ card_columns_desktop }};
+      }
+    </style>
+    <!-- prettier-ignore-end -->
+    <link rel="stylesheet" href="{{ 'styles.css?v=vr1.0.0' | asset_url }}" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1.0.22" type="module"></script>
+    {% block head_extra %}{% endblock %}
+    {% if user_custom_css %}
+      <link rel="stylesheet" href="{{ user_custom_css }}" />
+    {% endif %}
+    {# Hreflang pairs (AR default, EN under /en) #}
+    <script>
+      (function(){try{var o=location.origin,p=location.pathname.replace(/^\/(ar|en)(-[a-z]{2})?(?=\/|$)/i,"")||"/";
+      [["ar",o+p],["en",o+"/en"+(p==="/"?"":p)],["x-default",o+p]].forEach(function(e){if(document.querySelector('link[hreflang="'+e[0]+'"]'))return;var l=document.createElement("link");l.rel="alternate";l.hreflang=e[0];l.href=e[1];document.head.appendChild(l)})}catch(e){}})();
+      document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body
+    data-template="{{ session.template }}"
+    data-lang="{{ 'ar' if is_ar else 'en' }}"
+    class="vr min-h-dvh font-sans antialiased"
+  >
+    <a class="vr-skip" href="#main">{{ 'تخطَّ إلى المحتوى' if is_ar else 'Skip to content' }}</a>
+    {% include 'header.jinja' %}
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+
+    {% include 'footer.jinja' %}
+    {% include "vitrin:shared/region_settings_dialog.jinja" %}
+    <div data-nosnippet>{% include 'components/products/notify-me-dialog.jinja' %}</div>
+    {% include 'components/products/quick-view-modal.jinja' %}
+    {% include 'components/verite/consent.jinja' %}
+    <script>
+      window.zidOpenRegionSettingDialog = () => { region_settings_dialog?.open(); };
+    </script>
+    <!-- prettier-ignore-start -->
+    <script>
+      window.layoutConfig = {
+        profileUrl: "{{ url_for('profile') }}",
+        currentLanguage: "{{ session.lang | default('ar') }}",
+        currentCountry: "{{ safeget(session, 'country.code', 'sa') | lower }}",
+        defaultCountryCode: "{{ safeget(store, 'country_code', 'sa') | lower }}"
+      };
+      window.productTranslations = {
+        discount: "{{ _('Discount') }}",
+        remaining: "{{ _('Remaining %s only') }}",
+        sold: "{{ _('Sold more than %s times') }}"
+      };
+      window.storeLowStockEnabled = {{ 'true' if store.settings.products.low_stock_label_enabled else 'false' }};
+      window.storeLowStockThreshold = {{ store.settings.products.low_stock_quantity_threshold | default(10) }};
+      window.notifyMeTranslations = {
+        success: "{{ _('You will be notified when this product is back in stock!') }}",
+        error: "{{ _('Failed to submit. Please try again.') }}",
+        required: "{{ _('Please fill in all required fields') }}",
+        phoneRequired: "{{ _('Phone number is required') }}",
+        phoneTooShort: "{{ _('Phone number is too short') }}",
+        phoneTooLong: "{{ _('Phone number is too long') }}",
+        phoneInvalid: "{{ _('Invalid phone number') }}"
+      };
+      window.zidCustomStyles = {
+        bundle_selection: { fontFamily: "var(--font-family)", fontSize: "15px" },
+        gift_dialog: { fontFamily: "var(--font-family)", fontSize: "15px", primaryColor: "#000000", primaryForeground: "#F4EEE4", backgroundColor: "#F4EEE4", borderRadius: "0px" },
+        region_settings_dialog: { fontFamily: "var(--font-family)", fontSize: "15px", primaryColor: "#000000", primaryForeground: "#F4EEE4", backgroundColor: "#F4EEE4", borderRadius: "0px" }
+      };
+      window.VERITE = {
+        lang: "{{ 'ar' if is_ar else 'en' }}",
+        tiktokPixel: "{{ settings.verite_tiktok_pixel | default('DCIEQMBC77U8QAGHO7A0', true) }}",
+        whatsapp: "{{ settings.verite_whatsapp | default('966559667720', true) }}"
+      };
+    </script>
+    <!-- prettier-ignore-end -->
+    <script defer src="{{ 'dist/theme.js?v=9.52.0' | asset_url }}"></script>
+    <script defer src="{{ 'js/verite.js?v=vr1.0.0' | asset_url }}"></script>
+
+    {% vitrin_body %}
+
+    {% if session.template not in ['product_details', 'cart_page', 'page_details'] and store.settings.checkout.is_loyalty_enabled %}
+      <script>
+        var loyalty_button_direction = "{{ session.locale.language.direction }}";
+        var text_loyalty_rewards = '{{ _("Rewards") }}';
+      </script>
+      <script defer src="{{ 'js/layout-loyalty.js' | asset_url }}"></script>
+    {% endif %}
+    {% block footer_scripts %}{% endblock %}
+  </body>
+</html>

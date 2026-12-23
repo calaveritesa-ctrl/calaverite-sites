@@ -1,0 +1,18 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ page.title }} – {{ store.name }}{% endblock %}
+{% block content %}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+<header class="vr-cat-head">
+  <h1>{{ page.title }}</h1>
+</header>
+<section class="vr-page">
+  <div class="prose prose-theme max-w-none">{{ page.content | safe }}</div>
+</section>
+{% endblock %}
+{% block footer_scripts %}
+  {% if page.slug == 'refund-exchange-policy' or 'refund-exchange-policy' in (request.path | default('')) %}
+    <script defer src="{{ 'js/verite-returns.js?v=vr1.0.0' | asset_url }}"></script>
+  {% else %}
+    <script>if(/\/pages\/refund-exchange-policy\/?$/.test(location.pathname)){var s=document.createElement('script');s.defer=true;s.src="{{ 'js/verite-returns.js?v=vr1.0.0' | asset_url }}";document.body.appendChild(s);}</script>
+  {% endif %}
+{% endblock %}

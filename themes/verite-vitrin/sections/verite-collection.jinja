@@ -1,0 +1,28 @@
+{# VÉRITÉ — the collection shelf. First product is featured. #}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+{% if settings.products and settings.products.results %}
+<section section-id="{{ sectionId }}" class="vr-collection" id="vr-collection" aria-labelledby="vr-col-{{ sectionId }}">
+  <div class="vr-wrap">
+    <header class="vr-head" data-reveal>
+      <span class="vr-caps vr-head__latin">{{ settings.latin_label | default('La Première', true) }}</span>
+      <h2 class="vr-head__title" id="vr-col-{{ sectionId }}">{{ (settings.title_ar | default('المجموعة الأولى', true)) if is_ar else (settings.title_en | default('The first collection', true)) }}</h2>
+    </header>
+    <ul class="vr-moods" aria-label="{{ 'اختر بالمزاج' if is_ar else 'Choose by mood' }}" data-reveal>
+      {% for product in settings.products.results[:5] %}
+        {% set mood = ((product.short_description or '') | striptags | trim).split('.')[0] %}
+        <li><a href="{{ url_for('product_details', slug=product.slug) }}">{{ mood }}<small lang="en">{{ (product.name or '').split('—')[0] | trim }}</small></a></li>
+      {% endfor %}
+    </ul>
+    <div class="vr-shelf">
+      {% for product in settings.products.results[:5] %}
+        {% with featured=loop.first, show_price=false, priority=false %}
+          {% include 'components/verite/product-tile.jinja' %}
+        {% endwith %}
+      {% endfor %}
+    </div>
+    <p class="vr-shelf__note" data-reveal>
+      {{ (settings.note_ar | default('خمسة عطور للجنسين، 50 مل لكل منها، وسعر واحد: 475 ر.س شامل الضريبة.', true)) if is_ar else (settings.note_en | default('Five unisex perfumes, 50 ml each, one price: SAR 475 incl. VAT.', true)) }}
+    </p>
+  </div>
+</section>
+{% endif %}

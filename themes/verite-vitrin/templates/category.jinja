@@ -1,0 +1,38 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ category.name }} – {{ store.name }}{% endblock %}
+{% block content %}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+{% set lp = '' if is_ar else '/en' %}
+<header class="vr-cat-head">
+  <nav class="vr-crumbs" aria-label="{{ 'مسار التصفح' if is_ar else 'Breadcrumb' }}">
+    <a href="{{ lp or '/' }}">{{ 'الرئيسية' if is_ar else 'Home' }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ 'العطور' if is_ar else 'Perfumes' }}</span>
+  </nav>
+  {% set _cn = (category.name or '').split('—') %}
+  {% set _lat = [] %}{% set _ara = [] %}
+  {% for part in _cn %}{% set t = part | trim %}{% if t %}{% if t[0] in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz' %}{% set _ = _lat.append(t) %}{% else %}{% set _ = _ara.append(t) %}{% endif %}{% endif %}{% endfor %}
+  {% if _lat and _ara %}
+    <span class="vr-caps vr-head__latin" lang="fr" style="display:block;margin-top:22px">{{ _lat[0] }}</span>
+    <h1>{{ _ara[0] if is_ar else _lat[0] }}</h1>
+  {% else %}
+    <h1>{{ category.name }}</h1>
+  {% endif %}
+  {% if category.description %}<p>{{ category.description | striptags | replace(' ر.س', '&nbsp;ر.س') | replace('SAR ', 'SAR&nbsp;') | safe }}</p>{% endif %}
+</header>
+<div class="vr-wrap">
+  <div id="products-content">
+    {% if products and products.results and products.results | length > 0 %}
+      <div class="vr-grid">
+        {% for product in products.results %}
+          {% include 'components/products/product-card.jinja' %}
+        {% endfor %}
+      </div>
+      {% set totalPages = ((products.count / (session.query_params.get('page_size') or 24) | int) | round(0, 'ceil')) | int %}
+      {% set currentPage = products.page %}
+      {% if totalPages > 1 %}{% include 'components/products/pagination.jinja' %}{% endif %}
+    {% else %}
+      <p class="vr-empty">{{ 'لا توجد عطور في هذا القسم حاليًا.' if is_ar else 'There are no perfumes here yet.' }}</p>
+    {% endif %}
+  </div>
+</div>
+{% include 'components/verite/guarantee.jinja' %}
+{% endblock %}

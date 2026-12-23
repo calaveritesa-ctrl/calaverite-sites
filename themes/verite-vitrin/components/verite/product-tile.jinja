@@ -1,0 +1,24 @@
+{# Shelf / grid tile. Expects: product, is_ar, featured (bool), show_price (bool), priority (bool) #}
+{% set fr = namespace(tag='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
+{% with p=product %}{% include 'components/verite/parse-fragrance.jinja' %}{% endwith %}
+{% set href = url_for('product_details', slug=product.slug) %}
+<article class="vr-tilewrap" data-reveal>
+  <a class="vr-tile" href="{{ href }}">
+    <span class="vr-tile__stage {{ 'vr-fit-contain' if (fr.img | lower).endswith('.png') }}">
+      {% if fr.img %}
+        <img src="{{ image_url(fr.img, w=900 if featured else 640, q=82, f='auto') }}"
+             srcset="{{ image_url(fr.img, w=480, q=82, f='auto') }} 480w, {{ image_url(fr.img, w=900, q=82, f='auto') }} 900w, {{ image_url(fr.img, w=1400, q=82, f='auto') }} 1400w"
+             sizes="{{ '(min-width:1024px) 45vw, 100vw' if featured else '(min-width:1024px) 28vw, 50vw' }}"
+             alt="VÉRITÉ {{ fr.latin }}" width="900" height="1125"
+             {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
+      {% endif %}
+      {% if featured %}<span class="vr-tile__feature">{{ 'عطر الدار' if is_ar else 'The house signature' }}</span>{% endif %}
+    </span>
+    <span class="vr-tile__meta">
+      <span class="vr-caps vr-tile__name">{{ fr.latin }}</span>
+      {% if is_ar and fr.ar %}<span class="vr-tile__ar">{{ fr.ar }}</span>{% endif %}
+      {% if fr.tag %}<span class="vr-tile__tag">{{ fr.tag }}</span>{% endif %}
+      {% if show_price %}<span class="vr-card__price">{{ product.formatted_sale_price or product.formatted_price }}</span>{% endif %}
+    </span>
+  </a>
+</article>

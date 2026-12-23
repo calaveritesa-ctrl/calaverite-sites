@@ -1,0 +1,12 @@
+{# Cookie consent — same storage key (vr_consent_v1) and TikTok consent behaviour as the live store #}
+{% set is_ar = (session.lang | default('ar')) != 'en' %}
+<div class="vr-consent" data-vr-consent role="region" aria-label="{{ 'ملفات تعريف الارتباط' if is_ar else 'Cookies' }}">
+  <p style="margin:0">
+    {{ 'نستخدم ملفات ضرورية لتشغيل المتجر، وبموافقتك أدوات لقياس الإعلانات.' if is_ar else 'We use essential cookies to run the store and, with your consent, tools to measure our advertising.' }}
+    <a href="{{ '' if is_ar else '/en' }}/pages/privacy-policy" style="color:inherit">{{ 'سياسة الخصوصية' if is_ar else 'Privacy policy' }}</a>
+  </p>
+  <div class="vr-consent__actions">
+    <button type="button" class="vr-btn" data-vr-consent-choice="all">{{ 'قبول الكل' if is_ar else 'Accept all' }}</button>
+    <button type="button" class="vr-btn vr-btn--ghost" data-vr-consent-choice="essential">{{ 'الضرورية فقط' if is_ar else 'Essential only' }}</button>
+  </div>
+</div>
