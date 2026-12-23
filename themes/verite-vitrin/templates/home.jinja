@@ -24,10 +24,14 @@
       {% set small = image_url(s.image_mobile or s.image, w=900, q=84, f='auto') %}
       <section class="vr-hero" data-vr-hero-slide {% if not loop.first %}hidden{% endif %} aria-labelledby="vr-hero-{{ loop.index }}">
         <figure class="vr-hero__fig">
+          {% if s.video_webm or s.video_mp4 %}
+            {% with v_webm=s.video_webm, v_mp4=s.video_mp4, v_poster=big, v_label=((s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or ''))), v_eager=loop.first %}{% include 'components/verite/video.jinja' %}{% endwith %}
+          {% else %}
           <picture>
             <source media="(min-width:1024px)" srcset="{{ big }}" />
             <img src="{{ small }}" alt="{{ (s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or '')) }}" width="900" height="1125" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
           </picture>
+          {% endif %}
         </figure>
         <div class="vr-hero__copy">
           <span class="vr-hero__name vr-latin vr-block" id="vr-hero-{{ loop.index }}">{{ s.name }}</span>

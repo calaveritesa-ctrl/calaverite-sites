@@ -1,0 +1,12 @@
+{# House video slot. Muted, looped, inline, never with sound. Plays only while on screen; never plays under
+   reduced motion or save-data (the poster stays, with a play control). The parent sets the box size (zero CLS).
+   Expects: v_webm, v_mp4 (URLs, either may be empty), v_poster (URL), v_label (accessible name), v_eager (bool). #}
+<div class="vr-vid" data-vr-video>
+  <video muted loop playsinline disablepictureinpicture preload="{{ 'metadata' if v_eager else 'none' }}"
+         poster="{{ v_poster }}" aria-label="{{ v_label }}" width="900" height="1125">
+    {% if v_webm %}<source src="{{ v_webm }}" type="video/webm" />{% endif %}
+    {% if v_mp4 %}<source src="{{ v_mp4 }}" type="video/mp4" />{% endif %}
+  </video>
+  <button type="button" class="vr-vid__toggle" data-vr-video-toggle aria-pressed="false"
+          data-play="{{ 'تشغيل' if is_ar else 'Play' }}" data-pause="{{ 'إيقاف' if is_ar else 'Pause' }}">{{ 'تشغيل' if is_ar else 'Play' }}</button>
+</div>

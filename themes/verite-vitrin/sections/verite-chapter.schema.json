@@ -1,13 +1,87 @@
 {
   "template": "sections/verite-chapter.jinja",
-  "name": { "ar": "VÉRITÉ — قصة عطر", "en": "VÉRITÉ — Perfume story" },
+  "name": {
+    "ar": "VÉRITÉ — قصة عطر",
+    "en": "VÉRITÉ — Perfume story"
+  },
   "icon": "book-open-line",
   "settings": [
-    { "id": "products", "type": "products", "label": { "ar": "العطر (يُعرض الأول فقط)", "en": "Perfume (the first one is shown)" } },
-    { "id": "image", "type": "image", "label": { "ar": "صورة الحملة 4:5", "en": "Campaign image 4:5" }, "info": { "ar": "تُستخدم صورة المنتج إن تُركت فارغة", "en": "The product image is used if empty" } },
-    { "id": "alt_ar", "type": "text", "label": { "ar": "وصف الصورة لقارئ الشاشة (عربي)", "en": "Image description (Arabic)" } },
-    { "id": "alt_en", "type": "text", "label": { "ar": "وصف الصورة لقارئ الشاشة (إنجليزي)", "en": "Image description (English)" } },
-    { "id": "flip", "type": "checkbox", "label": { "ar": "الصورة في الجهة الأخرى", "en": "Image on the other side" }, "default": false }
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "العطر (يُعرض الأول فقط)",
+        "en": "Perfume (the first one is shown)"
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "صورة الحملة 4:5",
+        "en": "Campaign image 4:5"
+      },
+      "info": {
+        "ar": "تُستخدم صورة المنتج إن تُركت فارغة",
+        "en": "The product image is used if empty"
+      }
+    },
+    {
+      "id": "house_film",
+      "type": "checkbox",
+      "label": {
+        "ar": "استخدم فيلم NOIR المضمّن في الثيم",
+        "en": "Use the NOIR film bundled with the theme"
+      },
+      "default": false
+    },
+    {
+      "id": "video_webm",
+      "type": "text",
+      "label": {
+        "ar": "رابط فيديو WebM (اختياري)",
+        "en": "Video URL, WebM (optional)"
+      }
+    },
+    {
+      "id": "video_mp4",
+      "type": "text",
+      "label": {
+        "ar": "رابط فيديو MP4 (اختياري)",
+        "en": "Video URL, MP4 (optional)"
+      },
+      "info": {
+        "ar": "فيديو صامت يتكرر ويعمل عند ظهوره فقط. صورة الحملة أعلاه غلافه.",
+        "en": "Muted loop that plays only while on screen. The campaign image above is its poster."
+      }
+    },
+    {
+      "id": "alt_ar",
+      "type": "text",
+      "label": {
+        "ar": "وصف الصورة لقارئ الشاشة (عربي)",
+        "en": "Image description (Arabic)"
+      }
+    },
+    {
+      "id": "alt_en",
+      "type": "text",
+      "label": {
+        "ar": "وصف الصورة لقارئ الشاشة (إنجليزي)",
+        "en": "Image description (English)"
+      }
+    },
+    {
+      "id": "flip",
+      "type": "checkbox",
+      "label": {
+        "ar": "الصورة في الجهة الأخرى",
+        "en": "Image on the other side"
+      },
+      "default": false
+    }
   ],
-  "meta": { "type": "products" }
+  "meta": {
+    "type": "products"
+  }
 }

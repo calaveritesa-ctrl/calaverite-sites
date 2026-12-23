@@ -358,3 +358,13 @@ body.vr .badge { border-radius: 0; }
 .vr-social { display: flex; gap: 8px; align-items: center; color: var(--vr-mute); flex-wrap: wrap; }
 @media (max-width: 899px) { .vr-footer__top > div:last-child { grid-column: 1 / -1; } }
 @media (min-width: 1024px) { .vr-gal__slide:nth-child(even):last-child { grid-column: 1 / -1; aspect-ratio: 5 / 4; } }
+
+/* ---------- video slots (hero, story, PDP gallery) ---------- */
+.vr-vid { position: relative; width: 100%; height: 100%; }
+.vr-vid video { width: 100%; height: 100%; object-fit: cover; object-position: var(--vr-vpos, 50% 50%); display: block; background: #1d1f17; }
+.vr-vid__toggle {
+  position: absolute; bottom: 14px; inset-inline-end: 14px; min-height: 36px; padding: 0 14px;
+  background: rgba(251, 251, 249, .88); color: var(--vr-ink); border: 0; font: 400 12.5px/1 var(--vr-ui); cursor: pointer;
+}
+.vr-vid__toggle:hover { background: var(--vr-paper); }
+.vr-gal__slide .vr-vid video { background: var(--vr-stone); }

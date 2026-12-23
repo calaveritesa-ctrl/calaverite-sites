@@ -11,11 +11,12 @@ with sync_playwright() as p:
     for y in range(0, h, 600):
         pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(120)
     pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(400)
+    pg.wait_for_function("[...document.images].every(i=>i.complete)", timeout=30000)
     pg.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))")
     pg.wait_for_timeout(600)
     pg.wait_for_timeout(1200)
     pg.add_style_tag(content=".vr-consent{display:none!important} .vr-sticky{display:none!important}")
-    pg.evaluate("document.querySelectorAll('video').forEach(v=>{v.pause();try{v.currentTime=5}catch(e){}})")
+    pg.evaluate("document.querySelectorAll('video').forEach(v=>{v.pause()})")
     pg.wait_for_timeout(800)
     pg.wait_for_timeout(300)
     pg.screenshot(path=out, full_page=full)

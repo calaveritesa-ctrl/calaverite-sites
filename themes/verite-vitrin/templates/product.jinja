@@ -18,6 +18,8 @@
 {% set fr = namespace(tag='', mood='', rest='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
 {% with p=product %}{% include 'components/verite/parse-fragrance.jinja' %}{% endwith %}
 {% set images = product.images or [] %}
+{% set _pv = [] %}{% for pv in (settings.verite_pdp_videos or []) if pv.slug and pv.slug == product.slug and (pv.video_webm or pv.video_mp4) %}{% set _ = _pv.append(1) %}{% endfor %}
+{% set slide_count = images | length + _pv | length %}
 
 <article class="vr-pdp" data-has-preorder="{{ 'true' if has_preorder else 'false' }}" data-can-preorder="{{ 'true' if can_preorder else 'false' }}" data-stock-behavior="{{ preorder_stock_behavior or '' }}">
   <div class="vr-pdp__top" id="product-main-section">
@@ -37,10 +39,15 @@
         {% else %}
           <figure class="vr-gal__slide"></figure>
         {% endfor %}
+        {% for pv in (settings.verite_pdp_videos or []) if pv.slug and pv.slug == product.slug and (pv.video_webm or pv.video_mp4) %}
+          <figure class="vr-gal__slide vr-gal__slide--video">
+            {% with v_webm=pv.video_webm, v_mp4=pv.video_mp4, v_poster=(image_url(pv.poster, w=1200, q=86, f='auto') if pv.poster else ''), v_label=('VÉRITÉ ' ~ fr.latin), v_eager=false %}{% include 'components/verite/video.jinja' %}{% endwith %}
+          </figure>
+        {% endfor %}
       </div>
-      {% if images | length > 1 %}
-        <div class="vr-gal__dots" data-vr-dots aria-hidden="true">{% for im in images %}<span class="{{ 'is-on' if loop.first }}"></span>{% endfor %}</div>
-        <span class="vr-gal__count" data-vr-count aria-hidden="true">1 / {{ images | length }}</span>
+      {% if slide_count > 1 %}
+        <div class="vr-gal__dots" data-vr-dots aria-hidden="true">{% for i in range(slide_count) %}<span class="{{ 'is-on' if loop.first }}"></span>{% endfor %}</div>
+        <span class="vr-gal__count" data-vr-count aria-hidden="true">1 / {{ slide_count }}</span>
       {% endif %}
     </div>
 

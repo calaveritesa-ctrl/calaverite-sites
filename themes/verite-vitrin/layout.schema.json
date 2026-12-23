@@ -78,6 +78,26 @@
               }
             },
             {
+              "id": "video_webm",
+              "type": "text",
+              "label": {
+                "ar": "رابط فيديو WebM (اختياري)",
+                "en": "Video URL, WebM (optional)"
+              }
+            },
+            {
+              "id": "video_mp4",
+              "type": "text",
+              "label": {
+                "ar": "رابط فيديو MP4 (اختياري)",
+                "en": "Video URL, MP4 (optional)"
+              },
+              "info": {
+                "ar": "فيديو صامت يتكرر. تبقى الصورة غلافًا له.",
+                "en": "Muted loop. The image above is its poster."
+              }
+            },
+            {
               "id": "name",
               "type": "text",
               "label": {
@@ -128,6 +148,60 @@
               "label": {
                 "ar": "وصف الصورة لقارئ الشاشة (إنجليزي)",
                 "en": "Image description for screen readers (English)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdp_videos",
+          "type": "list",
+          "label": {
+            "ar": "فيديو في معرض صفحة المنتج",
+            "en": "Video in the product gallery"
+          },
+          "item_label": {
+            "ar": "عطر",
+            "en": "Perfume"
+          },
+          "settings": [
+            {
+              "id": "slug",
+              "type": "text",
+              "label": {
+                "ar": "رابط المنتج المختصر (slug)",
+                "en": "Product slug"
+              },
+              "info": {
+                "ar": "مثال: verite-noir-perfume",
+                "en": "e.g. verite-noir-perfume"
+              }
+            },
+            {
+              "id": "poster",
+              "type": "image",
+              "label": {
+                "ar": "صورة الغلاف 4:5",
+                "en": "Poster image 4:5"
+              }
+            },
+            {
+              "id": "video_webm",
+              "type": "text",
+              "label": {
+                "ar": "رابط فيديو WebM (اختياري)",
+                "en": "Video URL, WebM (optional)"
+              }
+            },
+            {
+              "id": "video_mp4",
+              "type": "text",
+              "label": {
+                "ar": "رابط فيديو MP4 (اختياري)",
+                "en": "Video URL, MP4 (optional)"
+              },
+              "info": {
+                "ar": "فيديو صامت يتكرر. تبقى الصورة غلافًا له.",
+                "en": "Muted loop. The image above is its poster."
               }
             }
           ]

@@ -3,7 +3,7 @@
  * 1. TikTok pixel with consent (key vr_consent_v1, pixel from settings)
  * 2. Consent banner
  * 3. Language switch (AR at /, EN at /en)
- * 4. Campaign hero rotation per visit (theme setting)
+ * 4. Campaign hero rotation per visit (theme setting) + video slots
  * 5. «السلة (n)» count in the header
  * 6. PDP: gallery dots/counter + mobile sticky buy bar
  */
@@ -86,6 +86,24 @@
       try { i = (parseInt(sessionStorage.getItem("vr_hero_i") || "-1", 10) + 1) % slides.length; sessionStorage.setItem("vr_hero_i", String(i)); } catch (x) { i = Math.floor(Math.random() * slides.length); }
       slides.forEach(function (s, k) { s.hidden = k !== i; if (k === i) { var im = s.querySelector("img"); if (im) im.loading = "eager"; } });
     }
+
+    /* 4b. Video slots: muted loops that play only on screen; never under reduced motion or save-data */
+    var saveData = navigator.connection && navigator.connection.saveData;
+    document.querySelectorAll("[data-vr-video]").forEach(function (box) {
+      var v = box.querySelector("video"), btn = box.querySelector("[data-vr-video-toggle]"), held = !!(reduce || saveData);
+      if (!v) return;
+      v.muted = true;
+      function label() { if (!btn) return; var on = !v.paused; btn.textContent = on ? btn.dataset.pause : btn.dataset.play; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+      function play() { if (v.preload === "none") v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); }
+      v.addEventListener("play", label); v.addEventListener("pause", label);
+      if (btn) btn.addEventListener("click", function () { if (v.paused) { held = false; play(); } else { held = true; v.pause(); } });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+          en.forEach(function (x) { if (x.isIntersecting && !held) play(); else if (!x.isIntersecting && !v.paused) v.pause(); });
+        }, { threshold: 0.25 }).observe(box);
+      } else if (!held) play();
+      label();
+    });
 
     /* 5. «السلة (n)»: mirror the base theme's cart badge into the header words */
     var badge = document.querySelector("[data-cart-badge]");
