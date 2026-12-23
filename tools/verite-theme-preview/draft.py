@@ -111,7 +111,11 @@ if all(len(v) == 72 for v in TURN.values()):
     for size, files in TURN.items():
         os.makedirs(os.path.join(OUT_DIR, "img", "turn", size))
         for i, f in enumerate(files):
-            Image.open(f).save(os.path.join(OUT_DIR, "img", "turn", size, "%02d.webp" % i), "WEBP", quality=86, method=4)
+            dst = os.path.join(OUT_DIR, "img", "turn", size, "%02d.webp" % i)
+            if f.lower().endswith(".webp"):
+                shutil.copyfile(f, dst)  # already web-ready: no second lossy pass over the label
+            else:
+                Image.open(f).save(dst, "WEBP", quality=86, method=4)
     g["os"].environ["VR_SETTINGS"] = '{"verite_turn_frames": "img/turn/1200/{n}.webp", "verite_turn_name": "ONYX", "verite_turn_count": "72"}'
     print("bottle turn: enabled")
 else:

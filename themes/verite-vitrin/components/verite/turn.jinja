@@ -12,7 +12,7 @@
 {% if not t_line and t_name | upper == 'ONYX' %}{% set t_line = 'يقظةٌ ليمونية' if is_ar else 'Lemon Awakening' %}{% endif %}
 {% set t_front = t_frames | replace('{n}', '00') %}
 {% set t_front_s = t_small | replace('{n}', '00') if t_small else '' %}
-<link rel="stylesheet" href="{{ 'css/verite-turn.css?v=vr1.0.0' | asset_url }}" />
+<link rel="stylesheet" href="{{ 'css/verite-turn.css?v=vr1.0.1' | asset_url }}" />
 <section class="vr-turn" data-vr-turn
          data-frames="{{ t_frames | e }}" data-frames-mobile="{{ t_small | e }}"
          data-count="{{ settings.verite_turn_count | default(72, true) }}"
@@ -20,7 +20,7 @@
   <div class="vr-turn__stage">
     <figure class="vr-turn__fig">
       <img class="vr-turn__still" src="{{ t_front_s or t_front }}"
-           {% if t_front_s %}srcset="{{ t_front_s }} 600w, {{ t_front }} 1200w" sizes="(min-width:1024px) 72vh, 86vw"{% endif %}
+           {% if t_front_s %}srcset="{{ t_front_s }} 600w, {{ t_front }} 1200w" sizes="(min-width:1024px) 72vh, 118vw"{% endif %}
            alt="{{ ('قارورة ' ~ (t_name or 'VÉRITÉ') ~ ' من الأمام') if is_ar else ('The ' ~ (t_name or 'VÉRITÉ') ~ ' bottle, front') }}"
            width="1200" height="1200" loading="lazy" decoding="async" />
       <canvas class="vr-turn__cv" data-vr-turn-canvas aria-hidden="true"></canvas>
@@ -33,5 +33,5 @@
     {% endif %}
   </div>
 </section>
-<script defer src="{{ 'js/verite-turn.js?v=vr1.0.0' | asset_url }}"></script>
+<script defer src="{{ 'js/verite-turn.js?v=vr1.0.1' | asset_url }}"></script>
 {% endif %}

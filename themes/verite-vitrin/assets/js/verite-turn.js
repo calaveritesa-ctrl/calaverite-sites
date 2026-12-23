@@ -2,7 +2,8 @@
  * VÉRITÉ — bottle turn on scroll (home). No dependencies.
  * One full turn (front → front) across the section's scroll; frames drawn to a canvas.
  * Frames preload progressively once the section is near (front, then every 12th, 6th, 3rd, then the rest),
- * so a coarse turn works early and any subset that exists is enough. Light 600 px set on phones and Save-Data.
+ * so a coarse turn works early and any subset that exists is enough. Light 600 px set on phones and Save-Data; on a sharp phone screen the one frame the
+ * bottle rests on is then redrawn from the 1200 px set (not under Save-Data), so the label stays crisp.
  * Under prefers-reduced-motion nothing loads beyond the still front frame and nothing moves.
  */
 (function () {
@@ -24,6 +25,7 @@
   if (!tpl || tpl.indexOf("{n}") < 0) return;
 
   var frames = new Array(N), ok = new Array(N), nOk = 0, nDone = 0, started = false;
+  var full = sec.getAttribute("data-frames"), sharpT = 0;
   var target = 0, pos = 0, shown = -1, raf = 0, near = false, live = false;
 
   function pad(i) { return (i < 10 ? "0" : "") + i; }
@@ -50,6 +52,22 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
     if (!live && nOk >= 2) { live = true; sec.classList.add("is-live"); }
+    if (light && !conn.saveData && canvas.width > 600) { clearTimeout(sharpT); sharpT = setTimeout(sharpen, 140); }
+  }
+
+  /* nothing has been drawn for a moment: swap the resting frame for its 1200 px original */
+  function sharpen() {
+    var i = shown, im = new Image();
+    if (i < 0 || !full) return;
+    im.onload = function () {
+      var put = function () {
+        if (i !== shown) return;   // moved on meanwhile
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+      };
+      if (im.decode) im.decode().then(put, put); else put();
+    };
+    im.src = full.replace("{n}", pad(i));
   }
 
   /* scroll progress 0..1 across the section → one full turn (N frames, last step lands on the front again) */
@@ -86,7 +104,7 @@
       im.decoding = "async";
       if ("fetchPriority" in im) im.fetchPriority = i === 0 ? "high" : "low";
       im.onload = function () {
-        var fin = function () { frames[i] = im; ok[i] = true; nOk++; if (nOk === 1) size(); shown = -1; draw(); settle(); };
+        var fin = function () { frames[i] = im; ok[i] = true; nOk++; if (nOk === 1) size(); draw(); settle(); };
         if (im.decode) im.decode().then(fin, fin); else fin();
       };
       im.onerror = settle;   // a missing frame is skipped; its neighbours stand in

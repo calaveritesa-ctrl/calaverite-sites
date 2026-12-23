@@ -2,7 +2,8 @@
    Static by default (no JS, reduced motion): the front frame on stone, normal height.
    With JS and motion allowed: a ~190–200vh section with a sticky stage; js/verite-turn.js draws the
    frame for the scroll position to the canvas. The height is set before first paint (html.js is
-   added in the head), so nothing shifts. Only opacity is transitioned; the turn itself is canvas drawing. */
+   added in the head), so nothing shifts. Still → canvas is an instant swap (a cross-fade lets
+   the background through the black bottle); the turn itself is canvas drawing. */
 .vr-turn { position: relative; background: var(--vr-stone); border-top: 1px solid var(--vr-line); }
 .vr-turn__stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 56px var(--vr-gutter) 64px; }
 .vr-turn__fig { margin: 0; position: relative; flex: none; width: min(86vw, 520px); aspect-ratio: 1 / 1; }
@@ -33,7 +34,6 @@
   /* phones: the frame is mostly air around the bottle, so it may run wider than the screen (clipped by the stage) */
   html.js .vr-turn__stage { overflow: clip; }
   html.js .vr-turn__fig { width: min(118vw, calc(100svh - var(--vr-header-h) - 150px)); }
-  .vr-turn__cv, .vr-turn__still { transition: opacity .7s var(--vr-ease-out, ease-out); }
   @media (min-width: 1024px) {
     html.js .vr-turn { height: 200vh; }
     html.js .vr-turn__fig { width: min(46vw, 760px, calc(100svh - var(--vr-header-h) - 190px)); }
