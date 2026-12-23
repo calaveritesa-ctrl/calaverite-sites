@@ -3,76 +3,69 @@
 {% block title %}{{ store.name }}{% endblock %}
 
 {% block head_extra %}
-  <link rel="preload" as="image" href="{{ 'media/verite-noir-film-900.webp' | asset_url }}" media="(max-width: 899px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="{{ 'media/verite-noir-film-1350.webp' | asset_url }}" media="(min-width: 900px)" fetchpriority="high" />
+  {% if not (settings.verite_hero_slides or []) %}
+    <link rel="preload" as="image" href="{{ 'media/onyx-campaign-900.webp' | asset_url }}" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="{{ 'media/onyx-campaign-1600.webp' | asset_url }}" media="(min-width: 1024px)" fetchpriority="high" />
+  {% endif %}
 {% endblock %}
 
 {% block content %}
   {% set is_ar = (session.lang | default('ar')) != 'en' %}
   {% set lp = '' if is_ar else '/en' %}
   {% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
-  {% set poster_sm = image_url(settings.verite_hero_poster, w=900, q=82, f='auto') if settings.verite_hero_poster else ('media/verite-noir-film-900.webp' | asset_url) %}
-  {% set poster_lg = image_url(settings.verite_hero_poster, w=1400, q=82, f='auto') if settings.verite_hero_poster else ('media/verite-noir-film-1350.webp' | asset_url) %}
+  {% set slides = settings.verite_hero_slides or [] %}
+  {% set rotate = (settings.verite_hero_mode | default('first')) == 'rotate' and slides | length > 1 %}
 
-  {# ───────────── 1. Hero: the NOIR film, in amber light ───────────── #}
-  <section class="vr-hero vr-dark" aria-labelledby="vr-hero-title">
-    <div class="vr-hero__stage">
-      <video class="vr-hero__media" data-vr-film autoplay muted loop playsinline preload="metadata"
-             poster="{{ poster_lg }}" aria-hidden="true" width="1350" height="1080">
-        <source media="(min-width: 900px)" src="{{ settings.verite_hero_video_webm | default('media/verite-noir-film-1350.webm' | asset_url, true) }}" type="video/webm" />
-        <source media="(min-width: 900px)" src="{{ settings.verite_hero_video_mp4 | default('media/verite-noir-film-1350.mp4' | asset_url, true) }}" type="video/mp4" />
-        <source src="{{ 'media/verite-noir-film-900.webm' | asset_url }}" type="video/webm" />
-        <source src="{{ 'media/verite-noir-film-900.mp4' | asset_url }}" type="video/mp4" />
-      </video>
-      <noscript><img class="vr-hero__media" src="{{ poster_sm }}" alt="" /></noscript>
-      <button type="button" class="vr-link vr-hero__toggle" data-vr-film-toggle aria-pressed="false"
-              data-play="{{ 'تشغيل الفيلم' if is_ar else 'Play film' }}" data-pause="{{ 'إيقاف الفيلم' if is_ar else 'Pause film' }}"
-              style="background:none;border:0;color:inherit;cursor:pointer;font-size:13px">
-        <span data-l>{{ 'إيقاف الفيلم' if is_ar else 'Pause film' }}</span>
-      </button>
-    </div>
-    <div class="vr-hero__copy">
-      <span class="vr-hero__kicker">{{ 'دار عطور خاصة' if is_ar else 'A private perfume house' }}</span>
-      <h1 class="vr-display vr-hero__title" id="vr-hero-title">
-        {% if is_ar %}{{ settings.verite_hero_title_ar | default('خمسة عطور.<br>واحدٌ منها يشبهك.', true) | safe }}{% else %}{{ settings.verite_hero_title_en | default('Five perfumes.<br>One of them is yours.', true) | safe }}{% endif %}
-      </h1>
-      <p class="vr-hero__sub">
-        {{ (settings.verite_hero_sub_ar | default('كل عطر من تصميم الدار، وتصلك عيّنته معه.', true)) if is_ar else (settings.verite_hero_sub_en | default('Each perfume is our own design, and its sample comes with it.', true)) }}
-      </p>
-      <div class="vr-hero__actions">
-        <a class="vr-btn vr-btn--ghost" href="{{ lp ~ collection_url }}">{{ 'اختر عطرك' if is_ar else 'Find your perfume' }}</a>
+  {# ───────────── 1. Campaign hero: one perfume, its campaign image, one line ───────────── #}
+  {% if slides | length > 0 %}
+    {% for s in slides %}
+      {% if loop.first or rotate %}
+      {% set big = image_url(s.image, w=1600, q=84, f='auto') %}
+      {% set small = image_url(s.image_mobile or s.image, w=900, q=84, f='auto') %}
+      <section class="vr-hero" data-vr-hero-slide {% if not loop.first %}hidden{% endif %} aria-labelledby="vr-hero-{{ loop.index }}">
+        <figure class="vr-hero__fig">
+          <picture>
+            <source media="(min-width:1024px)" srcset="{{ big }}" />
+            <img src="{{ small }}" alt="{{ (s.alt_ar if is_ar else s.alt_en) or ('VÉRITÉ ' ~ (s.name or '')) }}" width="900" height="1125" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
+          </picture>
+        </figure>
+        <div class="vr-hero__copy">
+          <span class="vr-hero__name vr-latin vr-block" id="vr-hero-{{ loop.index }}">{{ s.name }}</span>
+          {% set line = s.line_ar if is_ar else s.line_en %}
+          {% if line %}<h1 class="vr-hero__line">{{ line }}</h1>{% else %}<h1 class="vr-sr">VÉRITÉ</h1>{% endif %}
+          {% if s.url %}<a class="vr-link" href="{{ lp ~ s.url if not s.url.startswith('http') else s.url }}">{{ ('اكتشف ' ~ s.name) if is_ar else ('Discover ' ~ s.name) }}</a>{% endif %}
+        </div>
+      </section>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {# Fallback until campaign images are set in the Theme Editor: the ONYX campaign shipped with the theme.
+       The line is ONYX's mood line from its Zid short description. #}
+    <section class="vr-hero" aria-labelledby="vr-hero-1">
+      <figure class="vr-hero__fig">
+        <picture>
+          <source media="(min-width:1024px)" srcset="{{ 'media/onyx-campaign-1600.webp' | asset_url }}" />
+          <img src="{{ 'media/onyx-campaign-900.webp' | asset_url }}" alt="{{ 'زجاجة ONYX على رخام زيتي في شعاع ضوء' if is_ar else 'The ONYX bottle on olive marble in a shaft of light' }}" width="900" height="1125" fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+      <div class="vr-hero__copy">
+        <span class="vr-hero__name vr-latin vr-block" id="vr-hero-1">ONYX</span>
+        <h1 class="vr-hero__line">{{ 'يقظةٌ ليمونية.' if is_ar else 'Lemon Awakening.' }}</h1>
+        <a class="vr-link" href="{{ url_for('product_details', slug='verite-onyx-perfume') }}">{{ 'اكتشف ONYX' if is_ar else 'Discover ONYX' }}</a>
       </div>
-    </div>
-  </section>
+    </section>
+  {% endif %}
 
-  {# ───────────── 2. Statement ───────────── #}
-  <section class="vr-statement" aria-label="{{ 'عن الدار' if is_ar else 'About the house' }}">
-    <div data-reveal>
-      <span class="vr-caps vr-statement__mark">VÉRITÉ</span>
-      <span class="vr-rule" aria-hidden="true"></span>
-      <p class="vr-statement__text">
-        {{ 'نصمّم عطورنا بأنفسنا، ونكتفي بخمسة. ومع كل عطرٍ عيّنته؛ تجرّبها قبل أن تفتح العلبة.' if is_ar else 'We design our perfumes ourselves, and we stop at five. Each one travels with its sample, so you try it before you open the box.' }}
-      </p>
-    </div>
-  </section>
-
-  {# ───────────── 3. Merchant sections: collection shelf + fragrance chapters ───────────── #}
-  <h2 class="vr-sr">{{ 'العطور' if is_ar else 'The perfumes' }}</h2>
+  {# ───────────── 2. Merchant sections: «العطور» grid + one story per perfume ───────────── #}
   {% template_components %}
 
-  {# ───────────── 4. The Golden Guarantee ───────────── #}
+  {# ───────────── 3. The Golden Guarantee ───────────── #}
   {% include 'components/verite/guarantee.jinja' %}
 
-  {# ───────────── 5. Closing ───────────── #}
+  {# ───────────── 4. Closing ───────────── #}
   <section class="vr-closing" aria-label="VÉRITÉ">
-    <img class="vr-closing__img" src="{{ 'media/hero-strip-1500.webp' | asset_url }}"
-         srcset="{{ 'media/hero-strip-900.webp' | asset_url }} 900w, {{ 'media/hero-strip-1500.webp' | asset_url }} 1500w"
-         sizes="100vw" alt="{{ 'عطور VÉRITÉ الخمسة: EMBER وAURUM وONYX وNOIR وSIGNATURE' if is_ar else 'The five VÉRITÉ perfumes: EMBER, AURUM, ONYX, NOIR and SIGNATURE' }}"
-         width="1500" height="1500" loading="lazy" decoding="async" />
-    <div class="vr-wrap" data-reveal>
-      <p class="vr-closing__mark" aria-hidden="true">VÉRITÉ</p>
-      <p class="vr-closing__line">{{ 'دار عطور خاصة. اختر بالمزاج.' if is_ar else 'A private perfume house. Choose by mood.' }}</p>
-      <a class="vr-btn vr-btn--ghost" href="{{ lp ~ collection_url }}">{{ 'شاهد العطور الخمسة' if is_ar else 'See the five perfumes' }}</a>
-    </div>
+    <p class="vr-closing__mark vr-latin" aria-hidden="true">VÉRITÉ</p>
+    <p class="vr-closing__line">{{ 'دار عطور خاصة. اختر بالمزاج.' if is_ar else 'A private perfume house. Choose by mood.' }}</p>
+    <a class="vr-link" href="{{ lp ~ collection_url }}">{{ 'العطور' if is_ar else 'The perfumes' }}</a>
   </section>
 {% endblock %}

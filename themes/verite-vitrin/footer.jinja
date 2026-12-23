@@ -1,4 +1,4 @@
-{# VÉRITÉ footer — legal line, e-commerce authentication (certificate number only, no QR), payments, WhatsApp. #}
+{# VÉRITÉ footer v2 — legal line, e-commerce authentication (certificate number only, no QR), payments, WhatsApp. #}
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
 {% set lp = '' if is_ar else '/en' %}
 {% set wa = settings.verite_whatsapp | default('966559667720', true) %}
@@ -8,7 +8,7 @@
     <div class="vr-footer__top">
       <div class="vr-footer__brand">
         <a href="{{ lp or '/' }}" class="vr-wordmark" aria-label="VÉRITÉ">VÉRITÉ</a>
-        <p>{{ 'دار عطور خاصة. خمسة عطور من تصميم الدار، ومع كل عطرٍ عيّنته.' if is_ar else 'A private perfume house. Five perfumes of our own design, each with its sample.' }}</p>
+        <p>{{ 'دار عطور خاصة. عطور من تصميم الدار، ومع كل عطرٍ عيّنته.' if is_ar else 'A private perfume house. Perfumes of our own design, each with its sample.' }}</p>
       </div>
       <div>
         <h2>{{ 'الدار' if is_ar else 'The House' }}</h2>
@@ -31,18 +31,16 @@
       <div>
         <h2>{{ 'تواصل' if is_ar else 'Contact' }}</h2>
         <ul>
-          <li><a href="https://wa.me/{{ wa }}" rel="noopener">{{ 'واتساب' if is_ar else 'WhatsApp' }} <span dir="ltr">+966 55 966 7720</span></a></li>
+          <li><a href="https://wa.me/{{ wa }}" rel="noopener">{{ "واتساب" if is_ar else "WhatsApp" }}&nbsp;<bdi dir="ltr">+966 55 966 7720</bdi></a></li>
           <li><a href="mailto:retail@calaverite.sa">retail@calaverite.sa</a></li>
-          <li><a href="https://www.instagram.com/verite_sa" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@verite.sa" rel="noopener">TikTok</a></li>
-          <li><a href="https://www.snapchat.com/add/verite" rel="noopener">Snapchat</a></li>
+          <li class="vr-social"><a href="https://www.instagram.com/verite_sa" rel="noopener">Instagram</a><span aria-hidden="true">·</span><a href="https://www.tiktok.com/@verite.sa" rel="noopener">TikTok</a><span aria-hidden="true">·</span><a href="https://www.snapchat.com/add/verite" rel="noopener">Snapchat</a></li>
         </ul>
       </div>
     </div>
 
     <div class="vr-footer__trust">
       <p class="vr-ecauth" data-vr-badge="1">
-        <svg viewBox="0 0 32 32" fill="none" stroke="#C9A46A" stroke-width="1" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><circle cx="16" cy="16" r="11.5" stroke-opacity=".55"/><path d="M11 16.4l3.4 3.3 6.6-7.2"/></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="#9A8A62" stroke-width="1" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><circle cx="16" cy="16" r="11.5" stroke-opacity=".55"/><path d="M11 16.4l3.4 3.3 6.6-7.2"/></svg>
         <span>{{ 'متجر موثّق، شهادة رقم' if is_ar else 'Verified store, certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>. {{ 'عطور مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Perfumes notified to the Saudi Food and Drug Authority.' }}</span>
       </p>
       <p class="vr-pay">{{ 'مدى، Apple Pay، البطاقات، تابي، تمارا' if is_ar else 'mada, Apple Pay, cards, Tabby, Tamara' }}</p>

@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} – {{ store.name }}{% endblock %}
 {% block content %}
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
-<header class="vr-cat-head">
+<header class="vr-pagehead">
   <h1>{{ page.title }}</h1>
 </header>
 <section class="vr-page">

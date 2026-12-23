@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))")
     pg.wait_for_timeout(600)
     pg.wait_for_timeout(1200)
-    pg.add_style_tag(content=".js [data-reveal]{opacity:1!important;transform:none!important} .vr-consent{display:none!important} .vr-sticky{display:none!important}")
+    pg.add_style_tag(content=".vr-consent{display:none!important} .vr-sticky{display:none!important}")
     pg.evaluate("document.querySelectorAll('video').forEach(v=>{v.pause();try{v.currentTime=5}catch(e){}})")
     pg.wait_for_timeout(800)
     pg.wait_for_timeout(300)

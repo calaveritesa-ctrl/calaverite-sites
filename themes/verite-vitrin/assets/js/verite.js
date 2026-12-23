@@ -1,11 +1,11 @@
 /*!
- * VÉRITÉ — house behaviours (replaces the old custom-code JS field).
+ * VÉRITÉ v2 — house behaviours (replaces the old custom-code JS field).
  * 1. TikTok pixel with consent (key vr_consent_v1, pixel from settings)
  * 2. Consent banner
  * 3. Language switch (AR at /, EN at /en)
- * 4. Hero film: play/pause, reduced motion, save-data
- * 5. Slow reveal on scroll
- * 6. PDP: gallery dots + mobile sticky buy bar
+ * 4. Campaign hero rotation per visit (theme setting)
+ * 5. «السلة (n)» count in the header
+ * 6. PDP: gallery dots/counter + mobile sticky buy bar
  */
 (function () {
   "use strict";
@@ -77,29 +77,22 @@
       location.href = (to === "en" ? "/en" + (bare === "/" ? "" : bare) : bare) + location.search;
     });
 
-    /* 4. Hero film ------------------------------------------------------ */
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var saveData = navigator.connection && navigator.connection.saveData;
-    document.querySelectorAll("[data-vr-film]").forEach(function (v) {
-      var btn = document.querySelector("[data-vr-film-toggle]");
-      function label(playing) {
-        if (!btn) return;
-        btn.setAttribute("aria-pressed", playing ? "false" : "true");
-        btn.querySelector("[data-l]").textContent = playing ? btn.dataset.pause : btn.dataset.play;
-      }
-      if (reduce || saveData) { v.removeAttribute("autoplay"); v.pause(); label(false); }
-      else { var p = v.play(); if (p && p.catch) p.catch(function () { label(false); }); label(true); }
-      if (btn) btn.addEventListener("click", function () { if (v.paused) { v.play(); label(true); } else { v.pause(); label(false); } });
-    });
 
-    /* 5. Reveal ---------------------------------------------------------- */
-    var els = document.querySelectorAll("[data-reveal]");
-    if ("IntersectionObserver" in window && !reduce) {
-      var io = new IntersectionObserver(function (en) {
-        en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-      els.forEach(function (el) { io.observe(el); });
-    } else els.forEach(function (el) { el.classList.add("is-in"); });
+    /* 4. Campaign hero: in "rotate" mode, a different perfume on each visit (no auto-playing slideshow) */
+    var slides = document.querySelectorAll("[data-vr-hero-slide]");
+    if (slides.length > 1) {
+      var i = 0;
+      try { i = (parseInt(sessionStorage.getItem("vr_hero_i") || "-1", 10) + 1) % slides.length; sessionStorage.setItem("vr_hero_i", String(i)); } catch (x) { i = Math.floor(Math.random() * slides.length); }
+      slides.forEach(function (s, k) { s.hidden = k !== i; if (k === i) { var im = s.querySelector("img"); if (im) im.loading = "eager"; } });
+    }
+
+    /* 5. «السلة (n)»: mirror the base theme's cart badge into the header words */
+    var badge = document.querySelector("[data-cart-badge]");
+    var outs = document.querySelectorAll("[data-vr-cart-n]");
+    function sync() { var n = badge && !badge.hidden ? (parseInt(badge.textContent, 10) || 0) : 0; outs.forEach(function (o) { if (o.textContent !== String(n)) o.textContent = String(n); }); }
+    if (badge && "MutationObserver" in window) { new MutationObserver(sync).observe(badge, { childList: true, characterData: true, subtree: true, attributes: true }); }
+    try { if (window.zid && zid.cart && zid.cart.get) zid.cart.get().then(function (c) { var n = 0; ((c && c.products) || []).forEach(function (l) { n += Number(l.quantity) || 0; }); outs.forEach(function (o) { o.textContent = String(n); }); }).catch(function () {}); } catch (x) {}
 
     /* WhatsApp tab after the first screen */
     var wa = document.querySelector(".vr-wa");
@@ -111,10 +104,11 @@
     /* 6. PDP ------------------------------------------------------------ */
     var track = document.querySelector("[data-vr-gallery]");
     if (track) {
-      var dots = document.querySelectorAll("[data-vr-dots] span");
+      var dots = document.querySelectorAll("[data-vr-dots] span"), count = document.querySelector("[data-vr-count]");
       track.addEventListener("scroll", function () {
         var w = track.clientWidth || 1, i = Math.round(Math.abs(track.scrollLeft) / w);
         dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
+        if (count) count.textContent = (i + 1) + " / " + dots.length;
       }, { passive: true });
     }
     var sticky = document.querySelector("[data-vr-sticky]"), actions = document.querySelector("[data-product-actions]");

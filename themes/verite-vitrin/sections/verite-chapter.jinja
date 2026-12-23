@@ -1,38 +1,27 @@
-{# VÉRITÉ — one fragrance, told as a chapter. Story and notes come from the product's own description. #}
+{# VÉRITÉ v2 — a story per fragrance, told with its campaign image.
+   Name and mood line come from the product's own Zid data. Notes stay on the product page only. #}
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
 {% if settings.products and settings.products.results %}
 {% set product = settings.products.results[0] %}
-{% set fr = namespace(tag='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
+{% set fr = namespace(tag='', mood='', rest='', latin='', ar='', family='', top='', heart='', base='', story='', img='') %}
 {% with p=product %}{% include 'components/verite/parse-fragrance.jinja' %}{% endwith %}
-{% set img = settings.image or fr.img %}
-{% set dark = (settings.tone | default('light')) == 'dark' %}
-<section section-id="{{ sectionId }}" class="vr-chapter {{ 'vr-dark' if dark }} {{ 'vr-chapter--flip' if settings.flip }}" aria-labelledby="vr-ch-{{ sectionId }}">
-  <div class="vr-wrap vr-chapter__grid">
-    <a class="vr-chapter__media {{ 'vr-fit-contain' if (img | string | lower).endswith('.png') }}" href="{{ url_for('product_details', slug=product.slug) }}" tabindex="-1" aria-hidden="true" data-reveal>
-      {% if img %}
-        <img src="{{ image_url(img, w=1000, q=82, f='auto') }}"
-             srcset="{{ image_url(img, w=640, q=82, f='auto') }} 640w, {{ image_url(img, w=1000, q=82, f='auto') }} 1000w, {{ image_url(img, w=1500, q=82, f='auto') }} 1500w"
-             sizes="(min-width:960px) 42vw, 100vw" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
-      {% endif %}
-    </a>
-    <div data-reveal>
-      <h2 class="vr-chapter__name" id="vr-ch-{{ sectionId }}" lang="en">{{ fr.latin }}</h2>
-      {% if is_ar and fr.ar %}<p class="vr-chapter__ar" style="margin:0">{{ fr.ar }}</p>{% endif %}
-      {% if fr.family %}<p class="vr-chapter__family">{{ fr.family }}</p>{% endif %}
-      {% if fr.tag %}<p class="vr-chapter__tag">{{ fr.tag }}</p>{% endif %}
-      {% if fr.top or fr.heart or fr.base %}
-        <ol class="vr-notes">
-          {% if fr.top %}<li><span class="vr-notes__k">{{ 'الافتتاحية' if is_ar else 'Opening' }}</span><span>{{ fr.top }}</span></li>{% endif %}
-          {% if fr.heart %}<li><span class="vr-notes__k">{{ 'القلب' if is_ar else 'Heart' }}</span><span>{{ fr.heart }}</span></li>{% endif %}
-          {% if fr.base %}<li><span class="vr-notes__k">{{ 'القاعدة' if is_ar else 'Base' }}</span><span>{{ fr.base }}</span></li>{% endif %}
-        </ol>
-      {% elif fr.story %}
-        <div class="vr-notes vr-notes--quiet"><p>{{ fr.story }}</p></div>
-      {% endif %}
-      <div class="vr-chapter__cta">
-        <a class="vr-link" href="{{ url_for('product_details', slug=product.slug) }}">{{ ('تعرّف على ' ~ fr.latin) if is_ar else ('Discover ' ~ fr.latin) }}</a>
-      </div>
-    </div>
+{% set campaign = settings.image %}
+{% set img = campaign or fr.img %}
+{% set href = url_for('product_details', slug=product.slug) %}
+<section section-id="{{ sectionId }}" class="vr-feature {{ 'vr-feature--flip' if settings.flip }}" aria-labelledby="vr-ft-{{ sectionId }}">
+  <figure class="vr-feature__fig {{ 'is-product' if not campaign }}">
+    {% if img %}
+      <img src="{{ image_url(img, w=1200, q=84, f='auto') }}"
+           srcset="{{ image_url(img, w=700, q=84, f='auto') }} 700w, {{ image_url(img, w=1200, q=84, f='auto') }} 1200w, {{ image_url(img, w=1800, q=84, f='auto') }} 1800w"
+           sizes="(min-width:1024px) 50vw, 100vw" alt="{{ (settings.alt_ar if is_ar else settings.alt_en) or ('VÉRITÉ ' ~ fr.latin) }}"
+           width="1200" height="1500" loading="lazy" decoding="async" />
+    {% endif %}
+  </figure>
+  <div class="vr-feature__copy">
+    <h2 class="vr-feature__name vr-latin vr-block" id="vr-ft-{{ sectionId }}">{{ fr.latin }}</h2>
+    {% if fr.mood %}<p class="vr-feature__story">{{ fr.mood }}.</p>{% endif %}
+    {% if fr.rest %}<p class="vr-feature__fam">{{ fr.rest }}</p>{% endif %}
+    <a class="vr-link" href="{{ href }}">{{ ('اكتشف ' ~ fr.latin) if is_ar else ('Discover ' ~ fr.latin) }}</a>
   </div>
 </section>
 {% endif %}

@@ -1,29 +1,15 @@
 {# The Golden Guarantee — approved wording, verbatim. Expects is_ar. #}
 {% set lp = '' if is_ar else '/en' %}
 <section class="vr-guarantee" aria-labelledby="vr-gg-title">
-  <img class="vr-guarantee__bg" src="{{ 'media/noir-marble-1200.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
-  <div class="vr-cert vr-frame" data-reveal>
-    <div class="vr-frame__in">
-      <h2 class="vr-cert__title" id="vr-gg-title">{{ 'الضمان الذهبي' if is_ar else 'The Golden Guarantee' }}</h2>
-      <span class="vr-rule" aria-hidden="true"></span>
-      <p class="vr-cert__text">
-        {% if is_ar %}تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.{% else %}A sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.{% endif %}
-      </p>
-      <a class="vr-link" href="{{ lp }}/pages/refund-exchange-policy">{{ 'كيف يعمل الإرجاع' if is_ar else 'How returns work' }}</a>
-    </div>
-  </div>
-  <div class="vr-services" data-reveal>
-    <div>
-      <h3>{{ 'الدفع' if is_ar else 'Payment' }}</h3>
-      <p>{{ 'مدى، Apple Pay والبطاقات، أو قسّطها مع تابي وتمارا.' if is_ar else 'mada, Apple Pay and cards, or pay in instalments with Tabby and Tamara.' }}</p>
-    </div>
-    <div>
-      <h3>{{ 'الشحن' if is_ar else 'Shipping' }}</h3>
-      <p>{{ 'داخل المملكة من 26 ر.س، ونوصل إلى دول العالم. تظهر أجرة الشحن حسب الشركة قبل الدفع.' if is_ar else 'From SAR 26 within Saudi Arabia, and we deliver worldwide. The shipping fee by carrier is shown before payment.' }}</p>
-    </div>
-    <div>
-      <h3>{{ 'متجر موثّق' if is_ar else 'Verified store' }}</h3>
-      <p>{{ 'شهادة التوثيق رقم' if is_ar else 'Authentication certificate No.' }} <span dir="ltr">0000353128</span>. {{ 'عطورنا مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are notified to the Saudi Food and Drug Authority.' }}</p>
-    </div>
-  </div>
+  <svg class="vr-guarantee__mark" viewBox="0 0 28 28" fill="none" stroke="#9A8A62" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M8.6 14.4l3.6 3.6 7.2-7.8" stroke-width="1.2"/></svg>
+  <h2 id="vr-gg-title">{{ 'الضمان الذهبي' if is_ar else 'The Golden Guarantee' }}</h2>
+  <p class="vr-guarantee__text">{% if is_ar %}تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.{% else %}A sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.{% endif %}</p>
+  <a class="vr-link" href="{{ lp }}/pages/refund-exchange-policy">{{ 'كيف يعمل الإرجاع' if is_ar else 'How returns work' }}</a>
+  {% if show_services | default(true) %}
+  <ul class="vr-services">
+    <li><h3>{{ 'الدفع' if is_ar else 'Payment' }}</h3><p>{{ 'مدى، Apple Pay والبطاقات، أو قسّطها مع تابي وتمارا.' if is_ar else 'mada, Apple Pay and cards, or pay in instalments with Tabby and Tamara.' }}</p></li>
+    <li><h3>{{ 'الشحن' if is_ar else 'Shipping' }}</h3><p>{{ 'داخل المملكة وإلى دول العالم. تظهر أجرة الشحن حسب شركة الشحن قبل الدفع.' if is_ar else 'Within Saudi Arabia and worldwide. The shipping fee by carrier is shown before payment.' }}</p></li>
+    <li><h3>{{ 'متجر موثّق' if is_ar else 'Verified store' }}</h3><p>{{ 'شهادة التوثيق رقم' if is_ar else 'Authentication certificate No.' }} <span dir="ltr">{{ settings.verite_ecauth_cert | default('0000353128', true) }}</span>. {{ 'عطورنا مُخطَرٌ بها لدى الهيئة العامة للغذاء والدواء.' if is_ar else 'Our perfumes are notified to the Saudi Food and Drug Authority.' }}</p></li>
+  </ul>
+  {% endif %}
 </section>

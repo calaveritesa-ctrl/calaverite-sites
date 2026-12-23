@@ -6,6 +6,10 @@
   because the theme renders those itself.
 #}
 {% set fr.tag = (p.short_description or '') | striptags | trim %}
+{# Mood line («يقظةٌ ليمونية»): the first sentence of the product's Zid short description (per language). #}
+{% set _sd = fr.tag.split('.') %}
+{% set fr.mood = _sd[0] | trim %}
+{% set fr.rest = (_sd[1:] | join('.')) | trim %}
 {% set fr.latin = ((p.name or '').split('—')[0] | trim) %}
 {% set _parts = (p.name or '').split('—') %}
 {% set fr.ar = (_parts[1] | trim) if _parts | length > 1 else '' %}

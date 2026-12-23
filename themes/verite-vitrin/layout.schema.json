@@ -13,68 +13,124 @@
       },
       "settings": [
         {
-          "id": "hero_title_ar",
-          "type": "textarea",
+          "id": "hero_mode",
+          "type": "select",
           "label": {
-            "ar": "عنوان الواجهة (عربي)",
-            "en": "Hero title (Arabic)"
+            "ar": "صورة الحملة في الواجهة",
+            "en": "Campaign image in the hero"
           },
-          "default": "خمسة عطور.<br>واحدٌ منها يشبهك."
-        },
-        {
-          "id": "hero_title_en",
-          "type": "textarea",
-          "label": {
-            "ar": "عنوان الواجهة (إنجليزي)",
-            "en": "Hero title (English)"
-          },
-          "default": "Five perfumes.<br>One of them is yours."
-        },
-        {
-          "id": "hero_sub_ar",
-          "type": "textarea",
-          "label": {
-            "ar": "سطر الواجهة (عربي)",
-            "en": "Hero line (Arabic)"
-          },
-          "default": "كل عطر من تصميم الدار، وتصلك عيّنته معه."
-        },
-        {
-          "id": "hero_sub_en",
-          "type": "textarea",
-          "label": {
-            "ar": "سطر الواجهة (إنجليزي)",
-            "en": "Hero line (English)"
-          },
-          "default": "Each perfume is our own design, and its sample comes with it."
-        },
-        {
-          "id": "hero_poster",
-          "type": "image",
-          "label": {
-            "ar": "صورة غلاف الفيلم (اختياري)",
-            "en": "Film poster (optional)"
-          },
+          "options": [
+            {
+              "value": "first",
+              "label": {
+                "ar": "الأولى في القائمة (اختيار ثابت)",
+                "en": "The first in the list (fixed choice)"
+              }
+            },
+            {
+              "value": "rotate",
+              "label": {
+                "ar": "تتبدّل مع كل زيارة",
+                "en": "Changes with each visit"
+              }
+            }
+          ],
+          "default": "first",
           "info": {
-            "ar": "صورة حقيقية فقط. تُترك فارغة لاستخدام لقطة فيلم NOIR.",
-            "en": "Real photography only. Leave empty to use the NOIR film still."
+            "ar": "رتّب القائمة أدناه: الأولى هي المعروضة في الوضع الثابت. لا يوجد عرض متحرك تلقائي.",
+            "en": "Order the list below: the first is shown in fixed mode. There is no auto-playing slideshow."
           }
         },
         {
-          "id": "hero_video_mp4",
-          "type": "text",
+          "id": "hero_slides",
+          "type": "list",
           "label": {
-            "ar": "رابط فيلم الواجهة MP4 (اختياري)",
-            "en": "Hero film URL, MP4 (optional)"
-          }
-        },
-        {
-          "id": "hero_video_webm",
-          "type": "text",
-          "label": {
-            "ar": "رابط فيلم الواجهة WebM (اختياري)",
-            "en": "Hero film URL, WebM (optional)"
-          }
+            "ar": "صور الحملة (عطر لكل صورة)",
+            "en": "Campaign images (one perfume each)"
+          },
+          "item_label": {
+            "ar": "عطر",
+            "en": "Perfume"
+          },
+          "settings": [
+            {
+              "id": "image",
+              "type": "image",
+              "label": {
+                "ar": "صورة الحملة 4:5 (سطح المكتب)",
+                "en": "Campaign image 4:5 (desktop)"
+              },
+              "info": {
+                "ar": "2400 × 3000 بكسل",
+                "en": "2400 × 3000 px"
+              }
+            },
+            {
+              "id": "image_mobile",
+              "type": "image",
+              "label": {
+                "ar": "صورة الجوال (اختياري)",
+                "en": "Mobile image (optional)"
+              },
+              "info": {
+                "ar": "تُستخدم صورة سطح المكتب إن تُركت فارغة",
+                "en": "The desktop image is used if empty"
+              }
+            },
+            {
+              "id": "name",
+              "type": "text",
+              "label": {
+                "ar": "اسم العطر باللاتينية",
+                "en": "Perfume name in Latin"
+              },
+              "default": "ONYX"
+            },
+            {
+              "id": "line_ar",
+              "type": "textarea",
+              "label": {
+                "ar": "سطر المزاج (عربي)، مثل: يقظةٌ ليمونية",
+                "en": "Mood line (Arabic), e.g. يقظةٌ ليمونية"
+              }
+            },
+            {
+              "id": "line_en",
+              "type": "textarea",
+              "label": {
+                "ar": "سطر المزاج (إنجليزي)",
+                "en": "Mood line (English), e.g. Lemon Awakening"
+              }
+            },
+            {
+              "id": "url",
+              "type": "text",
+              "label": {
+                "ar": "رابط العطر",
+                "en": "Perfume link"
+              },
+              "info": {
+                "ar": "مثال: /products/verite-onyx-perfume",
+                "en": "e.g. /products/verite-onyx-perfume"
+              }
+            },
+            {
+              "id": "alt_ar",
+              "type": "text",
+              "label": {
+                "ar": "وصف الصورة لقارئ الشاشة (عربي)",
+                "en": "Image description for screen readers (Arabic)"
+              }
+            },
+            {
+              "id": "alt_en",
+              "type": "text",
+              "label": {
+                "ar": "وصف الصورة لقارئ الشاشة (إنجليزي)",
+                "en": "Image description for screen readers (English)"
+              }
+            }
+          ]
         },
         {
           "id": "collection_url",
@@ -242,7 +298,7 @@
             "ar": "اللون الأساسي",
             "en": "Primary Color"
           },
-          "default": "#000000"
+          "default": "#161615"
         },
         {
           "id": "primary_foreground",
@@ -251,7 +307,7 @@
             "ar": "نص اللون الأساسي",
             "en": "Primary Text Color"
           },
-          "default": "#F4EEE4"
+          "default": "#FBFBF9"
         },
         {
           "id": "secondary",
@@ -260,7 +316,7 @@
             "ar": "لون السطح",
             "en": "Surface Color"
           },
-          "default": "#EAE3D7"
+          "default": "#F1F0EC"
         },
         {
           "id": "accent",
@@ -269,7 +325,7 @@
             "ar": "لون التمييز",
             "en": "Accent Color"
           },
-          "default": "#B98A4B"
+          "default": "#161615"
         },
         {
           "id": "background",
@@ -278,7 +334,7 @@
             "ar": "خلفية الصفحة",
             "en": "Page Background"
           },
-          "default": "#F4EEE4"
+          "default": "#FBFBF9"
         },
         {
           "id": "foreground",
@@ -287,7 +343,7 @@
             "ar": "لون النص",
             "en": "Text Color"
           },
-          "default": "#1B1917"
+          "default": "#161615"
         },
         {
           "id": "muted",
@@ -296,7 +352,7 @@
             "ar": "لون النص الثانوي",
             "en": "Muted Text Color"
           },
-          "default": "#5E5850"
+          "default": "#6B6963"
         },
         {
           "id": "border",
@@ -305,7 +361,7 @@
             "ar": "لون الحدود",
             "en": "Border Color"
           },
-          "default": "#C9BFAF"
+          "default": "#E2E0DA"
         },
         {
           "id": "input",
@@ -314,7 +370,7 @@
             "ar": "لون حدود الإدخال",
             "en": "Input Border Color"
           },
-          "default": "#5E5850"
+          "default": "#6B6963"
         },
         {
           "id": "ring",
@@ -323,7 +379,7 @@
             "ar": "لون حلقة التركيز",
             "en": "Focus Ring Color"
           },
-          "default": "#B98A4B"
+          "default": "#161615"
         },
         {
           "id": "radius",

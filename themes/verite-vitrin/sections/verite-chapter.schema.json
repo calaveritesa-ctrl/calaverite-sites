@@ -1,12 +1,13 @@
 {
   "template": "sections/verite-chapter.jinja",
-  "name": { "ar": "VÉRITÉ — فصل عطر", "en": "VÉRITÉ — Fragrance chapter" },
+  "name": { "ar": "VÉRITÉ — قصة عطر", "en": "VÉRITÉ — Perfume story" },
   "icon": "book-open-line",
   "settings": [
     { "id": "products", "type": "products", "label": { "ar": "العطر (يُعرض الأول فقط)", "en": "Perfume (the first one is shown)" } },
-    { "id": "image", "type": "image", "label": { "ar": "صورة بديلة (اختياري، صورة حقيقية للمنتج فقط)", "en": "Alternative image (optional, real product photography only)" } },
-    { "id": "tone", "type": "select", "label": { "ar": "الخلفية", "en": "Background" }, "options": [ { "value": "light", "label": { "ar": "عاجي", "en": "Ivory" } }, { "value": "dark", "label": { "ar": "أسود", "en": "Black" } } ], "default": "light" },
-    { "id": "flip", "type": "checkbox", "label": { "ar": "عكس الاتجاه", "en": "Flip layout" }, "default": false }
+    { "id": "image", "type": "image", "label": { "ar": "صورة الحملة 4:5", "en": "Campaign image 4:5" }, "info": { "ar": "تُستخدم صورة المنتج إن تُركت فارغة", "en": "The product image is used if empty" } },
+    { "id": "alt_ar", "type": "text", "label": { "ar": "وصف الصورة لقارئ الشاشة (عربي)", "en": "Image description (Arabic)" } },
+    { "id": "alt_en", "type": "text", "label": { "ar": "وصف الصورة لقارئ الشاشة (إنجليزي)", "en": "Image description (English)" } },
+    { "id": "flip", "type": "checkbox", "label": { "ar": "الصورة في الجهة الأخرى", "en": "Image on the other side" }, "default": false }
   ],
   "meta": { "type": "products" }
 }

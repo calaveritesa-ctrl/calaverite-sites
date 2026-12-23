@@ -37,9 +37,9 @@ def wrap(x):
 
 
 STUBS = {
-    "products/payment_widgets.jinja": '<div style="border:1px solid #c9bfaf;padding:12px 14px;font-size:13px;color:#5e5850">tabby · قسّمها على 4 دفعات بدون فوائد<br>tamara · ادفع لاحقًا أو قسّطها</div>',
-    "cart/payment_widgets.jinja": '<div style="border:1px solid #c9bfaf;padding:12px 14px;font-size:13px;color:#5e5850">tabby / tamara</div>',
-    "v2/cart/products_list.jinja": '<div style="display:flex;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(27,25,23,.2)"><img src="IMG/onyx-panel.jpg" style="width:84px;height:105px;object-fit:cover;background:#ece5d8"><div style="flex:1"><div style="font-family:Cormorant Garamond;letter-spacing:.2em;font-size:18px">ONYX</div><div style="font-family:Amiri;font-size:16px">أونيكس</div><div style="font-size:13px;color:#5e5850">50 مل · الكمية 1</div></div><div style="font-size:15px">475.00 ر.س</div></div>',
+    "products/payment_widgets.jinja": '<div style="border:1px dashed #e2e0da;padding:12px 14px;font-size:13px;color:#6b6963">[ودجت زد] tabby · tamara</div>',
+    "cart/payment_widgets.jinja": '<div style="border:1px dashed #e2e0da;padding:12px 14px;font-size:13px;color:#6b6963">tabby / tamara</div>',
+    "v2/cart/products_list.jinja": '<div style="display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid #e2e0da"><span style="width:84px;height:105px;background:#f1f0ec;display:grid;place-items:center"><img src="IMG/onyx-01.png" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></span><div style="flex:1"><div style="font-family:Cormorant Garamond;font-weight:500;letter-spacing:.06em;font-size:19px">ONYX</div><div style="font-size:12.5px;color:#6b6963">50 مل · الكمية 1 <span style="opacity:.6">[صف السلة من زد]</span></div></div><div style="font-size:14px">475.00 ر.س</div></div>',
 }
 
 
@@ -117,9 +117,50 @@ PO = load_po(os.path.join(THEME, "locale/ar/LC_MESSAGES/messages.po"))
 env.globals.update(image_url=image_url, url_for=url_for, safeget=safeget, _=lambda s, *a, **k: PO.get(s, s))
 
 IMG = "file://" + os.path.join(HERE, "img")
+SRC = "/mnt/user-data/outputs/verite/product-images"
+CAMPAIGN = "/mnt/user-data/outputs/verite/campaign-2026"
+
+
+def prep_images(name):
+    """Real product shots when the image agent has delivered them (<NAME>/gallery/*.png), else a labelled placeholder."""
+    from PIL import Image
+    g = os.path.join(SRC, name, "gallery")
+    files = sorted(f for f in os.listdir(g) if f.lower().endswith(".png")) if os.path.isdir(g) else []
+    out = []
+    for f in files:
+        dst = os.path.join(HERE, "img", f"{name.lower()}-{f.split('_')[1] if '_' in f else f}.png".replace(".png.png", ".png"))
+        src = os.path.join(g, f)
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+            im = Image.open(src); im.thumbnail((1400, 1400), Image.LANCZOS); im.save(dst, optimize=True)
+        out.append(os.path.basename(dst))
+    return out or ["placeholder.png"]
+
+
+def campaign(name):
+    d = os.path.join(CAMPAIGN, name)
+    if not os.path.isdir(d):
+        return None
+    fs = sorted(f for f in os.listdir(d) if "4x5" in f and f.endswith(".jpg"))
+    lifted = [f for f in fs if "LIFTED" in f]
+    f = (lifted or fs or [None])[0]
+    if not f:
+        return None
+    from PIL import Image
+    dst = os.path.join(HERE, "img", f"{name.lower()}-campaign.jpg")
+    if not os.path.exists(dst):
+        Image.open(os.path.join(d, f)).convert("RGB").resize((1200, 1500), Image.LANCZOS).save(dst, quality=86)
+    return f"{IMG}/{name.lower()}-campaign.jpg"
+
+
 P = json.load(open(os.path.join(HERE, "products.json"), encoding="utf-8"))
+PLACEHOLDER = set()
 for p in P:
-    p["images"] = [{"image": {"full_size": f"{IMG}/{f}", "large": f"{IMG}/{f}"}} for f in p.pop("img")]
+    p.pop("img", None)
+    latin = p["name"].split("—")[0].strip()
+    files = prep_images(latin)
+    if files == ["placeholder.png"]:
+        PLACEHOLDER.add(p["slug"])
+    p["images"] = [{"image": {"full_size": f"{IMG}/{f}", "large": f"{IMG}/{f}"}} for f in files]
     p["main_image"] = p["images"][0]
     p["selected_product"] = {"id": p["id"], "in_stock": True, "is_infinite": False, "quantity": 60}
     p.update(in_stock=True, quantity=60, is_infinite=False, formatted_price="475.00 ر.س", formatted_sale_price=None,
@@ -156,6 +197,7 @@ def page(template, name, ctx, lang="ar", sections=None):
     base.update(ctx)
     html = env.get_template(template).render(**base)
     html = html.replace("IMG/", IMG + "/")
+    html = html.replace("</head>", "<style>.vr-card__tile:has(img[src$='placeholder.png'])::after,.vr-gal__slide:has(img[src$='placeholder.png'])::after{content:'صورة مؤقتة';position:absolute;top:8px;inset-inline-start:8px;font:11px/20px 'VR Sans';color:#6b6963;border:1px solid #e2e0da;background:#fbfbf9;padding:0 6px}.vr-gal__slide{position:relative}</style></head>")
     # TailwindPlus elements CDN is not reachable offline; drop it.
     html = html.replace('<script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1.0.22" type="module"></script>', "")
     html = re.sub(r'tiktokPixel: "[^"]*"', 'tiktokPixel: ""', html)
@@ -164,19 +206,24 @@ def page(template, name, ctx, lang="ar", sections=None):
     return fn
 
 
-home_sections = [("sections/verite-collection.jinja", {"products": {"results": [by[s] for s in [
-    "verite-signature-perfume", "verite-noir-perfume", "verite-onyx-perfume", "verite-aurum-perfume", "verite-embre-perfume"]]}})]
-for i, s in enumerate(["verite-signature-perfume", "verite-noir-perfume", "verite-onyx-perfume", "verite-aurum-perfume", "verite-embre-perfume"]):
-    home_sections.append(("sections/verite-chapter.jinja", {"products": {"results": [by[s]]}, "tone": "dark" if i % 2 == 0 else "light", "flip": i % 2 == 1}))
+ORDER = ["verite-signature-perfume", "verite-noir-perfume", "verite-onyx-perfume", "verite-aurum-perfume", "verite-embre-perfume"]
+home_sections = [("sections/verite-collection.jinja", {"products": {"results": [by[s] for s in ORDER]}})]
+for s_ in ORDER:
+    nm = by[s_].name.split("—")[0].strip()
+    if campaign(nm):  # a story module per perfume that has campaign work. The hero already shows ONYX's 4:5
+        # campaign frame, so its story uses the product shot instead of repeating the same image.
+        home_sections.append(("sections/verite-chapter.jinja", {"products": {"results": [by[s_]]}, "image": None, "flip": True}))
+for p in products:
+    p["related_products"] = [O({k: v for k, v in by[s_].items() if k != "related_products"}) for s_ in ORDER if s_ != p["slug"]]
 
 which = sys.argv[3:] or ["home", "category", "product", "cart", "404"]
-for lang in ["ar"]:
+for lang in (["ar", "en"] if os.environ.get("VR_EN") else ["ar"]):
     if "home" in which:
         print(page("templates/home.jinja", "home", {}, lang, home_sections))
     if "category" in which:
         print(page("templates/category.jinja", "category", {
-            "category": wrap({"name": "المجموعة الأولى — La Première", "description": "خمسة عطور للجنسين، 50 مل لكل منها، وسعر واحد: 475 ر.س. اختر بالمزاج."}),
-            "products": wrap({"results": [by[s] for s in ["verite-signature-perfume", "verite-noir-perfume", "verite-onyx-perfume", "verite-aurum-perfume", "verite-embre-perfume"]], "count": 5, "page": 1})}, lang))
+            "category": wrap({"name": "عطور للجنسين — Perfumes", "description": "عطور للجنسين، 50 مل لكل منها. اختر بالمزاج."}),
+            "products": wrap({"results": [by[s] for s in ORDER], "count": len(ORDER), "page": 1})}, lang))
     if "product" in which:
         print(page("templates/product.jinja", "product", {"product": by["verite-onyx-perfume"]}, lang))
     if "cart" in which:

@@ -6,7 +6,7 @@
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
 {% set lp = '' if is_ar else '/en' %}
 {% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
-<header class="vr-cat-head">
+<header class="vr-pagehead">
   <h1>{{ 'السلة' if is_ar else 'Your cart' }}</h1>
 </header>
 <section class="vr-cart">
@@ -22,9 +22,9 @@
           {% endif %}
         </div>
         <p class="vr-cart__note" style="margin-top:28px">
-          {{ 'الضمان الذهبي: تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.' if is_ar else 'The Golden Guarantee: a sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.' }}
+          <b>{{ 'الضمان الذهبي.' if is_ar else 'The Golden Guarantee.' }}</b> {{ 'تصلك عيّنة مع العلبة الأساسية، من العطر نفسه، مع كل عطر. جرّبها، وإن لم يناسبك العطر أو الثبات أعِد العلبة الأساسية دون فتحها خلال 7 أيام.' if is_ar else 'A sample of the same perfume arrives with the main box, with every perfume. Try it, and if the scent or its longevity doesn’t suit you, return the main box unopened within 7 days.' }}
         </p>
-        <a href="{{ lp ~ collection_url }}" class="vr-link" style="margin-top:18px">{{ 'متابعة التسوق' if is_ar else 'Continue shopping' }}</a>
+        <a href="{{ lp ~ collection_url }}" class="vr-link vr-link--mute" style="margin-top:18px">{{ 'متابعة التسوق' if is_ar else 'Continue shopping' }}</a>
       </div>
       <aside class="vr-cart__aside" aria-label="{{ 'ملخص الطلب' if is_ar else 'Order summary' }}">
         {% include 'vitrin:cart/customer_wallet_progress.jinja' %}

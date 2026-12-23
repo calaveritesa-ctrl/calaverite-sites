@@ -4,12 +4,11 @@
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
 {% set lp = '' if is_ar else '/en' %}
 <section class="vr-404" id="vr-404">
-  <img class="vr-404__img" src="{{ 'media/label-macro-1600.webp' | asset_url }}" alt="" width="1600" height="2866" />
   <div>
     <div class="vr-404__code" aria-hidden="true">404</div>
     <h1>{{ 'الصفحة التي تبحث عنها لم تعد هنا.' if is_ar else 'The page you are looking for is no longer here.' }}</h1>
-    <p>{{ 'لكن العطور الخمسة في مكانها.' if is_ar else 'The five perfumes are where they always are.' }}</p>
-    <a class="vr-btn vr-btn--ghost" href="{{ lp ~ (settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true)) }}">{{ 'عُد إلى العطور' if is_ar else 'Back to the perfumes' }}</a>
+    <p>{{ 'العطور في مكانها.' if is_ar else 'The perfumes are where they always are.' }}</p>
+    <a class="vr-link" href="{{ lp ~ (settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true)) }}">{{ 'عُد إلى العطور' if is_ar else 'Back to the perfumes' }}</a>
   </div>
 </section>
 {% endblock %}

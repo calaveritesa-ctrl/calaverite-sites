@@ -1,24 +1,24 @@
 {
   "ar": {
-    "theme_primary": "#000000",
-    "theme_primary_foreground": "#F4EEE4",
-    "theme_secondary": "#EAE3D7",
-    "theme_accent": "#B98A4B",
-    "theme_background": "#F4EEE4",
-    "theme_foreground": "#1B1917",
-    "theme_muted": "#5E5850",
-    "theme_border": "#C9BFAF",
+    "theme_primary": "#161615",
+    "theme_primary_foreground": "#FBFBF9",
+    "theme_secondary": "#F1F0EC",
+    "theme_accent": "#161615",
+    "theme_background": "#FBFBF9",
+    "theme_foreground": "#161615",
+    "theme_muted": "#6B6963",
+    "theme_border": "#E2E0DA",
     "theme_radius": 0
   },
   "en": {
-    "theme_primary": "#000000",
-    "theme_primary_foreground": "#F4EEE4",
-    "theme_secondary": "#EAE3D7",
-    "theme_accent": "#B98A4B",
-    "theme_background": "#F4EEE4",
-    "theme_foreground": "#1B1917",
-    "theme_muted": "#5E5850",
-    "theme_border": "#C9BFAF",
+    "theme_primary": "#161615",
+    "theme_primary_foreground": "#FBFBF9",
+    "theme_secondary": "#F1F0EC",
+    "theme_accent": "#161615",
+    "theme_background": "#FBFBF9",
+    "theme_foreground": "#161615",
+    "theme_muted": "#6B6963",
+    "theme_border": "#E2E0DA",
     "theme_radius": 0
   }
 }

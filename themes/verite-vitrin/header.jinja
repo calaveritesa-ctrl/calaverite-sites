@@ -1,4 +1,4 @@
-{# VÉRITÉ header — black bar, white wordmark (identity exception 7 Dec 2026). #}
+{# VÉRITÉ header v2 «المعرض»: wordmark centred, three quiet words on one side, «السلة (n)» on the other, one hairline. #}
 {% set is_ar = (session.lang | default('ar')) != 'en' %}
 {% set lp = '' if is_ar else '/en' %}
 {% set collection_url = settings.verite_collection_url | default('/categories/1651917/عطور-للجنسين', true) %}
@@ -15,36 +15,31 @@
     {'href': lp ~ '/pages/refund-exchange-policy', 'label': 'الضمان الذهبي' if is_ar else 'Golden Guarantee'}
   ] %}
 {% endif %}
+{% set cart_word = 'السلة' if is_ar else 'Cart' %}
 
 {% include 'components/header-announcement-bar.jinja' %}
-<header class="vr-header" data-vr-header>
-  <div class="vr-header__bar">
-    <div class="vr-header__start" style="display:flex;align-items:center;gap:8px">
-      <button type="button" class="vr-icon-btn vr-header__burger" command="show-modal" commandfor="vr-drawer" aria-label="{{ 'القائمة' if is_ar else 'Menu' }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
-      </button>
-      <nav class="vr-header__nav" aria-label="{{ 'القائمة الرئيسية' if is_ar else 'Main' }}">
-        {% for l in nav_links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}
-      </nav>
-    </div>
+<header class="vr-hdr" data-vr-header>
+  <div class="vr-hdr__start">
+    <button type="button" class="vr-burger" command="show-modal" commandfor="vr-drawer" aria-label="{{ 'القائمة' if is_ar else 'Menu' }}" aria-haspopup="dialog">
+      <i aria-hidden="true"></i>
+    </button>
+    <nav class="vr-hdr__nav" aria-label="{{ 'القائمة الرئيسية' if is_ar else 'Main' }}">
+      {% for l in nav_links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}
+    </nav>
+  </div>
 
-    <a href="{{ lp or '/' }}" class="vr-wordmark" aria-label="VÉRITÉ — {{ 'الرئيسية' if is_ar else 'Home' }}">VÉRITÉ</a>
+  <a href="{{ lp or '/' }}" class="vr-wordmark" aria-label="VÉRITÉ — {{ 'الرئيسية' if is_ar else 'Home' }}">VÉRITÉ</a>
 
-    <div class="vr-header__tools">
-      
-        <a class="vr-lang vr-hide-sm" href="#" data-vr-lang="{{ 'en' if is_ar else 'ar' }}" lang="{{ 'en' if is_ar else 'ar' }}" hreflang="{{ 'en' if is_ar else 'ar' }}">{{ 'English' if is_ar else 'العربية' }}</a>
-      <span class="vr-search">{% include 'components/header/search.jinja' %}</span>
-      <button id="header-login-btn" type="button" onclick="handleLoginAction()" class="vr-icon-btn vr-hide-sm" aria-label="{{ 'تسجيل الدخول' if is_ar else 'Sign in' }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>
-      </button>
-      <a id="header-profile-btn" href="{{ url_for('profile') }}" class="vr-icon-btn hidden" aria-label="{{ 'حسابي' if is_ar else 'My account' }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>
-      </a>
-      <a href="{{ url_for('cart_page') }}" class="vr-icon-btn" aria-label="{{ 'السلة' if is_ar else 'Cart' }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
-        <span data-cart-badge hidden class="vr-count">0</span>
-      </a>
-    </div>
+  <div class="vr-hdr__end">
+    <span class="vr-search-hook">{% include 'components/header/search.jinja' %}</span>
+    <button type="button" class="vr-hdr__tool vr-d" command="show-modal" commandfor="search-dialog">{{ 'بحث' if is_ar else 'Search' }}</button>
+    <a class="vr-hdr__tool vr-d" href="#" data-vr-lang="{{ 'en' if is_ar else 'ar' }}" lang="{{ 'en' if is_ar else 'ar' }}" hreflang="{{ 'en' if is_ar else 'ar' }}">{{ 'English' if is_ar else 'العربية' }}</a>
+    <button id="header-login-btn" type="button" onclick="handleLoginAction()" class="vr-hdr__tool vr-d">{{ 'الدخول' if is_ar else 'Sign in' }}</button>
+    <a id="header-profile-btn" href="{{ url_for('profile') }}" class="vr-hdr__tool vr-d hidden">{{ 'حسابي' if is_ar else 'Account' }}</a>
+    <a href="{{ url_for('cart_page') }}" class="vr-cartlink" data-vr-cartlink>
+      <span>{{ cart_word }}</span>&nbsp;(<span data-vr-cart-n aria-live="polite">{{ safeget(cart, 'products_count', 0) if cart is defined else 0 }}</span>)
+      <span data-cart-badge hidden class="vr-sr">0</span>
+    </a>
   </div>
 </header>
 
@@ -53,25 +48,21 @@
   <dialog id="vr-drawer" class="vr-drawer" aria-label="{{ 'القائمة' if is_ar else 'Menu' }}">
     <el-dialog-panel class="vr-drawer__panel">
       <div class="vr-drawer__top">
-        <button type="button" class="vr-icon-btn" command="close" commandfor="vr-drawer" aria-label="{{ 'إغلاق' if is_ar else 'Close' }}">
+        <div><button type="button" class="vr-drawer__close" command="close" commandfor="vr-drawer" aria-label="{{ 'إغلاق' if is_ar else 'Close' }}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <span class="vr-wordmark">VÉRITÉ</span>
+        </button></div>
+        <span class="vr-wordmark" aria-hidden="true">VÉRITÉ</span>
         <span></span>
       </div>
-      <nav aria-label="{{ 'القائمة الرئيسية' if is_ar else 'Main' }}">
+      <nav class="vr-drawer__nav" aria-label="{{ 'القائمة الرئيسية' if is_ar else 'Main' }}">
         {% for l in nav_links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}
-        <a href="{{ url_for('cart_page') }}">{{ 'السلة' if is_ar else 'Cart' }}</a>
-        <div class="vr-drawer__five">
-          {% for n, slug in [('SIGNATURE','verite-signature-perfume'),('NOIR','verite-noir-perfume'),('ONYX','verite-onyx-perfume'),('AURUM','verite-aurum-perfume'),('EMBER','verite-embre-perfume')] %}
-            <a href="{{ url_for('product_details', slug=slug) }}" lang="en">{{ n }}</a>
-          {% endfor %}
-        </div>
+        <a href="{{ url_for('cart_page') }}">{{ cart_word }}</a>
       </nav>
       <div class="vr-drawer__foot">
+        <button type="button" command="show-modal" commandfor="search-dialog" onclick="document.getElementById('vr-drawer')?.close()">{{ 'بحث' if is_ar else 'Search' }}</button>
         <a href="#" onclick="handleLoginAction();return false" data-auth-guest>{{ 'تسجيل الدخول' if is_ar else 'Sign in' }}</a>
         <a href="{{ url_for('profile') }}" data-auth-user class="hidden">{{ 'حسابي' if is_ar else 'My account' }}</a>
-        <a href="https://wa.me/{{ settings.verite_whatsapp | default('966559667720', true) }}" rel="noopener">{{ 'واتساب' if is_ar else 'WhatsApp' }} <span dir="ltr">+966 55 966 7720</span></a>
+        <a href="https://wa.me/{{ settings.verite_whatsapp | default('966559667720', true) }}" rel="noopener">{{ "واتساب" if is_ar else "WhatsApp" }}&nbsp;<bdi dir="ltr">+966 55 966 7720</bdi></a>
         <a href="#" data-vr-lang="{{ 'en' if is_ar else 'ar' }}" lang="{{ 'en' if is_ar else 'ar' }}">{{ 'English' if is_ar else 'العربية' }}</a>
       </div>
     </el-dialog-panel>
