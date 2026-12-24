@@ -1,4 +1,4 @@
-import os, re, shutil, json
+import os, re, shutil, json, icons
 SRC=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(os.path.dirname(SRC),'build')
 svg=open(os.path.join(SRC,'logo.svg')).read()
@@ -368,7 +368,7 @@ document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('subm
  const d=f.querySelector('.done');if(d){d.hidden=false;const AR=document.documentElement.lang==='ar';
   if(!d.querySelector('.fb')){const w=document.createElement('div');w.className='fb';
    w.innerHTML='<p>'+(AR?'إن لم يفتح تطبيق البريد، انسخ طلبك وأرسله إلى ':'If your email app did not open, copy your request and send it to ')+'<a href="mailto:'+f.dataset.mail+'">'+f.dataset.mail+'</a></p><button type="button" class="btn btn--line">'+(AR?'نسخ الطلب':'Copy request')+'</button>';
-   d.appendChild(w);const b=w.querySelector('button');b.onclick=()=>{const txt=S+'\n\n'+body;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent=AR?'تم النسخ ✓':'Copied ✓'}).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;w.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent=AR?'تم النسخ ✓':'Copied ✓'}catch(e){}ta.remove()})};}}}));
+   d.appendChild(w);const b=w.querySelector('button');b.onclick=()=>{const txt=S+'\n\n'+body;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent=AR?'تم النسخ':'Copied'}).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;w.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent=AR?'تم النسخ':'Copied'}catch(e){}ta.remove()})};}}}));
 
 (function(){const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar=document.querySelector('.progress');const hd=document.querySelector('.site-header');
@@ -397,7 +397,7 @@ window.addEventListener('load',function(){if(matchMedia('(prefers-reduced-motion
 });
 """
 def clean(h,lang=None):
-    """رابط داخلي نظيف: services.html → /services (أو /en/services)، index.html → / — بلا قفزة تحويل (tech-20261206-redirects)."""
+    """رابط داخلي نظيف: services.html إلى /services (أو /en/services)، index.html إلى / — بلا قفزة تحويل (tech-20261206-redirects)."""
     if not h or h.startswith(('http','#','/','mailto:')): return h
     lang=lang or L
     base,_,frag=h.partition('#')
@@ -433,7 +433,7 @@ def footer(site,nav):
 <nav class="col" aria-label="{t("The Group","المجموعة")}"><b>{t("The Group","المجموعة")}</b>{grp}</nav>
 <div class="col reg"><b>{t("CALAVERITE Holding Company","شركة كالافيريت القابضة")}</b><p>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} 7050541080</p><p>{t("VAT No.","الرقم الضريبي:")} 313093608700003</p><p>{t("Othman bin Affan Rd, Al Narjis, Riyadh 13324","طريق عثمان بن عفان، حي النرجس، الرياض 13324")}</p></div>
 </div>
-<div class="foot-bottom"><span>© 2026 {t("CALAVERITE. All rights reserved.","كالافيريت. جميع الحقوق محفوظة.")}</span><span>{leg}</span><span>{t("Saudi Arabia","السعودية")}</span></div>
+<div class="foot-bottom"><span>{icons.copyright(L)} 2026 {t("CALAVERITE. All rights reserved.","كالافيريت. جميع الحقوق محفوظة.")}</span><span>{leg}</span><span>{t("Saudi Arabia","السعودية")}</span></div>
 </div></footer>'''
 ZOHO_FORM_URL="https://forms.zoho.com/sultancalav1/form/Untitled/formperma/wwh3JuNwXO-XubRnVViKw6kSsGOtlzAgW2nFTNuw7OY"
 def zoho_form(note="",sector=None):
@@ -443,7 +443,7 @@ def zoho_form(note="",sector=None):
     title=t("Contact form — CALAVERITE","نموذج التواصل — كالافيريت")
     n=f'<p class="zf-note" style="color:var(--muted);font-size:14px;margin:0 0 12px">{note}</p>' if note else ''
     return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff">{n}<p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{url}" loading="lazy" style="width:100%;min-height:1080px;border:0;display:block"></iframe>
-<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{url}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{url}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} {icons.ext(L)}</a></p></div>'''
 
 def ld_json(site):
     import json as _j

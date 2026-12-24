@@ -2,8 +2,11 @@
 """English home + sector pages in the new design, mirrored from the live Arabic pages in src/home/<x>/index.html.
 Writes src/home/en/<x>/index.html. CSS is taken from the Arabic page and only patched for LTR, so the two stay in step.
 (approvals/sites-en-sectors-rebuild-20261218; Sultan 18/12)"""
-import os, re, json
+import os, re, json, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+import icons  # SVG hairline icons — no text arrows/emoji (Sultan 24/12)
+EXT, FWD, COPY = icons.ext('en'), icons.svg('e'), icons.copyright('en')
 HOME = os.path.join(ROOT, 'src', 'home')
 
 ADDR = 'Othman Bin Affan Road, Al Narjis, Riyadh'
@@ -42,12 +45,12 @@ def sector_css(src):
     css = styles(src)
     css = css.replace('/*CORM*/', '')
     css = css.replace('linear-gradient(to left,', 'linear-gradient(to right,')
-    css = css.replace('.c .go::after{content:" ←"}', '.c .go::after{content:" →"}')
+    css = css.replace('.c .go::after{' + icons.after_arrow('ar') + '}', '.c .go::after{' + icons.after_arrow('en') + '}')
     css = css.replace('inset:auto -4vw 18% auto;', 'inset:auto auto 18% -4vw;')
     css = css.replace('@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-6vw)}}', '@keyframes drift{from{transform:translateX(0)}to{transform:translateX(6vw)}}')
     css = css.replace('background:var(--ac);transform-origin:right}', 'background:var(--ac);transform-origin:left}')
     css = css.replace('</style>', EN_CSS + '</style>', 1)
-    for a, b in (('" ←"', 0), ('translateX(-6vw)', 0), ('to left', 0)):
+    for a, b in ((icons.after_arrow('ar'), 0), ('translateX(-6vw)', 0), ('to left', 0)):
         assert a not in css, a
     return css
 
@@ -61,11 +64,11 @@ def sector_footer(key, label, mail, name, ar_href, home='https://calaverite.sa/e
         <a class="brand" href="{home}" aria-label="{name}"><img class="em" src="/i/em/e-{key}-w.svg" alt="" width="30" height="30"><span class="wm"><img src="/i/logo-w.svg" alt="Calaverite" width="720" height="68" loading="lazy"><span>{label}</span></span></a>
         <a class="mail" href="mailto:{mail}">{mail}</a>
       </div>
-      <div class="rv" style="--d:2"><address>{ADDR}</address><a class="hold" href="https://calaverite.sa/en/">{name} is a sector of Calaverite Holding Company ↗</a></div>
+      <div class="rv" style="--d:2"><address>{ADDR}</address><a class="hold" href="https://calaverite.sa/en/">{name} is a sector of Calaverite Holding Company {EXT}</a></div>
     </div>
     <div class="low">
       <div><span>Calaverite Holding Company</span><span>CR No. 7050541080</span><span>VAT No. 313093608700003</span></div>
-      <div>{legal}<a class="ar" href="{ar_href}" lang="ar" hreflang="ar">العربية</a><span>© 2026</span></div>
+      <div>{legal}<a class="ar" href="{ar_href}" lang="ar" hreflang="ar">العربية</a><span>{COPY} 2026</span></div>
     </div>
   </div>
 </footer>
@@ -89,7 +92,7 @@ def holding_sector_page(slug, key, label, name, title_desc, theme, main, nav, ex
     ar = f'/sectors/{slug}'
     icons = f'<link rel="icon" href="/i/em/fav/{key}.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/i/em/fav/{key}.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/i/em/fav/{key}-180.png">'
     h = head(f'{name} — Calaverite Holding', title_desc, url, 'https://calaverite.sa' + ar, 'https://calaverite.sa/img/og.png', 'Calaverite Holding Company', theme, icons, HOLD_ORG, extra)
-    nav = nav + f'<a class="hm" href="https://calaverite.sa/en/">Holding ↗</a><a class="ar" href="{ar}" lang="ar" hreflang="ar">العربية</a>'
+    nav = nav + f'<a class="hm" href="https://calaverite.sa/en/">Holding {EXT}</a><a class="ar" href="{ar}" lang="ar" hreflang="ar">العربية</a>'
     return h + sector_css(src) + '\n' + sector_header(key, label, name, nav) + '<main id="main">\n' + main + '\n</main>\n' + sector_footer(key, label, *MAILS[slug], name, ar) + script(src) + '</body>\n</html>\n'
 
 
@@ -177,7 +180,7 @@ h = head('Calaverite Consulting — management consulting firm in Riyadh', cons_
          '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png">', cons_ld,
          '<link rel="preload" as="image" href="/i/s-consult-2400.webp" imagesrcset="/i/s-consult-1400.webp 1400w, /i/s-consult-2400.webp 2400w" imagesizes="100vw" media="(min-width:701px)">\n<link rel="preload" as="image" href="/i/s-consult-m-900.webp" media="(max-width:700px)">\n',
          xdef='https://consulting.calaverite.sa/')
-nav = '<a class="hm" href="#ways">Ways to work</a><a class="hm" href="#method">Method</a><a class="hm" href="#insights">Insights</a><a href="/en/advisory#book">Book</a><a class="hm" href="https://calaverite.sa/en/">Holding ↗</a><a class="ar" href="/" lang="ar" hreflang="ar">العربية</a>'
+nav = '<a class="hm" href="#ways">Ways to work</a><a class="hm" href="#method">Method</a><a class="hm" href="#insights">Insights</a><a href="/en/advisory#book">Book</a><a class="hm" href="https://calaverite.sa/en/">Holding ' + EXT + '</a><a class="ar" href="/" lang="ar" hreflang="ar">العربية</a>'
 main = '''<section class="hero" style="--dim:.72" aria-label="Calaverite Consulting">
   <picture>
     <source media="(max-width:700px)" srcset="/i/s-consult-m-900.webp">
@@ -204,7 +207,7 @@ ret_ld = json.dumps({"@context": "https://schema.org", "@type": "Organization", 
 h = head('Calaverite Retail &amp; Commerce', ret_desc, 'https://retail.calaverite.sa/en/', 'https://retail.calaverite.sa/', 'https://retail.calaverite.sa/img/og.png', 'Calaverite Retail &amp; Commerce', '#1d1d1f',
          '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png">', ret_ld,
          '<link rel="preload" as="image" href="/i/s-retail-2400.webp" imagesrcset="/i/s-retail-1400.webp 1400w, /i/s-retail-2400.webp 2400w" imagesizes="100vw" media="(min-width:701px)">\n<link rel="preload" as="image" href="/i/s-retail-m-900.webp" media="(max-width:700px)">\n')
-nav = '<a class="hm" href="#verite" lang="fr">VÉRITÉ</a><a class="hm" href="#trade">For retailers</a><a href="#contact">Contact</a><a class="hm" href="https://calaverite.sa/en/">Holding ↗</a><a class="ar" href="/" lang="ar" hreflang="ar">العربية</a>'
+nav = '<a class="hm" href="#verite" lang="fr">VÉRITÉ</a><a class="hm" href="#trade">For retailers</a><a href="#contact">Contact</a><a class="hm" href="https://calaverite.sa/en/">Holding ' + EXT + '</a><a class="ar" href="/" lang="ar" hreflang="ar">العربية</a>'
 main = '''<section class="hero" style="--dim:.42" aria-label="Calaverite Retail &amp; Commerce">
   <picture>
     <source media="(max-width:700px)" srcset="/i/s-retail-m-900.webp">
@@ -288,12 +291,12 @@ body = '''</head>
   <div class="in">
     <h2 class="rv">Sectors</h2>
     <div class="grid">
-      <a class="card rv" style="--acc:#1B3A5C" href="https://consulting.calaverite.sa/en/"><img src="/h/consulting-900.webp" srcset="/h/consulting-600.webp 600w, /h/consulting-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Management Consulting<i aria-hidden="true">→</i></span></a>
-      <div class="card rv" style="--d:1;--acc:#8A6A3D"><img src="/h/retail-900.webp" srcset="/h/retail-600.webp 600w, /h/retail-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><a class="nm stretch" href="https://retail.calaverite.sa/en/">Retail &amp; Commerce<i aria-hidden="true">→</i></a></div>
-      <a class="card rv" style="--d:2;--acc:#2F5D50" href="/en/sectors/real-estate"><img src="/h/realestate-900.webp" srcset="/h/realestate-600.webp 600w, /h/realestate-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Real Estate<i aria-hidden="true">→</i></span></a>
-      <a class="card rv" style="--acc:#9C4A26" href="/en/sectors/construction"><img src="/h/construction-900.webp" srcset="/h/construction-600.webp 600w, /h/construction-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Construction<i aria-hidden="true">→</i></span></a>
-      <a class="card type light rv" style="--d:1;--acc:#4A3A8C" href="/en/sectors/events"><b aria-hidden="true">Presence</b><span class="nm">Events &amp; Experiences<i aria-hidden="true">→</i></span></a>
-      <a class="card type dark rv" style="--d:2;--acc:#7A2335" href="/en/sectors/culture"><b aria-hidden="true">Art</b><span class="nm">Culture &amp; Creative Industries<i aria-hidden="true">→</i></span></a>
+      <a class="card rv" style="--acc:#1B3A5C" href="https://consulting.calaverite.sa/en/"><img src="/h/consulting-900.webp" srcset="/h/consulting-600.webp 600w, /h/consulting-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Management Consulting<i aria-hidden="true">''' + FWD + '''</i></span></a>
+      <div class="card rv" style="--d:1;--acc:#8A6A3D"><img src="/h/retail-900.webp" srcset="/h/retail-600.webp 600w, /h/retail-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><a class="nm stretch" href="https://retail.calaverite.sa/en/">Retail &amp; Commerce<i aria-hidden="true">''' + FWD + '''</i></a></div>
+      <a class="card rv" style="--d:2;--acc:#2F5D50" href="/en/sectors/real-estate"><img src="/h/realestate-900.webp" srcset="/h/realestate-600.webp 600w, /h/realestate-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Real Estate<i aria-hidden="true">''' + FWD + '''</i></span></a>
+      <a class="card rv" style="--acc:#9C4A26" href="/en/sectors/construction"><img src="/h/construction-900.webp" srcset="/h/construction-600.webp 600w, /h/construction-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Construction<i aria-hidden="true">''' + FWD + '''</i></span></a>
+      <a class="card type light rv" style="--d:1;--acc:#4A3A8C" href="/en/sectors/events"><b aria-hidden="true">Presence</b><span class="nm">Events &amp; Experiences<i aria-hidden="true">''' + FWD + '''</i></span></a>
+      <a class="card type dark rv" style="--d:2;--acc:#7A2335" href="/en/sectors/culture"><b aria-hidden="true">Art</b><span class="nm">Culture &amp; Creative Industries<i aria-hidden="true">''' + FWD + '''</i></span></a>
     </div>
   </div>
 </section>
@@ -307,7 +310,7 @@ body = '''</head>
         <li>A delegation-of-authority matrix</li>
         <li>A conflict-of-interest policy</li>
       </ul>
-      <a class="more" href="/en/governance">Governance framework →</a>
+      <a class="more" href="/en/governance">Governance framework ''' + FWD + '''</a>
     </div>
     <svg class="hub draw" id="hub" viewBox="0 0 400 400" role="img" aria-label="Six sectors linked to one centre"></svg>
   </div>
@@ -351,7 +354,7 @@ body = '''</head>
         <a href="/en/leadership">Leadership</a>
         <a href="/en/about">About</a>
         <a class="ar" href="/" lang="ar" hreflang="ar">العربية</a>
-        <span>© 2026</span>
+        <span>''' + COPY + ''' 2026</span>
       </div>
     </div>
   </div>
@@ -420,7 +423,7 @@ body = '''</head>
 
 <footer class="gut"><div class="in"><div style="flex:0 0 100%"><img class="flk" src="/i/em/l-mono-w.svg" alt="Calaverite" width="906" height="128" loading="lazy" style="width:185px;margin:0 0 8px"></div>
   <div><span>Calaverite Holding Company</span><span>CR No. 7050541080</span><span>VAT No. 313093608700003</span></div>
-  <div><a href="/en/">Home</a><a href="/en/privacy">Privacy</a><a class="ar" href="/leadership" lang="ar" hreflang="ar">العربية</a><span>© 2026</span></div>
+  <div><a href="/en/">Home</a><a href="/en/privacy">Privacy</a><a class="ar" href="/leadership" lang="ar" hreflang="ar">العربية</a><span>''' + COPY + ''' 2026</span></div>
 </div></footer>
 
 '''
@@ -429,6 +432,6 @@ pages['leadership'] = h + css + '\n' + body + src[src.index('<script>\n'):]
 for k, v in pages.items():
     d = os.path.join(HOME, 'en', k)
     os.makedirs(d, exist_ok=True)
-    assert 'dir="rtl"' not in v and '←' not in v, k
+    assert 'dir="rtl"' not in v and 'ic-w' not in v and 'ic-nw' not in v, k
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(v)
     print('wrote', k, len(v))

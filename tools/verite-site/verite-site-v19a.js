@@ -112,7 +112,7 @@ try{(function(){if(document.getElementById("vr-pdp-cart"))return;var s=document.
 try{
 /* VÉRITÉ — product pages (all scents) + cart module.
    Non-destructive: only adds classes, hides decorative nodes (display:none), inserts two small blocks.
-   Never removes nodes, never intercepts clicks/forms → pixel (ViewContent/AddToCart) and add-to-cart flow untouched. */
+   Never removes nodes, never intercepts clicks/forms, so pixel (ViewContent/AddToCart) and add-to-cart flow untouched. */
 (function(){
   'use strict';
   var CFG = {
@@ -367,7 +367,7 @@ try{
           '<div><h4>الأحكام</h4><a href="/pages/terms-and-conditions">الشروط والأحكام</a><a href="/pages/license">الترخيص</a><a href="/pages/refund-exchange-policy">سياسة الاستبدال والإرجاع</a></div>' +
           '<div><h4>تواصل</h4>' + contact + '<div class="vr-social">' + soc + '</div></div>' +
         '</div>' +
-        '<div class="vr-f-legal"><span>© ' + new Date().getFullYear() + ' VÉRITÉ' + (cr ? ' · السجل التجاري ' + cr : '') + '</span><span class="vr-pay-row"></span></div>' +
+        '<div class="vr-f-legal"><span><svg class="ic ic-copy" viewBox="0 0 16 16" role="img" aria-label="حقوق النشر" focusable="false" style="display:inline-block;width:.82em;height:.82em;vertical-align:-.06em;overflow:visible;flex:none"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><circle cx="8" cy="8" r="6.25"/><path d="M10.1 6.1a2.75 2.75 0 1 0 0 3.8"/></g></svg> ' + new Date().getFullYear() + ' VÉRITÉ' + (cr ? ' · السجل التجاري ' + cr : '') + '</span><span class="vr-pay-row"></span></div>' +
       '</div>';
     var row = f.querySelector('.vr-pay-row');
     pays.slice(0, 9).forEach(function (i) { var c = i.cloneNode(true); c.className = 'vr-pay'; c.removeAttribute('style'); row.appendChild(c); });

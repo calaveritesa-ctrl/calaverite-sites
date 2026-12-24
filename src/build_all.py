@@ -41,3 +41,8 @@ for _slug, _key in {'real-estate': 'realestate', 'construction': 'construction',
         _s = _re.sub(r'<link rel="apple-touch-icon" href="[./]*img/icon\.png">', '<link rel="apple-touch-icon" href="/i/em/fav/' + _key + '-180.png">', _s)
         open(_f, 'w', encoding='utf-8').write(_s)
 print('built')
+
+# حارس «لا إيموجي ولا أسهم نصية» (قاعدة سلطان 24/12/2026): يفشل البناء — فلا يُنشر — إن ظهر أي رمز يتحول لإيموجي على iPhone
+import subprocess as _sp, sys as _sys
+_chk=_sp.run([_sys.executable,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'tools','no_emoji_check.py'),_build])
+if _chk.returncode: raise SystemExit('build blocked: emoji/text-arrow characters in output — use src/icons.py')

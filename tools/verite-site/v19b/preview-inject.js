@@ -72,7 +72,7 @@
       a.appendChild(el('div', 'vr-card-meta',
         '<div><span class="vr-name vr-lat">' + esc(p.lat) + '</span><span class="vr-name-ar">' + esc(p.ar) + '</span></div>' +
         '<div style="text-align:left">' + (d.price ? '<div class="vr-price">' + esc(d.price) + '</div>' : '') +
-        '<div class="vr-discover">اكتشف ←</div></div>'));
+        '<div class="vr-discover">اكتشف <svg class="ic ic-w" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="display:inline-block;width:.82em;height:.82em;vertical-align:-.06em;overflow:visible;flex:none"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M13.5 8h-11M6.5 4l-4 4 4 4"/></g></svg></div></div>'));
       grid.appendChild(a);
     });
     col.appendChild(grid); root.appendChild(col);

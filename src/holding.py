@@ -1,5 +1,5 @@
 import json
-import core, ds
+import core, ds, icons
 from core import t, phero, zoho_form
 from data import SECTORS
 # نظام التصميم 2026-12 (committee-20261208-sites-9plus، الخيار أ، اعتماد سلطان 8 ديسمبر 2026 و«اعملها الان»)
@@ -188,7 +188,7 @@ def careers():
     # النموذج: Zoho Forms المجاني «شبكة خبراء كالافيريت» (تحويل نموذج CalaveriteCareers، اعتماد سلطان 24/12/2026 «تمام»)؛ الإشعار إلى experts@ مع نسخة إلى sultan@.
     ftitle=t("Calaverite Expert Network form","نموذج شبكة خبراء كالافيريت")
     form=f'''<div class="xpz" id="zf_div_{EXPERTS_FORM_PERMA}" dir="rtl" lang="ar"><iframe title="{ftitle}" aria-label="{ftitle}" src="{EXPERTS_FORM_URL}?zf_rszfm=1" loading="lazy" style="width:100%;height:1900px;border:0;display:block"></iframe>
-<p class="fine" dir="{"rtl" if core.L=="ar" else "ltr"}" lang="{core.L}" style="margin:12px 0 0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{EXPERTS_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+<p class="fine" dir="{"rtl" if core.L=="ar" else "ltr"}" lang="{core.L}" style="margin:12px 0 0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{EXPERTS_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} {icons.ext(core.L)}</a></p></div>'''
     js='''<script>window.addEventListener("message",function(e){if(!/^https:\\/\\/forms\\.zohopublic\\.com$/.test(e.origin)||typeof e.data!=="string")return;var d=e.data.split("|");if(d.length<2)return;var w=document.getElementById("zf_div_"+d[0]);if(!w)return;var f=w.getElementsByTagName("iframe")[0],h=parseInt(d[1],10);if(f&&h>0)f.style.height=(h+15)+"px";},false);</script>'''
     tsjs=''
     offer=[(t("Work that matters","مشاريع ذات أثر"),t("Studies, strategies and transformation programmes for government, non-profit and waqf entities, and for owners in real estate and construction.","دراسات واستراتيجيات وبرامج تحوّل لجهات حكومية وغير ربحية ووقفية، ولملاك المشاريع في العقار والمقاولات.")),

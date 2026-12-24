@@ -1,14 +1,14 @@
 """نظام التصميم الموحد 2026-12 (approvals/committee-20261208-sites-9plus، اعتماد سلطان 8 ديسمبر 2026).
 خط IBM Plex Sans Arabic مستضاف ذاتيًا (OFL)، سلّم طباعي ومسافات بنظام 8 نقاط، المحتوى مرئي بلا JavaScript،
 لحظة حركة واحدة عند التحميل تحترم prefers-reduced-motion، وصور مولّدة بالكود (SVG) بدل صور المخزون."""
-import os, re, json, math, shutil
+import os, re, json, math, shutil, icons
 import core
 from core import t
 
 FONT_DIR = os.path.join(core.SRC, 'fonts')
 FACES = json.load(open(os.path.join(FONT_DIR, 'faces.json')))
 # ===== القياس (site-20261208-sultan-urgent البند 1أ) =====
-# Cloudflare Web Analytics: الصق هنا قيمة "token" من Cloudflare ← Web Analytics ← Add a site ← (JS snippet: data-cf-beacon='{"token": "..."}')
+# Cloudflare Web Analytics: الصق هنا قيمة "token" من Cloudflare > Web Analytics > Add a site > (JS snippet: data-cf-beacon='{"token": "..."}')
 # ثم ادفع إلى main. فارغ = لا قياس ولا أحداث. عند تعبئته:
 #  • يُحمَّل beacon.min.js في كل صفحات المواقع المبنية بهذا النظام.
 #  • تُسجَّل أحداث النقر كصفحات افتراضية في اللوحة نفسها: /ev/book-click (نقر «اطلب الجلسة الأولى»)
@@ -398,7 +398,7 @@ def footer2(site, nav, email):
 <div><h4>{t("This site","هذا الموقع")}</h4><ul>{links}</ul></div>
 <div><h4>{t("The Group","المجموعة")}</h4><ul>{group_links()}</ul></div>
 <div><h4>{t("Company details","البيانات النظامية")}</h4><ul><li>{t("Unified CR No.","الرقم الموحد للسجل التجاري:")} <span class="en">7050541080</span></li><li>{t("VAT No.","الرقم الضريبي:")} <span class="en">313093608700003</span></li><li><!--email_off--><a class="en" href="mailto:{email}">{email}</a><!--/email_off--></li><li><a href="https://x.com/calaverite_sa" rel="me noopener" target="_blank">{t("X","إكس")}: <span class="en">@calaverite_sa</span></a></li></ul></div>
-</div><div class="legal2"><span>© 2026 {t("Calaverite Holding Company","شركة كالافيريت القابضة")}</span><span>{legal}</span></div></div></footer>'''
+</div><div class="legal2"><span>{icons.copyright(core.L)} 2026 {t("Calaverite Holding Company","شركة كالافيريت القابضة")}</span><span>{legal}</span></div></div></footer>'''
 
 def beacon_tag():
     return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token":"{CF_BEACON_TOKEN}"}}\'></script>' if CF_BEACON_TOKEN else ''

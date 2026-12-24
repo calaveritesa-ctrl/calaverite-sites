@@ -1,4 +1,4 @@
-import core, shutil, os, ds, json, re
+import core, shutil, os, ds, json, re, icons
 from core import t, logo, page, finish, md, money, phero, zoho_form
 from data import SECTORS
 S=[s for s in SECTORS if s['key']=='consulting'][0]
@@ -64,8 +64,8 @@ def img(n): return ('img/' if core.L=='ar' else '../img/')+n
 HOME=lambda:('index.html',t('Home','الرئيسية'))
 SERV=lambda:('services.html',t('Services','الخدمات'))
 ARW='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
-GO='<span class="go" aria-hidden="true">'+('←' if True else '')+'</span>'
-def go(): return f'<span class="go" aria-hidden="true">{t("→","←")}</span>'
+GO='<span class="go" aria-hidden="true">'+icons.svg('w')+'</span>'
+def go(): return f'<span class="go" aria-hidden="true">{icons.fwd(core.L)}</span>'
 
 def AREAS(): return [
  (t("Strategy & planning","التخطيط الاستراتيجي"),t("Setting direction, defining priorities and translating them into a plan with clear owners and measures.","تحديد الاتجاه وترتيب الأولويات وترجمتها إلى خطة عمل بمسؤوليات ومؤشرات واضحة."),[t("What should our strategic priorities be for the next twelve months?","ما الأولويات الاستراتيجية للأشهر الاثني عشر القادمة؟"),t("Which opportunities should we pursue, and which should we decline?","أي الفرص نغتنم، وأيها نعتذر عنه؟")]),
@@ -116,7 +116,7 @@ def booking_form():
     if not BOOKING_FORM_URL: return zoho_form(consent)
     title=t("Request your first advisory session — Calaverite","اطلب الجلسة الاستشارية الأولى — كالافيريت")
     return f'''<div class="zf-wrap" style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><p class="zf-note" style="color:var(--muted);font-size:14px;margin:0;padding:14px 16px 0">{consent}</p><p class="zf-load" aria-hidden="true">{t("Loading the form…","جارٍ تحميل النموذج…")}</p><iframe title="{title}" aria-label="{title}" src="{BOOKING_FORM_URL}" loading="lazy" style="width:100%;min-height:1180px;border:0;display:block"></iframe>
-<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{BOOKING_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} ↗</a></p></div>'''
+<p style="font-size:13px;color:var(--muted);padding:10px 16px;margin:0">{t("Form not loading?","النموذج لا يظهر؟")} <a href="{BOOKING_FORM_URL}" target="_blank" rel="noopener">{t("Open it in a new tab","افتحه في صفحة مستقلة")} {icons.ext(core.L)}</a></p></div>'''
 def budget_topic():
     # approvals/bd-20261209-budget-season (موافق) — content_full.booking_subtitle حرفيًا، عربي فقط، ويختفي تلقائيًا بعد 15 يناير 2027.
     import datetime
@@ -366,7 +366,7 @@ def membership():
          (t("How does renewal work?","كيف يتم التجديد؟"),t("Membership renews for another year unless you notify us in writing at least 30 days before it ends. The paid year is non-refundable, unless we fail to deliver and do not remedy it within 15 days.","تتجدد العضوية لسنة أخرى ما لم تُشعرنا كتابيًا قبل انتهائها بثلاثين يومًا على الأقل. السنة المدفوعة لا تُسترد، إلا إذا أخللنا بالتزامنا ولم نعالجه خلال 15 يومًا.")),
          (t("Do I need the Diagnostic & Assessment first?","هل يلزم التشخيص والتقييم أولًا؟"),t("Yes, for every level: membership starts after the Diagnostic & Assessment report is delivered, and its first month measures your baseline.","نعم، لكل الفئات: تبدأ العضوية بعد تسليم تقرير التشخيص والتقييم، ويُخصص شهرها الأول لقياس خط الأساس.")),
          (t("What is outside the scope?","ما الذي يقع خارج النطاق؟"),t("Legal representation, statutory accounting and audit, hands-on execution in place of your staff, and software purchases. Larger projects are quoted separately.","التمثيل القانوني، والمحاسبة والمراجعة النظامية، والتنفيذ الفعلي بدل فريقك، وشراء الأنظمة. المشاريع الكبيرة تُسعَّر بعرض منفصل."))]
-    Y='✓'; N='—'
+    Y=icons.svg('check',t('Included','مشمول')); N='—'
     SC=[(t("Section 1 — Programme and results","القسم 1 — البرنامج والنتائج"),None,None,None),
         (t("Annual value creation plan, built on your Diagnostic Report, with 2–3 measurable targets","خطة خلق القيمة السنوية مبنية على تقرير التقييم، بمؤشرين إلى ثلاثة مؤشرات قابلة للقياس"),Y,Y,Y),
         (t("Development tracks running in parallel","مسارات التطوير المتوازية"),t("1 track at a time","مسار واحد في كل مرة"),t("2 tracks","مساران"),t("All six dimensions","المحاور الستة كاملة")),

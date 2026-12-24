@@ -1,0 +1,1360 @@
+(function () {
+  "use strict";
+
+  /* ================================================================
+     VÉRITÉ | MASTER HOMEPAGE V12
+     "L'AUTHENTIQUE" — the certificate of authenticity, not the
+     black-and-gold luxury template. VÉRITÉ means truth: the visual
+     language borrows from documentation — Caslon print heritage,
+     monospace ledger numerals, a single seal mark, hairline rules —
+     instead of gilded serif clichés.
+     Mobile-first. Zid products untouched.
+     ================================================================ */
+
+  const PATH = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (!["/", "/ar", "/en"].includes(PATH)) return;
+
+  if (window.__VERITE_MASTER_V12__) return;
+  window.__VERITE_MASTER_V12__ = true;
+
+  /* ----------------------------------------------------------------
+     REMOVE EVERY PRIOR VÉRITÉ LAYER
+  ---------------------------------------------------------------- */
+  [
+    "VERITE_V1","VERITE_V2","VERITE_V3","VERITE_V4","VERITE_V5","VERITE_V6",
+    "VERITE_V7","VERITE_V8","VERITE_MASTER_HOME","VERITE_LUXURY_HOME",
+    "VERITE_POLISHED_HOME","VERITE_COMPLETE","VERITE_ANNOUNCEMENT","VERITE_HERO",
+    "VERITE_TRUST","VERITE_COLLECTION","VERITE_DISCOVER","VERITE_FEATURE",
+    "VERITE_STORY","VERITE_STANDARD","VERITE_FAQ","VERITE_SERVICE","VERITE_FINAL",
+    "VERITE_GOLDEN_GUARANTEE","VERITE_MASTER_HOME_V11","VERITE_THREAD",
+    "VERITE_MASTER_HOME_V12"
+  ].forEach((id) => document.querySelectorAll("#" + id).forEach((el) => el.remove()));
+
+  document
+    .querySelectorAll(
+      ["style[data-verite-theme]","style[data-verite-official]","style[data-verite-polished]",
+       "style[data-verite-v6]","style[data-verite-v7]","style[data-verite-v8]",
+       "style[data-verite-v9]","style[data-verite-v10]","style[data-verite-v11]",
+       "style[data-verite-v12]"].join(",")
+    )
+    .forEach((el) => el.remove());
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  /* ----------------------------------------------------------------
+     CONTENT — rewritten in the register of a fragrance house, not
+     an e-commerce banner. Short paradox over adjectives; specifics
+     over adjectives; the brand's own meaning (truth) runs through it.
+  ---------------------------------------------------------------- */
+  const V = {
+    announcement: "شحن مجاني داخل السعودية · توصيل خلال ١٠–١٢ يوم عمل",
+
+    heroFolio: "٠١",
+    heroEyebrow: "LA PREMIÈRE COLLECTION",
+    heroTitle: "نوار",
+    heroSub: "NOIR",
+    heroText:
+      "لا نصنع عطرًا ليُلاحظ. نصنعه ليُتذكر. نوار حضور هادئ يسبقك بخطوة، ويبقى بعد أن تغادر الغرفة.",
+    heroLink: "اقرأ عن نوار",
+
+    collectionFolio: "٠٢",
+    collectionLabel: "المجموعة",
+    collectionTitle: "لكل حضور، تعبيره.",
+    collectionText:
+      "ست تركيبات، كل واحدة منها كُتبت لشخصية مختلفة لا لموسم مختلف. لا روائح موسمية هنا، فقط حضور تختاره مرة وتعرفه دائمًا.",
+
+    trustFolio: "٠٣",
+    trustLabel: "الالتزام",
+
+    guaranteeFolio: "٠٤",
+    guaranteeLabel: "ضمان الأصالة",
+    guaranteeTitle: "جرّب العينة. ثم قرر.",
+    guaranteeText:
+      "الثقة لا تُبنى دون تجربة. يصلك عطرك مع عينة من التركيبة نفسها، لتعرفها قبل أن تفتح العبوة الأصلية.",
+
+    faqFolio: "٠٥",
+    faqLabel: "قبل أن تطلب",
+    faqTitle: "أسئلة يستحق أن تُطرح.",
+
+    finalTag: "لأن الحضور الحقيقي لا يحتاج إثباتًا."
+  };
+
+  /* ----------------------------------------------------------------
+     HELPERS
+  ---------------------------------------------------------------- */
+  const qsa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  const normalize = (v) =>
+    String(v || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+
+  const absoluteURL = (v) => {
+    if (!v) return "";
+    try { return new URL(v, window.location.origin).href; } catch (e) { return ""; }
+  };
+
+  const visible = (el) => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.display !== "none" && s.visibility !== "hidden";
+  };
+
+  function getBestImage(img) {
+    if (!img) return "";
+    const candidates = [];
+    const addSrcset = (value) => {
+      if (!value) return;
+      value.split(",").forEach((item) => {
+        const parts = item.trim().split(/\s+/);
+        if (!parts[0]) return;
+        candidates.push({ url: absoluteURL(parts[0]), width: parseInt(String(parts[1] || "").replace("w", ""), 10) || 0 });
+      });
+    };
+    addSrcset(img.getAttribute("srcset"));
+    addSrcset(img.getAttribute("data-srcset"));
+    addSrcset(img.getAttribute("data-lazy-srcset"));
+    ["data-original", "data-src", "data-lazy-src", "src"].forEach((attr) => {
+      const value = img.getAttribute(attr);
+      if (!value) return;
+      candidates.push({ url: absoluteURL(value), width: 0 });
+    });
+    if (img.currentSrc) candidates.push({ url: absoluteURL(img.currentSrc), width: 999999 });
+    candidates.sort((a, b) => b.width - a.width);
+    const found = candidates.find((item) => !!item.url);
+    return found ? found.url : "";
+  }
+
+  /* ----------------------------------------------------------------
+     FIND NOIR FOR THE HERO
+  ---------------------------------------------------------------- */
+  const NOIR_NAMES = ["noir", "نوار", "نُوار"];
+  let noir = null;
+
+  qsa("main a[href]").some((link) => {
+    if (!visible(link)) return false;
+    const img = link.querySelector("img");
+    const text = normalize(
+      [link.innerText, link.getAttribute("aria-label"), link.getAttribute("title"), img?.alt, img?.title, link.getAttribute("href")].join(" ")
+    );
+    const match = NOIR_NAMES.some((name) => text.includes(normalize(name)));
+    if (!match) return false;
+    const href = absoluteURL(link.getAttribute("href") || link.href);
+    if (!href) return false;
+    noir = { href, image: getBestImage(img) };
+    return true;
+  });
+
+  /* ----------------------------------------------------------------
+     FONTS — a print-heritage display serif (Libre Caslon Display),
+     a documentation-style monospace for labels/folios (IBM Plex
+     Mono), and a plain humanist sans for reading (Inter).
+     No decorative script, no gold-adjacent typefaces.
+  ---------------------------------------------------------------- */
+  if (!document.getElementById("verite-v12-fonts")) {
+    const pc1 = document.createElement("link");
+    pc1.rel = "preconnect";
+    pc1.href = "https://fonts.googleapis.com";
+
+    const pc2 = document.createElement("link");
+    pc2.rel = "preconnect";
+    pc2.href = "https://fonts.gstatic.com";
+    pc2.crossOrigin = "anonymous";
+
+    const fontLink = document.createElement("link");
+    fontLink.id = "verite-v12-fonts";
+    fontLink.rel = "stylesheet";
+    fontLink.href =
+      "https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap";
+
+    document.head.appendChild(pc1);
+    document.head.appendChild(pc2);
+    document.head.appendChild(fontLink);
+  }
+
+  /* ----------------------------------------------------------------
+     ICONS — thin, unfilled, technical line-marks (not gold glyphs)
+  ---------------------------------------------------------------- */
+  const ICON = {
+    secure: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 39 11 v11 c0 10-6 17-15 21 C15 39 9 32 9 22 V11Z"/><path d="m17 24 5 5 10-11"/></svg>`,
+    shipping: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12h25v21H5z"/><path d="M30 19h7l6 7v7H30z"/><circle cx="12" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg>`,
+    sample: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 7h10"/><path d="M21 7v7h6V7"/><path d="M16 14h16"/><rect x="14" y="18" width="20" height="24" rx="1"/><path d="M19 25h10"/><path d="M19 30h10"/></svg>`
+  };
+
+  /* the seal — an abstract authenticity mark, not a logo, not a
+     gold flourish. Two rings, a broken inner arc, a single dot. */
+  const SEAL = `
+    <svg viewBox="0 0 120 120" aria-hidden="true" class="v12-seal-svg">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/>
+      <circle cx="60" cy="60" r="2.4" fill="currentColor"/>
+      <path d="M60 8 v14 M60 98 v14 M8 60 h14 M98 60 h14" stroke="currentColor" stroke-width="1"/>
+    </svg>
+  `;
+
+  /* ----------------------------------------------------------------
+     CSS
+  ---------------------------------------------------------------- */
+  const style = document.createElement("style");
+  style.dataset.veriteV12 = "true";
+  style.textContent = `
+
+    :root {
+      --v12-ink:#1B1912;
+      --v12-paper:#F7F3EA;
+      --v12-paper-deep:#EFE9DB;
+      --v12-stone:#8A8172;
+      --v12-hair:#DAD2BE;
+      --v12-seal:#5C2018;
+      --v12-white:#FFFFFF;
+
+      --v12-serif:"Libre Caslon Display", Georgia, "Times New Roman", serif;
+      --v12-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --v12-sans:"Inter", "Segoe UI", Tahoma, sans-serif;
+
+      --v12-ease:cubic-bezier(.22,.68,.14,1);
+    }
+
+    #VERITE_MASTER_HOME_V12, #VERITE_MASTER_HOME_V12 * { box-sizing:border-box; }
+
+    #VERITE_MASTER_HOME_V12 {
+      width:100%;
+      background:var(--v12-paper);
+      color:var(--v12-ink);
+      font-family:var(--v12-sans);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    #VERITE_MASTER_HOME_V12 a { text-decoration:none; color:inherit; }
+    #VERITE_MASTER_HOME_V12 :focus-visible { outline:2px solid var(--v12-seal); outline-offset:3px; }
+
+    .v12-reveal { opacity:0; transform:translateY(18px); transition:opacity .8s var(--v12-ease), transform .8s var(--v12-ease); }
+    .v12-reveal.is-in { opacity:1; transform:translateY(0); }
+
+    .v12-folio {
+      display:inline-flex; align-items:baseline; gap:8px;
+      font-family:var(--v12-mono); font-size:11px; color:var(--v12-stone);
+      letter-spacing:.5px;
+    }
+    .v12-folio b { color:var(--v12-seal); font-weight:500; }
+
+    .v12-rule-top { border-top:1px solid var(--v12-hair); }
+    .v12-rule-bottom { border-bottom:1px solid var(--v12-hair); }
+
+    /* ============================================================
+       ANNOUNCEMENT — a fact, not an urgency banner
+    ============================================================ */
+    #VERITE_ANNOUNCEMENT {
+      padding:11px 20px;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--v12-ink);
+      color:var(--v12-paper);
+    }
+    .v12-announcement {
+      font-family:var(--v12-mono);
+      font-size:10.5px;
+      letter-spacing:.3px;
+      text-align:center;
+    }
+
+    /* ============================================================
+       HERO — editorial split, no text-on-image overlay
+    ============================================================ */
+    #VERITE_HERO {
+      display:flex;
+      flex-direction:column;
+      background:var(--v12-paper);
+    }
+    .v12-hero-media {
+      position:relative;
+      width:100%;
+      aspect-ratio:4/5;
+      overflow:hidden;
+      background:#111;
+    }
+    .v12-hero-media img {
+      width:100%; height:100%;
+      object-fit:cover;
+      filter:saturate(.9) contrast(1.02);
+      opacity:0;
+      animation:v12FadeIn 1.2s var(--v12-ease) forwards;
+    }
+    @keyframes v12FadeIn { from { opacity:0; } to { opacity:1; } }
+
+    .v12-hero-copy {
+      position:relative;
+      padding:36px 22px 44px;
+      opacity:0;
+      animation:v12RiseIn 1s var(--v12-ease) .3s forwards;
+    }
+    @keyframes v12RiseIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+    .v12-seal {
+      position:absolute;
+      top:-30px; left:22px;
+      width:60px; height:60px;
+      color:var(--v12-seal);
+    }
+    .v12-seal-svg { width:100%; height:100%; }
+
+    .v12-hero-eyebrow {
+      display:block; margin-bottom:14px;
+      font-family:var(--v12-mono); font-size:10.5px;
+      letter-spacing:1px; color:var(--v12-stone);
+      direction:ltr; text-align:right;
+    }
+    .v12-hero-title {
+      margin:0; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+      font-family:var(--v12-serif); font-weight:400;
+      font-size:clamp(58px, 15vw, 84px);
+      line-height:.92; letter-spacing:-.5px;
+      color:var(--v12-ink);
+    }
+    .v12-hero-title span {
+      font-family:var(--v12-mono); font-size:13px; font-weight:400;
+      color:var(--v12-stone); letter-spacing:2px; direction:ltr;
+    }
+    .v12-hero-text {
+      max-width:480px; margin:22px 0 0;
+      font-family:var(--v12-sans); font-size:16px; font-weight:400;
+      line-height:1.8; color:var(--v12-ink);
+    }
+    .v12-hero-link {
+      display:inline-flex; align-items:center; gap:10px;
+      margin-top:26px;
+      font-family:var(--v12-mono); font-size:12px; letter-spacing:.5px;
+      color:var(--v12-ink);
+      padding-bottom:3px;
+      background-image:linear-gradient(var(--v12-seal), var(--v12-seal));
+      background-repeat:no-repeat;
+      background-position:right bottom;
+      background-size:0% 1px;
+      transition:background-size .4s var(--v12-ease);
+    }
+    .v12-hero-link:hover { background-size:100% 1px; }
+    .v12-hero-link:after { content:"";display:inline-block;width:.8em;height:.8em;margin-inline-start:.4em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.5%208h-11M6.5%204l-4%204%204%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.5%208h-11M6.5%204l-4%204%204%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat; transition:transform .35s var(--v12-ease); }
+    .v12-hero-link:hover:after { transform:translateX(-4px); }
+
+    /* ============================================================
+       SECTION HEADINGS (shared)
+    ============================================================ */
+    .v12-section-head { padding:56px 22px 8px; }
+    .v12-section-title {
+      margin:16px 0 0;
+      font-family:var(--v12-serif); font-weight:400;
+      font-size:clamp(32px, 8vw, 46px);
+      line-height:1.08; letter-spacing:-.3px;
+    }
+    .v12-section-text {
+      max-width:520px; margin:14px 0 0;
+      font-family:var(--v12-sans); font-size:15px; line-height:1.85;
+      color:var(--v12-stone);
+    }
+
+    #VERITE_COLLECTION { background:var(--v12-paper); padding-bottom:28px; }
+
+    /* ============================================================
+       ZID PRODUCTS — untouched, gentle cleanup only
+    ============================================================ */
+    main.verite-zid-main { width:100%; background:var(--v12-paper); }
+    main.verite-zid-main article { border-radius:0 !important; box-shadow:none !important; }
+    main.verite-zid-main img { max-width:100%; }
+
+    /* ============================================================
+       COMMITMENT (trust) — a certificate table, not icon tiles
+    ============================================================ */
+    #VERITE_TRUST { background:var(--v12-paper-deep); }
+    .v12-trust-grid {
+      display:grid; grid-template-columns:1fr;
+      border-top:1px solid var(--v12-hair);
+    }
+    .v12-trust-item {
+      position:relative;
+      padding:26px 22px;
+      border-bottom:1px solid var(--v12-hair);
+      display:flex; align-items:flex-start; gap:18px;
+    }
+    .v12-trust-num {
+      font-family:var(--v12-mono); font-size:11px; color:var(--v12-stone);
+      padding-top:3px; min-width:20px;
+    }
+    .v12-trust-icon { width:26px; height:26px; color:var(--v12-ink); flex:0 0 auto; }
+    .v12-trust-icon svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:.9; stroke-linecap:round; stroke-linejoin:round; }
+    .v12-trust-body { flex:1; }
+    .v12-trust-title { display:block; font-family:var(--v12-serif); font-size:19px; font-weight:400; }
+    .v12-trust-text { margin:5px 0 0; font-family:var(--v12-sans); font-size:13px; line-height:1.7; color:var(--v12-stone); }
+
+    /* ============================================================
+       AUTHENTICITY GUARANTEE
+    ============================================================ */
+    #VERITE_GUARANTEE { background:var(--v12-paper); }
+    .v12-guarantee-body { padding:0 22px 8px; }
+    .v12-guarantee-text { max-width:520px; margin:14px 0 26px; font-family:var(--v12-sans); font-size:15px; line-height:1.85; color:var(--v12-stone); }
+
+    .v12-accordion { border-top:1px solid var(--v12-hair); }
+    .v12-acc-item { border-bottom:1px solid var(--v12-hair); }
+    .v12-acc-q {
+      width:100%; min-height:60px; padding:0; border:0; background:none;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      text-align:right; color:var(--v12-ink); font-family:var(--v12-sans); font-size:14px; font-weight:500;
+      cursor:pointer;
+    }
+    .v12-acc-mark { font-family:var(--v12-mono); font-size:16px; color:var(--v12-seal); flex:0 0 auto; transition:transform .3s var(--v12-ease); }
+    .v12-acc-item.open .v12-acc-mark { transform:rotate(45deg); }
+    .v12-acc-a { max-height:0; overflow:hidden; transition:max-height .4s var(--v12-ease); }
+    .v12-acc-a p { margin:0 0 18px; font-family:var(--v12-sans); font-size:13.5px; line-height:1.85; color:var(--v12-stone); max-width:520px; }
+
+    .v12-guarantee-note {
+      margin:0 22px 40px; padding:20px 20px;
+      border:1px solid var(--v12-hair);
+      background:var(--v12-paper-deep);
+    }
+    .v12-guarantee-note strong { display:block; font-family:var(--v12-serif); font-size:18px; font-weight:400; }
+    .v12-guarantee-note p { margin:8px 0 0; font-family:var(--v12-sans); font-size:13px; line-height:1.8; color:var(--v12-stone); }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    #VERITE_FAQ { background:var(--v12-paper-deep); }
+    .v12-faq-body { padding:0 22px 8px; }
+
+    /* ============================================================
+       FINAL
+    ============================================================ */
+    #VERITE_FINAL {
+      padding:64px 22px 70px;
+      background:var(--v12-ink);
+      color:var(--v12-paper);
+      text-align:center;
+    }
+    .v12-final-seal { width:52px; height:52px; margin:0 auto 22px; color:var(--v12-seal); }
+    .v12-final-seal svg { color:#C9A08E; }
+    .v12-final-logo { font-family:var(--v12-serif); font-size:26px; letter-spacing:2px; direction:ltr; }
+    .v12-final-text { max-width:340px; margin:14px auto 0; font-family:var(--v12-mono); font-size:11px; line-height:1.9; color:rgba(247,243,234,.6); }
+
+    /* ============================================================
+       TABLET / DESKTOP
+    ============================================================ */
+    @media (min-width:900px) {
+      #VERITE_HERO { flex-direction:row-reverse; min-height:640px; }
+      .v12-hero-media { width:52%; aspect-ratio:auto; }
+      .v12-hero-copy { width:48%; padding:0 64px; display:flex; flex-direction:column; justify-content:center; }
+      .v12-seal { top:56px; left:64px; }
+
+      .v12-section-head { padding:88px 8% 8px; }
+      .v12-section-title { font-size:clamp(40px, 4.5vw, 56px); }
+      .v12-section-text { font-size:16px; }
+
+      #VERITE_COLLECTION { padding-bottom:36px; }
+
+      .v12-trust-grid { grid-template-columns:repeat(3,1fr); }
+      .v12-trust-item { border-bottom:0; padding:36px 30px; flex-direction:column; gap:14px; }
+      .v12-trust-item:not(:last-child) { border-left:1px solid var(--v12-hair); }
+      .v12-trust-num { padding-top:0; }
+
+      .v12-guarantee-body, .v12-faq-body { padding:0 8% 8px; }
+      .v12-guarantee-text { font-size:16px; }
+      .v12-accordion, .v12-guarantee-note { max-width:760px; }
+      .v12-guarantee-note { margin-left:8%; }
+      .v12-acc-q { font-size:15px; }
+
+      #VERITE_FINAL { padding:88px 22px; }
+    }
+
+    @media (min-width:1400px) {
+      .v12-hero-copy { padding:0 96px; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { transition:none !important; animation:none !important; }
+      .v12-hero-media img, .v12-hero-copy { opacity:1; transform:none; }
+      .v12-reveal { opacity:1; transform:none; }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  /* ----------------------------------------------------------------
+     MASTER WRAPPER
+  ---------------------------------------------------------------- */
+  const app = document.createElement("div");
+  app.id = "VERITE_MASTER_HOME_V12";
+
+  /* ANNOUNCEMENT ----------------------------------------------------*/
+  const announcement = document.createElement("div");
+  announcement.id = "VERITE_ANNOUNCEMENT";
+  announcement.innerHTML = `<div class="v12-announcement">${V.announcement}</div>`;
+  app.appendChild(announcement);
+
+  /* HERO --------------------------------------------------------*/
+  if (noir && noir.image) {
+    const hero = document.createElement("section");
+    hero.id = "VERITE_HERO";
+    hero.innerHTML = `
+      <div class="v12-hero-media">
+        <img src="${noir.image}" alt="VÉRITÉ NOIR" fetchpriority="high" decoding="async">
+      </div>
+      <div class="v12-hero-copy">
+        <div class="v12-seal">${SEAL}</div>
+        <span class="v12-hero-eyebrow">${V.heroEyebrow}</span>
+        <h1 class="v12-hero-title">${V.heroTitle} <span>${V.heroSub}</span></h1>
+        <p class="v12-hero-text">${V.heroText}</p>
+        <a class="v12-hero-link" href="${noir.href}">${V.heroLink}</a>
+      </div>
+    `;
+    app.appendChild(hero);
+  }
+
+  /* COLLECTION ----------------------------------------------------*/
+  const collection = document.createElement("section");
+  collection.id = "VERITE_COLLECTION";
+  collection.className = "v12-reveal";
+  collection.innerHTML = `
+    <div class="v12-section-head">
+      <span class="v12-folio"><b>${V.collectionFolio}</b> — ${V.collectionLabel}</span>
+      <h2 class="v12-section-title">${V.collectionTitle}</h2>
+      <p class="v12-section-text">${V.collectionText}</p>
+    </div>
+  `;
+  app.appendChild(collection);
+
+  main.parentNode.insertBefore(app, main);
+  main.classList.add("verite-zid-main");
+
+  /* COMMITMENT / TRUST ----------------------------------------------*/
+  const trust = document.createElement("section");
+  trust.id = "VERITE_TRUST";
+  trust.className = "v12-reveal";
+  trust.innerHTML = `
+    <div class="v12-section-head">
+      <span class="v12-folio"><b>${V.trustFolio}</b> — ${V.trustLabel}</span>
+    </div>
+    <div class="v12-trust-grid">
+      <div class="v12-trust-item">
+        <span class="v12-trust-num">01</span>
+        <span class="v12-trust-icon">${ICON.secure}</span>
+        <div class="v12-trust-body">
+          <strong class="v12-trust-title">دفع آمن</strong>
+          <p class="v12-trust-text">Apple Pay · مدى · بطاقات ائتمانية</p>
+        </div>
+      </div>
+      <div class="v12-trust-item">
+        <span class="v12-trust-num">02</span>
+        <span class="v12-trust-icon">${ICON.shipping}</span>
+        <div class="v12-trust-body">
+          <strong class="v12-trust-title">شحن موثوق</strong>
+          <p class="v12-trust-text">أرامكس · سمسا · دي إتش إل — داخل المملكة ووجهات مختارة</p>
+        </div>
+      </div>
+      <div class="v12-trust-item">
+        <span class="v12-trust-num">03</span>
+        <span class="v12-trust-icon">${ICON.sample}</span>
+        <div class="v12-trust-body">
+          <strong class="v12-trust-title">ضمان الأصالة</strong>
+          <p class="v12-trust-text">جرّب العينة قبل فتح العبوة الأصلية</p>
+        </div>
+      </div>
+    </div>
+  `;
+  main.appendChild(trust);
+
+  /* AUTHENTICITY GUARANTEE ------------------------------------------*/
+  const guarantee = document.createElement("section");
+  guarantee.id = "VERITE_GUARANTEE";
+  guarantee.className = "v12-reveal";
+  guarantee.innerHTML = `
+    <div class="v12-section-head">
+      <span class="v12-folio"><b>${V.guaranteeFolio}</b> — ${V.guaranteeLabel}</span>
+      <h2 class="v12-section-title">${V.guaranteeTitle}</h2>
+    </div>
+    <div class="v12-guarantee-body">
+      <p class="v12-guarantee-text">${V.guaranteeText}</p>
+      <div class="v12-accordion">
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>كيف يعمل الضمان؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>يصلك العطر الأصلي مع عينة من التركيبة نفسها لتجربتها قبل فتح العبوة الأصلية.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>ماذا أفعل إذا لم يناسبني العطر؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>يمكنك طلب الاسترجاع وفق شروط الضمان، مع بقاء العبوة الأصلية مغلقة وغير مستخدمة.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>هل يمكن إرجاع العطر بعد فتحه؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>لا. الضمان مخصص للتجربة من خلال العينة قبل فتح العبوة الأصلية.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>ماذا لو وصل المنتج تالفًا أو غير مطابق؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>في حال وجود تلف أو عدم مطابقة للطلب، تُعالج الحالة وفق سياسة المتجر، وتتحمل VÉRITÉ ما يلزم من تكاليف المعالجة.</p></div>
+        </div>
+      </div>
+      <div class="v12-guarantee-note">
+        <strong>اختر وأنت مطمئن.</strong>
+        <p>العينة تمنحك مساحة التجربة قبل فتح العبوة الأصلية، حتى يكون قرارك واضحًا من البداية.</p>
+      </div>
+    </div>
+  `;
+  main.appendChild(guarantee);
+
+  qsa(".v12-acc-q", guarantee).forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".v12-acc-item");
+      const answer = item?.querySelector(".v12-acc-a");
+      if (!item || !answer) return;
+      const wasOpen = item.classList.contains("open");
+      qsa(".v12-acc-item.open", guarantee).forEach((other) => {
+        if (other === item) return;
+        other.classList.remove("open");
+        const oa = other.querySelector(".v12-acc-a");
+        if (oa) oa.style.maxHeight = "0px";
+      });
+      if (wasOpen) {
+        item.classList.remove("open");
+        answer.style.maxHeight = "0px";
+      } else {
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* FAQ --------------------------------------------------------*/
+  const faq = document.createElement("section");
+  faq.id = "VERITE_FAQ";
+  faq.className = "v12-reveal";
+  faq.innerHTML = `
+    <div class="v12-section-head">
+      <span class="v12-folio"><b>${V.faqFolio}</b> — ${V.faqLabel}</span>
+      <h2 class="v12-section-title">${V.faqTitle}</h2>
+    </div>
+    <div class="v12-faq-body">
+      <div class="v12-accordion">
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>كيف أختار العطر المناسب؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>يمكنك استكشاف تفاصيل كل عطر في صفحة المنتج واختيار التكوين الأقرب إلى ذوقك.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>كيف يتم الشحن؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>يتوفر الشحن داخل المملكة وإلى الوجهات الدولية التي يدعمها المتجر.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>ما طرق الدفع المتاحة؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>تظهر طرق الدفع المتاحة عند إتمام الطلب، ومنها الخيارات المدعومة في المتجر.</p></div>
+        </div>
+        <div class="v12-acc-item">
+          <button type="button" class="v12-acc-q"><span>هل يمكنني الطلب من خارج المملكة؟</span><span class="v12-acc-mark">+</span></button>
+          <div class="v12-acc-a"><p>نعم، إذا كانت وجهتك ضمن الدول والوجهات المدعومة للشحن في المتجر.</p></div>
+        </div>
+      </div>
+    </div>
+  `;
+  main.appendChild(faq);
+
+  qsa(".v12-acc-q", faq).forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".v12-acc-item");
+      const answer = item?.querySelector(".v12-acc-a");
+      if (!item || !answer) return;
+      const wasOpen = item.classList.contains("open");
+      qsa(".v12-acc-item.open", faq).forEach((other) => {
+        other.classList.remove("open");
+        const oa = other.querySelector(".v12-acc-a");
+        if (oa) oa.style.maxHeight = "0px";
+      });
+      if (!wasOpen) {
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* FINAL --------------------------------------------------------*/
+  const final = document.createElement("section");
+  final.id = "VERITE_FINAL";
+  final.className = "v12-reveal";
+  final.innerHTML = `
+    <div class="v12-final-seal">${SEAL}</div>
+    <div class="v12-final-logo">VÉRITÉ</div>
+    <p class="v12-final-text">${V.finalTag}</p>
+  `;
+  main.appendChild(final);
+
+  /* ----------------------------------------------------------------
+     SCROLL REVEAL
+  ---------------------------------------------------------------- */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    qsa(".v12-reveal").forEach((el) => io.observe(el));
+  } else {
+    qsa(".v12-reveal").forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* IMAGE SAFETY --------------------------------------------------*/
+  qsa("#VERITE_MASTER_HOME_V12 img").forEach((img) => {
+    img.addEventListener("error", () => { img.style.opacity = "0"; }, { once: true });
+  });
+
+  /* HERO LINK SAFETY -----------------------------------------------*/
+  const heroLink = app.querySelector(".v12-hero-link");
+  if (heroLink && !noir) heroLink.remove();
+
+  console.log(
+    "%cVÉRITÉ | MASTER HOMEPAGE V12 — L'AUTHENTIQUE",
+    "font-family:Georgia;font-size:14px;font-weight:bold;"
+  );
+})();
+
+/* ===== VERITE CSS v20 (moved from JS, renders before paint) — 2026-12-07 ===== */
+/* from #vr-layer-css */
+:root{--vr-ink:#0B0B0B;--vr-ivory:#F6F2EB;--vr-ivory2:#EFE9DF;--vr-amber:#A7783C;--vr-line:rgba(11,11,11,.10);--vr-ar:"Amiri","IBM Plex Sans Arabic",serif;--vr-lat:"Cormorant Garamond","Amiri",serif}
+body{font-family:var(--vr-ar)!important;letter-spacing:0}
+h1,h2,h3,h4,.v18-section-title{font-family:var(--vr-ar)!important;font-weight:400!important}
+input,select,textarea,button,[class*="tabby"],[class*="tamara"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+header,.sticky.top-0{background:rgba(246,242,235,.94)!important;backdrop-filter:blur(8px)}
+header a,header nav a{font-family:var(--vr-ar)!important;font-size:16px!important}
+[class*="announcement"]{background:var(--vr-ink)!important;color:var(--vr-ivory2)!important;font-family:var(--vr-ar)!important;font-size:13px!important;letter-spacing:.02em}
+.product-details-column h1{font-family:var(--vr-lat),var(--vr-ar)!important;font-size:clamp(30px,3.4vw,44px)!important;line-height:1.25!important;letter-spacing:.02em}
+.product-details-column [class*="text-2xl"],.product-details-column [class*="price"]{font-family:var(--vr-ar)!important}
+.product-details-column{gap:22px!important}
+#product-form button[type=submit]{background:var(--vr-ink)!important;color:var(--vr-ivory)!important;border-radius:0!important;min-height:54px;font-family:var(--vr-ar)!important;font-size:17px!important;letter-spacing:.02em}
+#product-form .rounded,#product-form [class*="rounded"]{border-radius:2px!important}
+[class*="bg-[#6f42c1]"]{display:none!important}
+.vr-hide{display:none!important}
+[class*="product-card"] h3,[class*="product-card"] [class*="title"]{font-family:var(--vr-lat),var(--vr-ar)!important;letter-spacing:.12em}
+[class*="cart"] h1,[class*="cart"] h2{font-family:var(--vr-ar)!important}
+footer.bg-secondary,footer{background:var(--vr-ink)!important;color:var(--vr-ivory2)!important}
+footer a,footer p,footer span,footer h3,footer h4{color:var(--vr-ivory2)!important}
+footer a:hover{color:#C9A06A!important}
+footer svg{color:var(--vr-ivory2)!important}
+.v18-card-index,.v18-editorial-num{display:none!important}
+.v18-dock{display:none!important}
+.v18-reassurance{display:none!important}
+.v18-section-title{letter-spacing:0!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (max-width:768px){.product-details-column h1{font-size:30px!important}#product-form button[type=submit]{min-height:52px}}
+/* from #vr-pdp-cart */
+/* VÉRITÉ — product pages (all scents) + cart. Scoped: html:has(> body[data-template="product_details"]) / html:has(> body[data-template="cart_page"]) only (classes set by product.js). */
+:root{--vr-ink:#0d0d0d;--vr-ivory:#f6f1e8;--vr-ivory-2:#efe8dc;--vr-amber:#b8965a;--vr-amber-d:#8a6d3b;--vr-line:rgba(13,13,13,.12);
+  --vr-serif-ar:"Amiri",serif;--vr-serif-lat:"Cormorant Garamond","Amiri",serif}
+
+/* ---------- Product page ---------- */
+html:has(> body[data-template="product_details"]) body{background:var(--vr-ivory)!important;color:var(--vr-ink)}
+html:has(> body[data-template="product_details"]) .vr-hide{display:none!important}
+html:has(> body[data-template="product_details"]) .vr-title{font-family:var(--vr-serif-ar)!important;font-weight:400!important;font-size:clamp(26px,3.2vw,40px)!important;letter-spacing:.01em;line-height:1.3!important;color:var(--vr-ink)!important;margin:6px 0 10px!important}
+html:has(> body[data-template="product_details"]) .vr-price{font-family:var(--vr-serif-lat)!important;font-size:clamp(20px,2.2vw,26px)!important;font-weight:500!important;color:var(--vr-ink)!important;letter-spacing:.02em}
+html:has(> body[data-template="product_details"]) .vr-gallery{background:var(--vr-ivory-2)!important;border-radius:2px;overflow:hidden}
+html:has(> body[data-template="product_details"]) .vr-gallery img{object-fit:contain!important;background:var(--vr-ivory-2)!important;max-height:78vh}
+html:has(> body[data-template="product_details"]) .vr-atc{background:var(--vr-ink)!important;color:var(--vr-ivory)!important;border:1px solid var(--vr-ink)!important;border-radius:2px!important;
+  font-family:var(--vr-serif-ar)!important;font-size:17px!important;letter-spacing:.04em;min-height:52px;box-shadow:none!important;transition:background .35s ease,color .35s ease}
+html:has(> body[data-template="product_details"]) .vr-atc:hover{background:transparent!important;color:var(--vr-ink)!important}
+html:has(> body[data-template="product_details"]) .vr-atc:focus-visible{outline:2px solid var(--vr-amber);outline-offset:3px}
+html:has(> body[data-template="product_details"]) .vr-desc, html:has(> body[data-template="product_details"]) .vr-desc *{font-family:var(--vr-serif-ar)!important;line-height:1.95!important}
+html:has(> body[data-template="product_details"]) .vr-desc{font-size:16px;color:#2a2a2a}
+html:has(> body[data-template="product_details"]) .vr-section-h{font-family:var(--vr-serif-ar)!important;font-weight:400!important;letter-spacing:.02em;border-bottom:1px solid var(--vr-line);padding-bottom:8px}
+
+/* Golden Guarantee (keeps the existing #vr-guarantee block, only refines it) */
+html:has(> body[data-template="product_details"]) #vr-guarantee{background:transparent;border:1px solid rgba(184,150,90,.45)!important;border-radius:2px!important;font-family:var(--vr-serif-ar)!important}
+
+/* Delivery line (hidden until a confirmed figure is configured in product.js) */
+html:has(> body[data-template="product_details"]) #vr-delivery{font-family:var(--vr-serif-ar);font-size:14px;color:#3a3a3a;margin:8px 0 2px;display:flex;gap:8px;align-items:center}
+html:has(> body[data-template="product_details"]) #vr-delivery::before{content:"";width:18px;height:1px;background:var(--vr-amber);display:inline-block}
+html:has(> body[data-template="product_details"]) #vr-delivery[hidden]{display:none!important}
+
+/* ---------- Cart ---------- */
+html:has(> body[data-template="cart_page"]) body{background:var(--vr-ivory)!important;color:var(--vr-ink)}
+html:has(> body[data-template="cart_page"]) .vr-hide{display:none!important}
+html:has(> body[data-template="cart_page"]) h1,html:has(> body[data-template="cart_page"]) h2,html:has(> body[data-template="cart_page"]) h3{font-family:var(--vr-serif-ar)!important;font-weight:400!important;letter-spacing:.01em}
+html:has(> body[data-template="cart_page"]) .vr-cart-item-title{font-family:var(--vr-serif-ar)!important;font-size:18px!important}
+html:has(> body[data-template="cart_page"]) .vr-cart-total{font-family:var(--vr-serif-lat)!important;font-size:22px!important;font-weight:500!important}
+html:has(> body[data-template="cart_page"]) .vr-checkout{background:var(--vr-ink)!important;color:var(--vr-ivory)!important;border:1px solid var(--vr-ink)!important;border-radius:2px!important;
+  font-family:var(--vr-serif-ar)!important;font-size:17px!important;min-height:52px;box-shadow:none!important}
+html:has(> body[data-template="cart_page"]) .vr-checkout:hover{background:transparent!important;color:var(--vr-ink)!important}
+
+/* ---------- Mobile ---------- */
+@media (max-width:600px){
+  html:has(> body[data-template="product_details"]) .vr-atc, html:has(> body[data-template="cart_page"]) .vr-checkout{width:100%}
+  html:has(> body[data-template="product_details"]) .vr-gallery img{max-height:62vh}
+  html:has(> body[data-template="product_details"]) .vr-desc{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){html:has(> body[data-template="product_details"]) .vr-atc,html:has(> body[data-template="cart_page"]) .vr-checkout{transition:none}}
+
+/* from #vr-chrome-css */
+/* VÉRITÉ — chrome layer: header · footer · collection · static pages · 404
+   Scope: everything lives under html (added by chrome.js before paint).
+   Identity: black #0B0B0B · ivory #EFE9DF · amber #B8894A · Amiri (AR) + Cormorant Garamond (Latin).
+   Banned words never appear in this file. */
+
+html{
+  --vr-ink:#0B0B0B; --vr-ivory:#EFE9DF; --vr-paper:#F7F3EC; --vr-amber:#B8894A;
+  --vr-mute:#8A8378; --vr-line:rgba(11,11,11,.12);
+  --vr-ar:'Amiri',serif; --vr-lat:'Cormorant Garamond',serif;
+}
+
+/* ---------- 1. HEADER ---------- */
+html header,
+html .header,
+html #header{
+  background:var(--vr-paper)!important; border-bottom:1px solid var(--vr-line)!important;
+  box-shadow:none!important;
+}
+/* quiet the shop clutter: duplicate category links, login text, language badge */
+html [data-vr-hide]{display:none!important}
+html header a, html header button{
+  font-family:var(--vr-ar)!important; color:var(--vr-ink)!important;
+  font-size:15px!important; letter-spacing:.02em; text-transform:none;
+}
+html .vr-wordmark{
+  font-family:var(--vr-lat); font-weight:500; font-size:26px; letter-spacing:.42em;
+  color:var(--vr-ink); text-decoration:none; direction:ltr; display:inline-block;
+  margin-inline-end:-.42em; /* optical centre after letter-spacing */
+}
+html .vr-logo-swapped img{display:none!important}
+html .vr-nav{display:flex; gap:34px; justify-content:center; align-items:center;
+  font-family:var(--vr-ar); font-size:15px}
+html .vr-nav a{color:var(--vr-ink)!important; text-decoration:none; position:relative; padding:6px 0}
+html .vr-nav a::after{content:""; position:absolute; inset-inline:0; bottom:0; height:1px;
+  background:var(--vr-amber); transform:scaleX(0); transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html .vr-nav a:hover::after{transform:scaleX(1)}
+
+/* top announcement bar: one calm line */
+html .vr-annc{background:var(--vr-ink)!important; color:var(--vr-ivory)!important;
+  font-family:var(--vr-ar)!important; font-size:13px!important; letter-spacing:.03em;
+  text-align:center; padding:9px 16px!important; animation:none!important}
+html .vr-annc *{animation:none!important; color:inherit!important}
+
+/* ---------- 2. FOOTER ---------- */
+html .vr-zid-footer-hidden{display:none!important}
+html .vr-footer{background:var(--vr-ink); color:var(--vr-ivory); padding:88px 24px 36px;
+  font-family:var(--vr-ar); direction:rtl}
+html .vr-footer .vr-f-inner{max-width:1120px; margin:0 auto}
+html .vr-footer .vr-f-mark{font-family:var(--vr-lat); font-size:34px; letter-spacing:.5em;
+  text-align:center; direction:ltr; margin:0 -.5em 14px 0}
+html .vr-footer .vr-f-line{width:64px; height:1px; background:var(--vr-amber); margin:0 auto 18px}
+html .vr-footer .vr-f-tag{text-align:center; color:#CFC7B9; font-size:16px; margin-bottom:64px}
+html .vr-footer .vr-f-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+  border-top:1px solid rgba(239,233,223,.14); padding-top:40px}
+html .vr-footer h4{font-family:var(--vr-ar); font-weight:400; font-size:13px; letter-spacing:.08em;
+  color:var(--vr-amber); margin:0 0 16px}
+html .vr-footer a{color:var(--vr-ivory)!important; text-decoration:none; opacity:.86;
+  display:block; padding:5px 0; font-size:15px; transition:opacity .3s}
+html .vr-footer a:hover{opacity:1}
+html .vr-footer .vr-social{display:flex; gap:18px; margin-top:4px}
+html .vr-footer .vr-social a{display:inline-flex; width:22px; height:22px; padding:0; opacity:.8}
+html .vr-footer .vr-social svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.2}
+html .vr-footer .vr-f-legal{margin-top:56px; padding-top:22px; border-top:1px solid rgba(239,233,223,.10);
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:#9E968A}
+html .vr-footer .vr-pay{max-height:22px} /* v19c: grayscale/opacity removed, official colours (see FOOTER LOGOS) */
+html .vr-footer .vr-pay-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+
+/* ---------- 3. COLLECTION ---------- */
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) main,
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-main{background:var(--vr-paper)}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) h1{font-family:var(--vr-ar)!important; font-weight:400!important;
+  font-size:34px!important; text-align:center; margin:64px 0 8px!important; color:var(--vr-ink)!important}
+html .vr-coll-sub{font-family:var(--vr-ar); text-align:center; color:var(--vr-mute); margin:0 0 56px; font-size:16px}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card{background:transparent!important; border:0!important; box-shadow:none!important;
+  text-align:center}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card img{background:#EDE6DA; aspect-ratio:4/5; object-fit:cover;
+  transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card:hover img{transform:scale(1.025)}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card-name{font-family:var(--vr-lat)!important; letter-spacing:.32em;
+  font-size:17px!important; margin-top:18px!important; color:var(--vr-ink)!important; direction:ltr}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card-price{font-family:var(--vr-ar)!important; color:var(--vr-mute)!important;
+  font-size:14px!important}
+/* hide shop noise on cards: badges, ratings, quick-add, share, SKU */
+html .vr-card [class*="badge"], html .vr-card [class*="label"],
+html .vr-card [class*="rating"], html .vr-card [class*="discount"],
+html .vr-card [class*="wishlist"], html .vr-card [class*="share"],
+html [class*="sku"], html .vr-noise{display:none!important}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-grid{display:grid!important; grid-template-columns:repeat(3,1fr)!important;
+  gap:56px 40px!important; max-width:1120px; margin:0 auto!important; padding:0 24px 96px}
+
+/* ---------- 4. STATIC PAGES ---------- */
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose{max-width:720px; margin:0 auto; padding:72px 24px 104px;
+  font-family:var(--vr-ar); color:var(--vr-ink); font-size:17px; line-height:2}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose h1{font-family:var(--vr-ar)!important; font-weight:400!important;
+  font-size:36px!important; text-align:center; margin:0 0 12px!important}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose h1::after{content:""; display:block; width:56px; height:1px;
+  background:var(--vr-amber); margin:22px auto 48px}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose h2, html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose h3,
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose h4{font-family:var(--vr-ar)!important; font-weight:700!important;
+  font-size:19px!important; margin:40px 0 8px!important; color:var(--vr-ink)!important}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose p, html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose li{color:#2B2824}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose a{color:var(--vr-ink)!important; text-decoration:underline;
+  text-decoration-color:var(--vr-amber); text-underline-offset:4px}
+html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) [class*="breadcrumb"]{display:none!important}
+
+/* ---------- 5. 404 ---------- */
+html .vr-404{min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--vr-ink); color:var(--vr-ivory); text-align:center; padding:80px 24px; font-family:var(--vr-ar)}
+html .vr-404 .vr-404-mark{font-family:var(--vr-lat); letter-spacing:.5em; font-size:28px; direction:ltr; margin-inline-end:-.5em}
+html .vr-404 p{font-size:20px; margin:28px 0 36px; color:#D8D0C2}
+html .vr-404 a{color:var(--vr-ivory)!important; border:1px solid rgba(239,233,223,.4); padding:12px 34px;
+  text-decoration:none; font-size:15px; transition:background .4s}
+html .vr-404 a:hover{background:rgba(239,233,223,.08)}
+
+/* ---------- 6. MOBILE ---------- */
+@media (max-width:760px){
+  html .vr-nav{gap:20px; font-size:14px; overflow-x:auto; justify-content:flex-start; padding:0 16px;
+    scrollbar-width:none}
+  html .vr-wordmark{font-size:20px}
+  html .vr-footer{padding:64px 20px 28px}
+  html .vr-footer .vr-f-cols{grid-template-columns:1fr; gap:30px; text-align:center}
+  html .vr-footer .vr-social{justify-content:center}
+  html .vr-footer .vr-f-legal{flex-direction:column; align-items:center; text-align:center}
+  html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-grid{grid-template-columns:repeat(2,1fr)!important; gap:36px 16px!important; padding:0 16px 72px}
+  html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) h1{font-size:28px!important; margin-top:44px!important}
+  html:has(> body:is([data-template="pages"],[data-template="shipping_payment"],[data-template="faqs"])) .vr-prose{padding:48px 20px 80px; font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){ html *{transition:none!important; animation:none!important} }
+/* grid safety: never let intrinsic image widths overflow the column */
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-grid > *{min-width:0!important; width:auto!important; max-width:100%!important}
+html:has(> body:is([data-template="list_products"],[data-template="list_categories"],[data-template="category"],[data-template="category_products"])) .vr-card img{width:100%!important; height:auto!important; display:block}
+
+/* from #vr-v19c-css */
+#vr-legal-line{margin:18px auto 0;max-width:1100px;padding:14px 20px 4px;border-top:1px solid rgba(239,233,223,.14);font:13px/1.9 Amiri,serif;color:rgba(239,233,223,.62);text-align:center}#vr-legal-line a{color:#c9a46a;text-decoration:none;border-bottom:1px solid rgba(201,164,106,.4);margin:0 6px}html[lang^="en"] #vr-legal-line{font-family:"Cormorant Garamond",Georgia,serif;font-size:14px}#vr-price-legal{margin:10px 0 0;font:14px/1.8 Amiri,serif;color:#6b6258}html[lang^="en"] #vr-price-legal{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px}#vr-consent{position:fixed;inset-inline:16px;bottom:16px;z-index:2147483000;max-width:560px;margin-inline:auto;background:#0b0b0b;color:#efe9df;border:1px solid rgba(201,164,106,.35);padding:16px 18px;font:14px/1.8 Amiri,serif;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;box-shadow:0 10px 40px rgba(0,0,0,.35)}html[lang^="en"] #vr-consent{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px}#vr-consent p{flex:1 1 260px;margin:0}#vr-consent a{color:#c9a46a}#vr-consent .vr-cb-btns{display:flex;gap:8px}#vr-consent button{cursor:pointer;padding:8px 14px;font:inherit;border:1px solid rgba(239,233,223,.5);background:transparent;color:#efe9df}#vr-consent button.vr-acc{background:#efe9df;color:#0b0b0b;border-color:#efe9df}
+/* ===== /VERITE CSS v20 ===== */
+
+/* v20 no-jump: kill late reveal/entrance animations */
+@media (prefers-reduced-motion:no-preference){html [data-aos],html .aos-init,html .aos-animate,html .wow,html .animate__animated{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
+/* v20b annc: static, fixed-height announcement bar (no CLS, no marquee) */
+html [data-announcement-bar]{height:37px!important;min-height:37px!important;max-height:37px!important;overflow:hidden!important;contain:layout paint}
+html [data-announcement-bar] .announcement-marquee{padding:0!important;height:37px;display:flex;align-items:center;justify-content:center}
+html [data-announcement-bar] .announcement-marquee__content{animation:none!important;transform:none!important;display:flex;justify-content:center;width:100%}
+html [data-announcement-bar] .announcement-marquee__content>span{line-height:37px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html [data-announcement-bar] .announcement-marquee__content>span~span{display:none!important}
+/* v20c nav: reserve the quiet-nav row (35px) before JS adds it => no header shift */
+html body>.sticky.top-0>header{box-sizing:border-box;height:108px;overflow:visible}
+@media (max-width:767px){html body>.sticky.top-0>header{height:100px}}
+
+/* ===== VERITE HOME v19c (CSS field; renders before paint; no JS classes) ===== */
+/* while v19b exists: hide V18 home layer + native main; footer waits for home to exist (no CLS) */
+html:has(#vr-home) #VERITE_MAISON_V18,html:has(#vr-home) body[data-template="home"]>main{display:none!important}
+html:has(body[data-template="home"]):not(:has(#vr-home)):not(:has(#VERITE_MAISON_V18)) footer{display:none!important}
+html:has(#vr-home) body[data-template="home"]{background:#0b0b0b!important}
+#vr-home{--k:#0b0b0b;--k2:#121110;--k3:#191714;--iv:#efe9df;--iv2:rgba(239,233,223,.64);--am:#c9a46a;--ln:rgba(239,233,223,.12);
+ --lat:'Cormorant Garamond','Cormorant',Georgia,serif;--ar:'Amiri','Times New Roman',serif;
+ display:block;background:var(--k);color:var(--iv);direction:rtl;font-family:var(--ar);-webkit-font-smoothing:antialiased;overflow:hidden}
+#vr-home *{box-sizing:border-box;margin:0;padding:0}
+#vr-home a{color:inherit;text-decoration:none}
+#vr-home .lat{font-family:var(--lat);direction:ltr;unicode-bidi:isolate}
+#vr-home .en{display:block;font-family:var(--lat);font-style:italic;font-weight:400;letter-spacing:.04em;color:var(--iv2);direction:ltr}
+/* hero: fixed height => no shift; wordmark never clipped */
+#vr-home .hero{position:relative;height:min(88vh,900px);min-height:540px;display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;background:var(--k)}
+#vr-home .hero-media{position:absolute;inset:0;z-index:-2;background:var(--k) center 40%/cover no-repeat;filter:grayscale(.9) brightness(.42) contrast(1.1)}
+#vr-home .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 46% at 50% 62%,rgba(11,11,11,.72),rgba(11,11,11,0) 100%),linear-gradient(180deg,rgba(11,11,11,.25),rgba(11,11,11,.55) 55%,#0b0b0b 100%)}
+#vr-home .hero-copy{width:100%;padding:0 20px;max-width:100vw}
+#vr-home .eyebrow{font-family:var(--lat);font-size:12px;letter-spacing:.42em;color:var(--am);text-transform:uppercase}
+#vr-home .wordmark{font-family:var(--lat);font-weight:300;font-size:clamp(40px,10.5vw,120px);letter-spacing:.24em;padding-inline-start:.24em;line-height:1.15;white-space:nowrap;margin-top:18px}
+#vr-home .tag{margin-top:18px;font-size:clamp(18px,2vw,22px);color:var(--iv)}
+#vr-home .tag .en{font-size:15px;margin-top:4px}
+#vr-home .cta{display:inline-block;margin-top:36px;padding:15px 40px;border:1px solid rgba(239,233,223,.6);font-size:16px;transition:background .4s,color .4s}
+#vr-home .cta:hover{background:var(--iv);color:var(--k)}
+#vr-home a:focus-visible{outline:1px solid var(--am);outline-offset:4px}
+#vr-home #vr-collection{scroll-margin-top:160px}
+html:has(#vr-home){scroll-behavior:smooth}
+#vr-home .lang{position:absolute;top:18px;inset-inline-end:22px;font-family:var(--lat);font-size:13px;letter-spacing:.2em;color:var(--iv2);display:flex;gap:10px;direction:ltr}
+#vr-home .lang a{padding:4px 2px;border-bottom:1px solid transparent}
+#vr-home .lang a[aria-current]{color:var(--iv);border-bottom-color:var(--am)}
+/* section headings */
+#vr-home .head{max-width:780px;margin:0 auto;padding:clamp(80px,11vw,140px) 22px clamp(48px,6vw,80px);text-align:center}
+#vr-home .head h2{margin-top:20px;font-weight:400;font-size:clamp(24px,3vw,36px);line-height:1.6}
+#vr-home .head .en{font-size:clamp(16px,1.6vw,19px);margin-top:8px}
+#vr-home .rule{width:56px;height:1px;background:var(--am);margin:28px auto 0;opacity:.7}
+/* collection */
+#vr-home .collection{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px) clamp(80px,10vw,140px)}
+#vr-home .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,40px)}
+#vr-home .card{display:flex;flex-direction:column;background:var(--k2);border:1px solid var(--ln)}
+#vr-home .card--feature{grid-column:1/-1}
+#vr-home .media{position:relative;aspect-ratio:4/5;background:radial-gradient(110% 80% at 50% 45%,#1d1b18 0%,#0b0b0b 75%);overflow:hidden}
+#vr-home .card--feature .media{aspect-ratio:16/8}
+#vr-home .media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.92);transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+#vr-home .card--feature .media img{object-fit:contain;object-position:center}
+#vr-home .card:hover .media img{transform:scale(1.03)}
+#vr-home .meta{padding:22px 22px 24px;display:grid;gap:6px}
+#vr-home .name{font-family:var(--lat);font-size:clamp(22px,2vw,28px);letter-spacing:.24em;text-align:right}
+#vr-home[data-l="en"] .name{text-align:left}
+#vr-home .name-ar{font-size:16px;color:var(--iv)}
+#vr-home .fam{font-size:15px;color:var(--iv2)}
+#vr-home .fam .en{display:inline;font-size:14px}
+#vr-home .fam .en::before{content:" · "}
+#vr-home .price{margin-top:10px;font-size:15px;color:var(--iv)}
+#vr-home .price small{font-size:14px;color:var(--iv2)}
+#vr-home .sample{font-size:14px;color:var(--am)}
+#vr-home .card:not(.card--feature) .sample{display:none}
+#vr-home .go{margin-top:12px;font-size:14px;color:var(--iv);border-top:1px solid var(--ln);padding-top:14px}
+/* guarantee strip */
+#vr-home .strip{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--k2)}
+#vr-home .strip-in{max-width:1100px;margin:0 auto;padding:clamp(52px,6vw,80px) 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+#vr-home .s-t{font-size:20px}
+#vr-home .s-t .en{font-size:14px;margin-top:2px}
+#vr-home .s-p{margin-top:12px;font-size:15px;line-height:1.9;color:var(--iv2)}
+#vr-home .s-p a{border-bottom:1px solid rgba(201,164,106,.5)}
+#vr-home .closing{padding:clamp(80px,10vw,140px) 22px;text-align:center}
+#vr-home .closing .wordmark{font-size:clamp(30px,4vw,52px);margin-top:0}
+#vr-home .closing p{margin-top:16px;color:var(--iv2)}
+@media (prefers-reduced-motion:reduce){html:has(#vr-home){scroll-behavior:auto}#vr-home .media img,#vr-home .cta{transition:none}#vr-home .card:hover .media img{transform:none}}
+/* ---- v19c: Golden Guarantee + mobile top (committee fixes) ---- */
+#vr-home .s-t{font-weight:400}
+#vr-home .g{display:flex;flex-direction:column;align-items:center}
+#vr-home .g-list{list-style:none;margin-top:12px;font-size:15px;line-height:1.9;color:var(--iv2)}
+#vr-home .g-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:14px;color:var(--iv);border-bottom:1px solid rgba(201,164,106,.5)}
+#vr-home .g-link::after{content:"";display:inline-block;width:.8em;height:.8em;margin-inline-start:.4em;vertical-align:-.05em;background:var(--am);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.5%208h-11M6.5%204l-4%204%204%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.5%208h-11M6.5%204l-4%204%204%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#vr-home[data-l="en"] .g-link::after{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%208h11M9.5%204l4%204-4%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%208h11M9.5%204l4%204-4%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+/* language switch: real 44px tap targets */
+#vr-home .lang{top:10px;inset-inline-end:12px;gap:0;align-items:center}
+#vr-home .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0}
+#vr-home .lang a[aria-current]{text-decoration:underline;text-decoration-color:var(--am);text-underline-offset:6px}
+#vr-home .lang span{opacity:.35}
+@media (max-width:720px){
+ /* hero buttons */
+ #vr-home .cta{display:flex;align-items:center;justify-content:center;width:min(100%,300px);min-height:52px;margin:32px auto 0;padding:0 24px}
+ /* guarantee: start-aligned, hairline-divided list (centred paragraphs read cheap on a phone) */
+ #vr-home .strip-in{gap:0;padding:8px 22px 24px;text-align:start}
+ #vr-home .g{align-items:stretch;padding:28px 0;border-top:1px solid var(--ln)}
+ #vr-home .g:first-child{border-top:0}
+ #vr-home .g--lead{padding-top:36px}
+ #vr-home .g--lead .s-t{font-size:24px}
+ #vr-home .s-t .en{margin-top:4px}
+ #vr-home .g-list li{position:relative;padding-inline-start:18px;margin-top:6px}
+ #vr-home .g-list li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:8px;height:1px;background:var(--am)}
+ #vr-home .s-p{margin-top:10px}
+ #vr-home .g-link{align-self:flex-start;justify-content:space-between;margin-top:14px;border-bottom:0;border-top:1px solid var(--ln);width:100%;padding-top:2px}
+}
+/* English mode */
+#vr-home[data-l="en"] .s-t .en,#vr-home[data-l="en"] .head .en,#vr-home[data-l="en"] .tag .en{font-family:var(--ar);font-style:normal;letter-spacing:0;text-align:inherit}
+#vr-home[data-l="en"]{direction:ltr}
+#vr-home[data-l="en"] .head h2,#vr-home[data-l="en"] .tag,#vr-home[data-l="en"] .s-t,#vr-home[data-l="en"] .name-ar{font-family:var(--lat)}
+@media (max-width:720px){
+ #vr-home .hero{height:78vh;min-height:500px}
+ #vr-home .wordmark{letter-spacing:.18em;padding-inline-start:.18em}
+ #vr-home .grid{grid-template-columns:1fr}
+ #vr-home .card--feature .media{aspect-ratio:4/5}
+ #vr-home .card--feature .media img{object-fit:cover}
+ #vr-home .strip-in{grid-template-columns:1fr;gap:30px}
+}
+/* ===== /VERITE HOME v19c ===== */
+
+/* ===== VERITE HEADER DARK (site-wide, CSS only, applies before paint) =====
+   Identity exception approved by the CEO: dark header on every page, white-on-black wordmark
+   (the same treatment as the social profiles). Colours only: no size, padding, border or position changes => no layout shift.
+   Specificity: :root lifts these above V19a's "header,.sticky.top-0{background:...!important}" and
+   chrome.css's "html.vr-chrome header a{color:...!important}" without depending on JS classes.
+   Contrast on #0b0b0b: ivory #efe9df 16.4:1 · muted ivory #b9b3aa 9.4:1 · amber #c9a46a 8.6:1 (all AA/AAA). */
+:root{--vrh-k:#0b0b0b;--vrh-iv:#efe9df;--vrh-mu:#b9b3aa;--vrh-am:#c9a46a;--vrh-ln:rgba(239,233,223,.14)}
+
+/* 1. bars: sticky wrapper + Zid header share one ink; hairline divides them */
+html:root body>.sticky.top-0,
+html:root body header,html:root body .header,html:root body #header{
+ background:var(--vrh-k)!important;color:var(--vrh-iv)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:inset 0 -1px 0 var(--vrh-ln)!important} /* hairline as inset shadow: adds zero height */
+/* 2. announcement bar: same ink as the header (it was #111 against a light header) */
+html:root body [class*="announcement"],html:root body .vr-annc{
+ background:var(--vrh-k)!important;color:var(--vrh-mu)!important;box-shadow:inset 0 -1px 0 var(--vrh-ln)!important}
+html:root body [class*="announcement"] *,html:root body .vr-annc *{color:inherit!important;background:transparent!important}
+
+/* 3. text, nav, wordmark */
+html:root body header a,html:root body header button,html:root body header span,
+html:root body .header a,html:root body #header a,html:root body .vr-nav a{color:var(--vrh-iv)!important}
+html:root body .vr-wordmark{color:var(--vrh-iv)!important}
+html:root body .vr-nav a:hover,html:root body header nav a:hover{color:#fff!important}
+
+/* 4. icons (search, account, cart, menu): SVG fill/stroke and icon fonts follow currentColor */
+html:root body header svg{color:var(--vrh-iv)!important}
+html:root body header svg[fill]:not([fill="none"]),html:root body header svg [fill]:not([fill="none"]){fill:currentColor!important}
+html:root body header svg[stroke]:not([stroke="none"]),html:root body header svg [stroke]:not([stroke="none"]){stroke:currentColor!important}
+html:root body header [class*="icon"],html:root body header i{color:var(--vrh-iv)!important}
+/* cart count badge: Zid's magenta is outside the palette -> amber with ink digits (8.4:1) */
+html:root body header [class*="badge"]{background:var(--vrh-am)!important;color:var(--vrh-k)!important}
+
+/* 5. logo image fallback (before chrome.js swaps it for the text wordmark): black wordmark -> white */
+html:root body header a[href="/"] img,html:root body header a[href="/en"] img,html:root body header [class*="logo"] img{filter:invert(1) brightness(1.05)}
+
+/* 6. keyboard focus stays visible on black */
+html:root body header a:focus-visible,html:root body header button:focus-visible{outline:1px solid var(--vrh-am)!important;outline-offset:3px}
+/* 7. v19c mobile top: 44px icon targets, calm nav row, balanced announcement */
+@media (max-width:720px){
+ html:root body header button:has(svg),html:root body header a:has(svg),html:root body header a:has(i),html:root body header button:has(i){
+  min-width:44px;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center}
+ html:root body .vr-nav{justify-content:space-around!important;gap:0!important;padding:0 8px!important;box-shadow:inset 0 1px 0 var(--vrh-ln)}
+ html:root body .vr-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px!important;font-size:14px!important;white-space:nowrap}
+ html:root body header a[href="/"],html:root body header a[href="/en"]{min-height:44px;display:inline-flex!important;align-items:center}
+ html:root body [class*="announcement"],html:root body .vr-annc{font-size:12px!important;line-height:1.7!important;text-wrap:balance;padding:7px 16px!important}
+}
+/* ===== /VERITE HEADER DARK ===== */
+
+/* v19b-fix: real Zid cart-count element */
+html:root body header .bg-destructive{background:var(--vrh-am)!important;color:var(--vrh-k)!important}
+
+/* v19b-fix: hide bottle label behind CTA */
+#vr-home .hero::after{background:radial-gradient(42% 30% at 50% 80%,rgba(11,11,11,.94),rgba(11,11,11,.55) 60%,rgba(11,11,11,0) 100%),radial-gradient(60% 46% at 50% 62%,rgba(11,11,11,.72),rgba(11,11,11,0) 100%),linear-gradient(180deg,rgba(11,11,11,.25),rgba(11,11,11,.55) 55%,#0b0b0b 100%)}
+
+/* v19b-fix: header dialogs (mobile drawer, search overlay) follow the dark header */
+html:root body header dialog .bg-background,html:root body header dialog [class*="bg-background"]{background:var(--vrh-k)!important;color:var(--vrh-iv)!important}
+html:root body header dialog [class*="border-"]{border-color:var(--vrh-ln)!important}
+html:root body header dialog input,html:root body header dialog textarea{color:var(--vrh-iv)!important;background:transparent!important;caret-color:var(--vrh-am)}
+html:root body header dialog input::placeholder{color:var(--vrh-mu)!important}
+/* ===== VERITE FOOTER LOGOS v19c (site-wide, CSS only) =====
+   Root cause of "faded": chrome.css sets .vr-pay{filter:grayscale(1) brightness(1.6);opacity:.55;max-height:22px}
+   -> official marks were recoloured, washed out and squeezed to different widths. That also breaks Visa/Mastercard/mada
+   brand rules (no recolouring, no transparency). Fix: official colours, 100% opacity, each mark on a uniform white tile. */
+html:root body .vr-footer .vr-pay-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html:root body .vr-footer .vr-pay{
+ filter:none!important;opacity:1!important;max-height:none!important;
+ width:64px;height:40px;box-sizing:border-box;padding:8px 10px;object-fit:contain;
+ background:#f7f3ec;border-radius:4px;display:block} /* palette paper tile: near-white, official colours untouched */
+/* carriers are not payment marks: keep the row payment-only (carriers live on /shipping-and-payment) */
+html:root body .vr-footer .vr-pay:is([src*="smsa" i],[src*="aramex" i],[src*="dhl" i],[alt*="smsa" i],[alt*="aramex" i],[alt*="dhl" i],[alt*="سمسا"],[alt*="أرامكس"]){display:none!important}
+/* social: full strength, 44px tap targets */
+html:root body .vr-footer .vr-social{gap:4px}
+html:root body .vr-footer .vr-social a{width:44px!important;height:44px!important;opacity:1!important;display:inline-flex!important;align-items:center;justify-content:center}
+html:root body .vr-footer .vr-social svg{width:20px;height:20px;stroke-width:1.5}
+/* legal line: payment row gets its own line, centred on mobile */
+html:root body .vr-footer .vr-f-legal{align-items:center}
+@media (max-width:760px){html:root body .vr-footer .vr-pay-row{justify-content:center;gap:6px;width:100%}
+ html:root body .vr-footer .vr-pay{width:52px;height:34px;padding:7px 8px}}
+/* ===== /VERITE FOOTER LOGOS ===== */
+
+/* ===== VERITE v21 mobile nav row (<=768px): links live in the drawer instead ===== */
+@media (max-width:768px){html:root body .vr-nav{display:none!important}}
+@media (max-width:767px){html body>.sticky.top-0>header{height:65px!important}}
+@media (min-width:768px) and (max-width:768px){html body>.sticky.top-0>header{height:auto!important}}
+/* ===== /VERITE v21 mobile nav row ===== */
+/* ===== VERITE PHASE 1 "Warm Ivory House" (CSS only, append at the END of the CSS field) =====
+   Reverses the dark theme of v19c without touching JS, links, prices, i18n, WhatsApp, logos, legal.
+   Palette = original VÉRITÉ light identity: ivory #f7f3ec / sand #efe8dc / ink #1c1814 / gold #a8854a.
+   Contrast on #f7f3ec: ink 16.0:1 · muted #6b6259 5.6:1 · gold #a8854a 3.2:1 (decorative/large only).
+   No size/position change to header => CLS 0. Hero keeps a fixed box (aspect-ratio) => CLS 0.
+   STRIP_URL: upload assets/hero-strip-1500.webp (112 KB) + hero-strip-900.webp to the repo/Zid media and paste the URLs. */
+
+/* 1. page + home tokens: same variable names, light values (every rule in v19c follows them) */
+html:has(#vr-home) body[data-template="home"]{background:#f7f3ec!important}
+#vr-home{--k:#f7f3ec;--k2:#efe8dc;--k3:#e8dfd0;--iv:#1c1814;--iv2:#6b6259;--am:#a8854a;--ln:rgba(28,24,20,.12)}
+
+/* 2. hero: split, light, full colour (no grayscale, no brightness .42, no black scrim) */
+#vr-home .hero{height:auto;min-height:0;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+ gap:clamp(24px,5vw,80px);padding:clamp(28px,5vw,72px) clamp(16px,4vw,56px);text-align:start;isolation:auto;background:var(--k)}
+#vr-home .hero::after{display:none}
+#vr-home .hero-media{position:relative;inset:auto;z-index:0;aspect-ratio:1/1;filter:none;border-radius:2px;
+ background:#efe8dc url("https://retail.calaverite.sa/media/verite/hero-strip-1500.webp") center/cover no-repeat!important}
+#vr-home .hero-copy{padding:0;max-width:none;grid-column:1;grid-row:1}
+#vr-home .hero-media{grid-column:2;grid-row:1}
+#vr-home .hero{position:relative}
+#vr-home .wordmark{font-size:clamp(44px,6.4vw,100px);text-align:start}
+#vr-home .cta{background:var(--iv);color:var(--k);border-color:var(--iv)}
+#vr-home .cta:hover{background:transparent;color:var(--iv)}
+
+/* 3. cards: product photos in their own colour, no dimming, no dark radial */
+#vr-home .card{background:#fbf8f3}
+#vr-home .media{background:var(--k2)}
+#vr-home .media img{filter:none}
+#vr-home .card--feature .media{background:var(--k2)}
+
+/* 4. header back to light (reverts the dark-header exception; keeps sizes => no CLS) */
+:root{--vrh-k:#f7f3ec;--vrh-iv:#1c1814;--vrh-mu:#6b6259;--vrh-am:#a8854a;--vrh-ln:rgba(28,24,20,.12)}
+html:root body header a[href="/"] img,html:root body header a[href="/en"] img,html:root body header [class*="logo"] img{filter:none}
+html:root body .vr-nav a:hover,html:root body header nav a:hover{color:#000!important}
+html:root body [class*="announcement"],html:root body .vr-annc{background:#efe8dc!important}
+
+@media (max-width:720px){
+ #vr-home .hero{grid-template-columns:1fr;padding:0 0 8px;gap:20px;text-align:center}
+ #vr-home .hero-copy{grid-row:2}
+ #vr-home .lang{position:static;grid-row:3;justify-content:center}
+ #vr-home .hero-media{grid-column:1;grid-row:1;aspect-ratio:1/1;background-image:url("https://retail.calaverite.sa/media/verite/hero-strip-900.webp")!important}
+ #vr-home .hero-copy{padding:0 18px}
+ #vr-home .wordmark{text-align:center;font-size:clamp(40px,12vw,56px)}
+ #vr-home .cta{margin:24px auto 0}
+}
+/* drawer (v21) and every header-scoped element read the --vrh-* tokens above, so they turn light with no extra rule. */
+/* ===== /VERITE PHASE 1 ===== */
+
+/* VERITE r6: product info block uses id="header" - keep it off the dark site-header style */
+html:root body .product-details-column #header{background:transparent!important;color:inherit!important;box-shadow:none!important}
+html:root body .product-details-column #header a{color:inherit!important}
+
+/* ==== VERITE B · phase 2 (home) BEGIN 2026-12-07 — append to the CSS field AFTER phase1-warm.css. Remove block to roll back. ==== */
+/* Trust line under «اكتشف المجموعة». Fixed line box (min-height) so nothing moves when logos decode => CLS 0. */
+#vr-home .vr-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;min-height:32px;font-size:14px;line-height:1.6;color:var(--iv2)}
+#vr-home .vr-trust>span,#vr-home .vr-trust>a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#vr-home .vr-trust .d{width:6px;height:6px;transform:rotate(45deg);background:var(--am);flex:none}
+#vr-home .vr-trust .pay{display:inline-flex;gap:6px;align-items:center}
+#vr-home .vr-trust .pay img,#vr-home .vr-trust .pay b{display:block;width:40px;height:26px;box-sizing:border-box;padding:4px 5px;object-fit:contain;background:#fff;border:1px solid rgba(28,24,20,.1);border-radius:3px}
+#vr-home .vr-trust .pay b{width:auto;padding:0 7px;font:600 11px/24px Arial,sans-serif;color:#222}
+#vr-home .vr-trust a{border-bottom:1px solid rgba(168,133,74,.5);color:var(--iv);min-height:32px}
+#vr-home .vr-trust .wa-dot{width:8px;height:8px;border-radius:50%;background:#25d366;flex:none}
+
+/* NOIR cinematic section: the only dark moment of the page. Image box has fixed aspect-ratio => CLS 0. */
+#vr-home .vr-noir{display:grid;grid-template-columns:1fr 1fr;background:#161311;color:#efe9df;margin:clamp(56px,8vw,110px) 0 0;direction:rtl}
+#vr-home[data-l="en"] .vr-noir{direction:ltr}
+#vr-home .vr-noir-media{position:relative;aspect-ratio:5/4;overflow:hidden;background:#1d1a17}
+#vr-home .vr-noir-media img,#vr-home .vr-noir-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+#vr-home .vr-noir-media video{opacity:0;transition:opacity .8s}
+#vr-home .vr-noir-media video.on{opacity:1}
+#vr-home .vr-noir-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(44px,6vw,80px) 24px}
+#vr-home .vr-noir .eyebrow{color:#c9a46a}
+#vr-home .vr-noir h2{font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.5;margin-top:14px;color:#efe9df}
+#vr-home .vr-noir .en{color:rgba(239,233,223,.72);font-size:16px;margin-top:6px}
+#vr-home .vr-noir .vr-noir-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:30px;padding:0 38px;background:#efe9df;color:#161311;border:1px solid #efe9df;font-size:16px;transition:background .35s,color .35s}
+#vr-home .vr-noir .vr-noir-cta:hover{background:transparent;color:#efe9df}
+#vr-home .vr-noir a:focus-visible{outline:1px solid #c9a46a;outline-offset:4px}
+#vr-home .vr-noir + .strip{margin-top:0}
+@media (max-width:720px){
+ #vr-home .vr-trust{justify-content:center;gap:10px 14px}
+ #vr-home .vr-noir{grid-template-columns:1fr}
+ #vr-home .vr-noir-media{aspect-ratio:4/3.4}
+ #vr-home .vr-noir .vr-noir-cta{width:min(100%,300px)}
+}
+@media (prefers-reduced-motion:reduce){#vr-home .vr-noir-media video{display:none}}
+/* ==== VERITE B · phase 2 (home) END ==== */
+/* ==== VERITE B · phase 3 (product pages) BEGIN 2026-12-07 — append to the CSS field (after product.css / v19a). Remove block to roll back. ====
+   All product pages incl. the NOIR campaign landing: ivory ground, ink text; dark stays INSIDE the product photo only.
+   Applies before paint from <head> signals (og:type=product / product URL in canonical) and again from html.vr-pdp (product.js) / html.vr-pdp-b (pdp-b.js).
+   Compatible with any quick fix that sets the title/price to ink: same direction, these rules only lift dark boxes and force ink.
+   Contrast on #f7f3ec: ink #1c1814 16.0:1 · muted #6b6259 5.6:1. */
+:root:is(.vr-pdp,.vr-pdp-b),
+:root:has(meta[property="og:type"][content="product" i]),
+:root:has(link[rel="canonical"][href*="/products/"]){
+ --vrp-bg:#f7f3ec;--vrp-bg2:#efe8dc;--vrp-ink:#1c1814;--vrp-mu:#6b6259;--vrp-gold:#a8854a;--vrp-ln:rgba(28,24,20,.12)}
+
+/* 1. page ground */
+:root:is(.vr-pdp,.vr-pdp-b) body,
+:root:has(meta[property="og:type"][content="product" i]) body,
+:root:has(link[rel="canonical"][href*="/products/"]) body{background:var(--vrp-bg)!important;color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main,
+:root:has(meta[property="og:type"][content="product" i]) body main{background:transparent!important;color:var(--vrp-ink)!important}
+
+/* 2. name + price always readable (the "near-black on black box" bug) */
+:root:is(.vr-pdp,.vr-pdp-b) body main h1,:root:is(.vr-pdp,.vr-pdp-b) body .vr-title,
+:root:has(meta[property="og:type"][content="product" i]) body main h1{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-price,:root:is(.vr-pdp,.vr-pdp-b) body .vr-price *,
+:root:is(.vr-pdp,.vr-pdp-b) body main [class*="price" i],:root:is(.vr-pdp,.vr-pdp-b) body main [class*="price" i] *,
+:root:has(meta[property="og:type"][content="product" i]) body main [class*="price" i]{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main del,:root:is(.vr-pdp,.vr-pdp-b) body main s{color:var(--vrp-mu)!important;-webkit-text-fill-color:var(--vrp-mu)!important}
+/* dark containers found by pdp-b.js (computed background) are lifted to ivory */
+:root body .vr-lift{background:var(--vrp-bg)!important;background-image:none!important;color:var(--vrp-ink)!important;box-shadow:none!important}
+:root body .vr-lift-ink{color:var(--vrp-ink)!important;-webkit-text-fill-color:var(--vrp-ink)!important;opacity:1!important}
+
+/* 3. gallery: sand frame, the photo keeps its own colour (dark only inside the image) */
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-gallery{background:var(--vrp-bg2)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-gallery img{background:var(--vrp-bg2)!important;filter:none!important}
+
+/* 4. secondary text, rules, add to cart */
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-desc{color:#2b2621!important}
+:root:is(.vr-pdp,.vr-pdp-b) body main hr{border-color:var(--vrp-ln)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-atc{background:var(--vrp-ink)!important;color:var(--vrp-bg)!important;border-color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body .vr-atc:hover{background:transparent!important;color:var(--vrp-ink)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body #vr-guarantee{background:#fbf8f3!important;color:var(--vrp-ink)!important;border:1px solid rgba(168,133,74,.45)!important}
+:root:is(.vr-pdp,.vr-pdp-b) body #vr-guarantee *{color:inherit}
+
+/* add-to-cart found by text (when product.js has not tagged it) */
+:root body main .vr-atc-b{background:var(--vrp-ink,#1c1814)!important;color:var(--vrp-bg,#f7f3ec)!important;border:1px solid var(--vrp-ink,#1c1814)!important;border-radius:2px!important;min-height:52px;padding:0 34px!important;font-family:Amiri,serif!important;font-size:17px!important;box-shadow:none!important}
+:root body main .vr-atc-b:hover{background:transparent!important;color:var(--vrp-ink,#1c1814)!important}
+/* 5. quantity / inputs keep a light field */
+:root:is(.vr-pdp,.vr-pdp-b) body main input,:root:is(.vr-pdp,.vr-pdp-b) body main select{background:#fff!important;color:var(--vrp-ink)!important;border-color:var(--vrp-ln)!important}
+
+/* 6. trust row under add to cart (inserted by pdp-b.js; fixed height => CLS 0) */
+#vr-pdp-trust{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:30px;margin:14px 0 4px;font-family:Amiri,serif;font-size:14px;color:var(--vrp-mu,#6b6259)}
+#vr-pdp-trust span,#vr-pdp-trust a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:30px}
+#vr-pdp-trust .d{width:6px;height:6px;transform:rotate(45deg);background:var(--vrp-gold,#a8854a)}
+#vr-pdp-trust a{color:var(--vrp-ink,#1c1814);border-bottom:1px solid rgba(168,133,74,.5)}
+#vr-pdp-trust .wa-dot{width:8px;height:8px;border-radius:50%;background:#25d366}
+/* ==== VERITE B · phase 3 (product pages) END ==== */
+/* VERITE B: breadcrumb stays on one line (it wrapped while the product name was being shortened => CLS 0.28 on mobile PDP) */
+html:root body section.px-4.py-6>.theme-container>nav>ol{flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
+html:root body section.px-4.py-6>.theme-container>nav>ol>li:last-child{min-width:0;overflow:hidden}
+html:root body section.px-4.py-6>.theme-container>nav>ol>li:last-child>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ==== VERITE B · phase 4 (site-wide ivory) BEGIN 2026-12-07 — remove block to roll back ==== */
+/* every page on the warm ivory ground (collection, policies, search, cart were pure white) */
+html:root body{background-color:#f7f3ec!important}
+/* 404 was the last full-page dark screen: ivory + ink, the wordmark and link stay as they are */
+html:root body .vr-404{background:#f7f3ec!important;color:#1c1814!important}
+html:root body .vr-404 :is(h1,h2,h3,p,span,div){color:#1c1814!important}
+html:root body .vr-404 a{color:#1c1814!important;border-color:rgba(28,24,20,.35)!important}
+/* ==== VERITE B · phase 4 END ==== */
+
+/* ===== VERITE MOTION B v1 (direction B "warm ivory" + one dark NOIR band) =====
+   Paste at the END of the CSS field (after phase1-warm.css and home-b.css). Remove the block to roll back.
+   Transforms/opacity only => zero layout shift. Hidden states apply ONLY when JS added html.vrm (no JS => all visible).
+   prefers-reduced-motion: no film, no reveals, no sheen, no page fade. */
+:root{--vrm-ease:cubic-bezier(.22,.61,.24,1);--vrm-slow:cubic-bezier(.16,.84,.24,1)}
+
+/* ---------- 1. NOIR band: the film lives here only ---------- */
+#vr-home .vr-noir-media{background:#000}
+#vr-home .vr-noir-media video{transition:opacity 1.6s var(--vrm-ease)!important;object-position:50% 50%!important}
+/* the film is black-based; a soft gradient on the edge that meets the copy melts it into the band (#161311): no seam */
+#vr-home .vr-noir-media::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(to left,rgba(22,19,17,0) 78%,#161311 100%)}
+#vr-home[data-l="en"] .vr-noir-media::after{background:linear-gradient(to right,rgba(22,19,17,0) 78%,#161311 100%)}
+@media (max-width:720px){
+ #vr-home .vr-noir-media::after,#vr-home[data-l="en"] .vr-noir-media::after{background:linear-gradient(180deg,rgba(22,19,17,0) 74%,#161311 100%)}
+}
+
+/* ---------- 2. HERO ENTRANCE (once, calm; no blur on ivory) ---------- */
+@keyframes vrm-rise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+html.vrm #vr-home .hero-copy>*{animation:vrm-rise 1.4s var(--vrm-slow) both}
+html.vrm #vr-home .hero-copy>:nth-child(2){animation-delay:.1s}
+html.vrm #vr-home .hero-copy>:nth-child(3){animation-delay:.24s}
+html.vrm #vr-home .hero-copy>:nth-child(4){animation-delay:.38s}
+html.vrm #vr-home .hero-copy>:nth-child(n+5){animation-delay:.5s}
+
+/* ---------- 3. SCROLL REVEALS: slow fade-and-rise ---------- */
+html.vrm #vr-home [data-vrm]{opacity:0;transform:translate3d(0,22px,0);
+ transition:opacity 1.1s var(--vrm-ease) var(--vrm-d,0s),transform 1.4s var(--vrm-slow) var(--vrm-d,0s)}
+html.vrm #vr-home [data-vrm].is-in{opacity:1;transform:none}
+html.vrm #vr-home .vr-noir-media[data-vrm]{transform:none;transition:opacity 1.6s var(--vrm-ease)}
+
+/* ---------- 4. GOLD HAIRLINE DRAW ---------- */
+html.vrm #vr-home .rule[data-vrm]{opacity:1;transform:scaleX(0);transform-origin:50% 50%;transition:transform 1.8s var(--vrm-slow) .3s}
+html.vrm #vr-home .rule[data-vrm].is-in{transform:scaleX(1)}
+
+/* ---------- 5. PRODUCT CARDS: warm sheen (reads on light, never darkens) + slow push-in ---------- */
+#vr-home .card{transition:border-color 1s var(--vrm-ease),box-shadow 1s var(--vrm-ease)}
+#vr-home .media{position:relative;overflow:hidden}
+#vr-home .media img{transition:transform 2.4s var(--vrm-slow)!important}
+#vr-home .media::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;
+ background:linear-gradient(105deg,transparent 34%,rgba(255,244,222,.45) 44%,rgba(255,250,240,.85) 50%,rgba(255,244,222,.45) 56%,transparent 66%);
+ --vrm-a:-85%;--vrm-b:85%;transform:translate3d(var(--vrm-a),0,0)}
+#vr-home[data-l="ar"] .media::after{--vrm-a:85%;--vrm-b:-85%;
+ background:linear-gradient(75deg,transparent 34%,rgba(255,244,222,.45) 44%,rgba(255,250,240,.85) 50%,rgba(255,244,222,.45) 56%,transparent 66%)}
+@keyframes vrm-sweep{0%{opacity:0;transform:translate3d(var(--vrm-a),0,0)}18%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(var(--vrm-b),0,0)}}
+@media (hover:hover) and (pointer:fine){
+ #vr-home .card:hover{border-color:rgba(168,133,74,.45);box-shadow:0 18px 40px -28px rgba(28,24,20,.35)}
+ #vr-home .card:hover .media img{transform:scale(1.035)}
+ #vr-home .card:hover .media::after{animation:vrm-sweep 1.8s cubic-bezier(.45,.05,.35,1) both}
+}
+/* touch: the sheen passes once when the card arrives on screen */
+@media (hover:none){html.vrm #vr-home .card.is-in .media::after{animation:vrm-sweep 2s cubic-bezier(.45,.05,.35,1) .5s both}}
+
+/* ---------- 6. PAGE-TO-PAGE: soft cross-fade (supporting browsers only; optional, delete to disable) ---------- */
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+}
+
+/* ---------- 7. REDUCED MOTION: everything still, everything visible ---------- */
+@media (prefers-reduced-motion:reduce){
+ #vr-home .vr-noir-media video{display:none!important}
+ html.vrm #vr-home .hero-copy>*{animation:none!important}
+ html.vrm #vr-home [data-vrm]{opacity:1!important;transform:none!important;transition:none!important}
+ #vr-home .media::after{display:none!important}
+ #vr-home .media img{transition:none!important}
+}
+/* ===== /VERITE MOTION B v1 ===== */
+
+/* ==== VERITE FIX v22 · mobile hero (2026-12-07, approved «موافق»): ≤768px only — hero image strip 1:1 to 3:2 so «خمسة عطور. واحدٌ منها يشبهك.» + «اختر عطرك» sit in the first screen at 390×844. Desktop untouched. Remove this block to roll back. ==== */
+@media (max-width: 768px) {
+  #vr-home .hero .hero-media { aspect-ratio: 3 / 2 !important; height: auto !important; background-position: center 45% !important; }
+}
+/* ==== VERITE FIX v22 · mobile hero END ==== */
