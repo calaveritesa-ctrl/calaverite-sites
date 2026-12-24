@@ -155,7 +155,7 @@
   stage.addEventListener("pointercancel", release);
   stage.addEventListener("lostpointercapture", release);
 
-  /* keyboard: → turns the front to the right, ← to the left (physical, as on screen) */
+  /* keyboard: ArrowRight turns the front to the right, ArrowLeft to the left (physical, as on screen) */
   stage.addEventListener("keydown", function (e) {
     var d = 0;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") d = 1;

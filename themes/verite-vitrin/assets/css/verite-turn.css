@@ -2,7 +2,7 @@
    Static by default (no JS, reduced motion): the front frame on stone, normal height.
    With JS and motion allowed: a ~190–200vh section with a sticky stage; js/verite-turn.js draws the
    frame for the scroll position to the canvas. The height is set before first paint (html.js is
-   added in the head), so nothing shifts. Still → canvas is an instant swap (a cross-fade lets
+   added in the head), so nothing shifts. Still -> canvas is an instant swap (a cross-fade lets
    the background through the black bottle); the turn itself is canvas drawing. */
 .vr-turn { position: relative; background: var(--vr-stone); border-top: 1px solid var(--vr-line); }
 .vr-turn__stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 56px var(--vr-gutter) 64px; }

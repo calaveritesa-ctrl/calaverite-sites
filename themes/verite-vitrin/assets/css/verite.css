@@ -410,7 +410,7 @@ body.vr .badge { border-radius: 0; }
 }
 
 /* 3. ONYX: the shaft of light breathes — an overlay only, the photograph is never altered.
-      A soft ivory column over the beam and a pool on the ledge, opacity 0 → .5 over a 10 s cycle. */
+      A soft ivory column over the beam and a pool on the ledge, opacity 0 to .5 over a 10 s cycle. */
 .vr-hero--onyx .vr-hero__fig::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background:
@@ -462,7 +462,7 @@ body.vr .badge { border-radius: 0; }
 @keyframes vr-vt-out { to { opacity: 0; } }
 @keyframes vr-vt-in { from { opacity: 0; } }
 
-/* 6. add to cart — the button settles into a calm ✓ «أُضيفت» for ~1.5 s (ink stays ink while it
+/* 6. add to cart — the button settles into a calm hairline check «أُضيفت» for ~1.5 s (ink stays ink while it
       is briefly disabled), and the «السلة (n)» number ticks softly when it changes. */
 .vr-btn.is-added, .vr-btn.is-added[disabled] { background: var(--vr-ink); color: var(--vr-paper) !important; cursor: default; }
 .vr-btn.is-added { gap: 10px; }

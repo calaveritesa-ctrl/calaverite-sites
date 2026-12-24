@@ -8,7 +8,7 @@
  * 6. PDP: gallery dots/counter + mobile sticky buy bar
  * 7. Motion (Sultan 23 Dec 2026): kinetic headings (line-by-line mask reveal), soft reveal on scroll and
  *    hero depth (native scroll-driven CSS where supported, IntersectionObserver / rAF fallback otherwise),
- *    ONYX light pause off-screen, card → product View Transition naming, calm add-to-cart + «السلة (n)» tick.
+ *    ONYX light pause off-screen, card-to-product View Transition naming, calm add-to-cart + «السلة (n)» tick.
  *    Transform/opacity only; nothing runs under prefers-reduced-motion.
  */
 (function () {
@@ -356,7 +356,7 @@
     });
     window.addEventListener("pageshow", function (e) { if (e.persisted) clearNames(); });
 
-    /* 7e. Add to cart: a calm ✓ «أُضيفت» for the theme's 1.5 s success window */
+    /* 7e. Add to cart: a calm hairline check «أُضيفت» for the theme's 1.5 s success window */
     var live = document.createElement("p");
     live.className = "vr-sr"; live.setAttribute("role", "status");
     document.body.appendChild(live);
@@ -376,7 +376,7 @@
       var lang = document.documentElement.lang || "ar";
       live.textContent = lang.indexOf("en") === 0 ? "Added to cart" : "أُضيفت إلى السلة";
       var sb = document.querySelector(".vr-sticky .vr-btn"), sbText = sb && (sb._vrText || (sb._vrText = sb.textContent));
-      if (sb) { sb.textContent = "✓ " + t.textContent; sb.classList.add("is-added"); }
+      if (sb) { sb.replaceChildren(svg.cloneNode(true), document.createTextNode(t.textContent)); sb.classList.add("is-added"); }
       b._vrAdded = setTimeout(function () {
         b.classList.remove("is-added"); live.textContent = "";
         if (sb) { sb.classList.remove("is-added"); sb.textContent = sbText; }

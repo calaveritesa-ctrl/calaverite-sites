@@ -1,6 +1,6 @@
 /*!
  * VÉRITÉ — bottle turn on scroll (home). No dependencies.
- * One full turn (front → front) across the section's scroll; frames drawn to a canvas.
+ * One full turn (front to front) across the section's scroll; frames drawn to a canvas.
  * Frames preload progressively once the section is near (front, then every 12th, 6th, 3rd, then the rest),
  * so a coarse turn works early and any subset that exists is enough. Light 600 px set on phones and Save-Data; on a sharp phone screen the one frame the
  * bottle rests on is then redrawn from the 1200 px set (not under Save-Data), so the label stays crisp.
@@ -70,7 +70,7 @@
     im.src = full.replace("{n}", pad(i));
   }
 
-  /* scroll progress 0..1 across the section → one full turn (N frames, last step lands on the front again) */
+  /* scroll progress 0..1 across the section -> one full turn (N frames, last step lands on the front again) */
   function measure() {
     // the stage is pinned from the moment the section's top reaches the header until its end; map that run
     var r = sec.getBoundingClientRect();

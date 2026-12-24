@@ -16,7 +16,7 @@ const currentLang = document.documentElement.lang || "en";
 
 /**
  * Format phone number with spaces based on digit count
- * Common patterns: 8→4-4, 9→3-3-3, 10→3-3-4, 11→3-4-4
+ * Common patterns: 8->4-4, 9->3-3-3, 10->3-3-4, 11->3-4-4
  */
 function formatPhone(digits) {
   if (!digits) return "";
