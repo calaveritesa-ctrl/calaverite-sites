@@ -16,7 +16,7 @@ SECTORS=[
   mail='info@calaverite.sa'),
  dict(key='construction',host='construction.calaverite.sa',ac='#9C4A26',ac2='#7C3A1D',acs='#F8EEE8',sub='CONSTRUCTION',
   k=('Project management · Delivery · Safety','إدارة المشاريع · التنفيذ · السلامة'),
-  name=('Construction','الإنشاءات'),
+  name=('Contracting & Construction','المقاولات والإنشاءات'),
   desc=('Management of infrastructure and urban and residential development projects, delivery partnerships with classified contractors, supply chains, and quality and safety.','إدارة مشاريع البنية التحتية والتطوير العمراني والسكني، وشراكات التنفيذ مع مقاولين مصنفين، وسلاسل الإمداد، والجودة والسلامة.'),
   mail='contracting@calaverite.sa'),
  dict(key='events',host='events.calaverite.sa',ac='#4A3A8C',ac2='#382B6C',acs='#F0EEF8',sub='EVENTS',

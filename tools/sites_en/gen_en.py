@@ -16,7 +16,7 @@ PRE700 = '<link rel="preload" href="/fonts/plex-arabic-latin-700.woff2" as="font
 # English-only tuning shared by every page: tighter leading/tracking for Latin display type
 EN_CSS = 'body{line-height:1.7}h1,h2,.state p,.end h2,.big,.rows b{letter-spacing:-.015em}.ar{font-family:Plex,Tahoma,sans-serif}'
 
-HOLD_ORG = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Calaverite Holding Company", "alternateName": "شركة كالافيريت القابضة", "url": "https://calaverite.sa/en/", "logo": "https://calaverite.sa/img/icon.png", "legalName": "شركة كالافيريت القابضة", "email": "info@calaverite.sa", "vatID": "313093608700003", "identifier": {"@type": "PropertyValue", "propertyID": "Unified CR No.", "value": "7050541080"}, "address": {"@type": "PostalAddress", "streetAddress": "Othman Bin Affan Road, Al Narjis", "addressLocality": "Riyadh", "postalCode": "13324", "addressCountry": "SA"}, "subOrganization": [{"@type": "Organization", "name": "Management Consulting", "url": "https://consulting.calaverite.sa/en/"}, {"@type": "Organization", "name": "Retail & Commerce", "url": "https://retail.calaverite.sa/en/"}, {"@type": "Organization", "name": "Real Estate", "url": "https://calaverite.sa/en/sectors/real-estate"}, {"@type": "Organization", "name": "Construction", "url": "https://calaverite.sa/en/sectors/construction"}, {"@type": "Organization", "name": "Events & Experiences", "url": "https://calaverite.sa/en/sectors/events"}, {"@type": "Organization", "name": "Culture & Creative Industries", "url": "https://calaverite.sa/en/sectors/culture"}]}, ensure_ascii=False)
+HOLD_ORG = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Calaverite Holding Company", "alternateName": "شركة كالافيريت القابضة", "url": "https://calaverite.sa/en/", "logo": "https://calaverite.sa/img/icon.png", "legalName": "شركة كالافيريت القابضة", "email": "info@calaverite.sa", "vatID": "313093608700003", "identifier": {"@type": "PropertyValue", "propertyID": "Unified CR No.", "value": "7050541080"}, "address": {"@type": "PostalAddress", "streetAddress": "Othman Bin Affan Road, Al Narjis", "addressLocality": "Riyadh", "postalCode": "13324", "addressCountry": "SA"}, "subOrganization": [{"@type": "Organization", "name": "Management Consulting", "url": "https://consulting.calaverite.sa/en/"}, {"@type": "Organization", "name": "Retail & Commerce", "url": "https://retail.calaverite.sa/en/"}, {"@type": "Organization", "name": "Real Estate", "url": "https://calaverite.sa/en/sectors/real-estate"}, {"@type": "Organization", "name": "Contracting & Construction", "url": "https://calaverite.sa/en/sectors/construction"}, {"@type": "Organization", "name": "Events & Experiences", "url": "https://calaverite.sa/en/sectors/events"}, {"@type": "Organization", "name": "Culture & Creative Industries", "url": "https://calaverite.sa/en/sectors/culture"}]}, ensure_ascii=False)
 
 
 def rd(p):
@@ -122,13 +122,13 @@ pages['realestate'] = holding_sector_page(
 
 # ---------------- Construction ----------------
 pages['construction'] = holding_sector_page(
-    'construction', 'construction', 'CONSTRUCTION', 'Calaverite Construction',
-    'Calaverite Construction, a sector of Calaverite Holding. We receive requests for infrastructure, urban and residential development projects, and assign their delivery to classified contractors and licensed engineering offices, following it through. Who we work with: project owners and developers in the public and private sectors.',
+    'construction', 'construction', 'CONSTRUCTION', 'Calaverite Contracting &amp; Construction',
+    'Calaverite Contracting &amp; Construction, a sector of Calaverite Holding. We receive requests for infrastructure, urban and residential development projects, and assign their delivery to classified contractors and licensed engineering offices, following it through. Who we work with: project owners and developers in the public and private sectors.',
     '#1d1d1f',
-    f'''<section class="hero split" aria-label="Construction">
+    f'''<section class="hero split" aria-label="Contracting &amp; Construction">
   <div class="ph"><picture><img class="bg" src="/i/s-con-1800.webp" srcset="/i/s-con-900.webp 900w, /i/s-con-1800.webp 1800w" sizes="(max-width:860px) 100vw, 50vw" alt="" width="1800" height="2242" fetchpriority="high"></picture></div>
   <div class="txt gut">
-    <span class="kick">Construction</span>
+    <span class="kick">Contracting &amp; Construction</span>
     <h1 data-split><span class="l">Managing</span> <span class="l">construction projects.</span></h1>
     <p class="sub">Infrastructure, urban and residential development, on behalf of owners and developers.</p>
     <div class="cta"><a class="btn" href="{FORM}construction" rel="noopener"><span>Send a project request</span></a><a class="btn o" href="#scope"><span>Scope</span></a></div>
@@ -247,7 +247,7 @@ css = css.replace('.close .nw::before{display:inline-block;margin:0 0 0 10px}', 
 css = css.replace('</style>', EN_CSS + 'h1{font-size:clamp(38px,6.6vw,112px);line-height:1.06}.rot span{white-space:normal;text-wrap:balance;max-width:13ch;margin-inline:auto}.state p{max-width:20ch}</style>', 1)
 for a in ('translateX(-6px)', 'direction:rtl', 'margin:0 0 0 10px}@'):
     pass
-h = head('Calaverite Holding', 'Calaverite Holding is a Saudi group based in Riyadh, running sectors in consulting, retail, real estate, events, culture and construction.',
+h = head('Calaverite Holding', 'Calaverite Holding is a Saudi group based in Riyadh, running sectors in consulting, retail, real estate, events, culture, and contracting &amp; construction.',
          'https://calaverite.sa/en/', 'https://calaverite.sa/', 'https://calaverite.sa/img/og.png', 'Calaverite Holding Company', '#1d1d1f',
          '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png">', HOLD_ORG,
          '<link rel="preload" as="image" href="/h/hero-2400.webp" imagesrcset="/h/hero-1400.webp 1400w, /h/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width:701px)">\n<link rel="preload" as="image" href="/h/hero-m-900.webp" media="(max-width:700px)">\n')
@@ -294,7 +294,7 @@ body = '''</head>
       <a class="card rv" style="--acc:#1B3A5C" href="https://consulting.calaverite.sa/en/"><img src="/h/consulting-900.webp" srcset="/h/consulting-600.webp 600w, /h/consulting-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Management Consulting<i aria-hidden="true">''' + FWD + '''</i></span></a>
       <div class="card rv" style="--d:1;--acc:#8A6A3D"><img src="/h/retail-900.webp" srcset="/h/retail-600.webp 600w, /h/retail-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><a class="nm stretch" href="https://retail.calaverite.sa/en/">Retail &amp; Commerce<i aria-hidden="true">''' + FWD + '''</i></a></div>
       <a class="card rv" style="--d:2;--acc:#2F5D50" href="/en/sectors/real-estate"><img src="/h/realestate-900.webp" srcset="/h/realestate-600.webp 600w, /h/realestate-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Real Estate<i aria-hidden="true">''' + FWD + '''</i></span></a>
-      <a class="card rv" style="--acc:#9C4A26" href="/en/sectors/construction"><img src="/h/construction-900.webp" srcset="/h/construction-600.webp 600w, /h/construction-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Construction<i aria-hidden="true">''' + FWD + '''</i></span></a>
+      <a class="card rv" style="--acc:#9C4A26" href="/en/sectors/construction"><img src="/h/construction-900.webp" srcset="/h/construction-600.webp 600w, /h/construction-900.webp 900w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 410px" alt="" width="900" height="1125" loading="lazy" decoding="async"><span class="nm">Contracting &amp; Construction<i aria-hidden="true">''' + FWD + '''</i></span></a>
       <a class="card type light rv" style="--d:1;--acc:#4A3A8C" href="/en/sectors/events"><b aria-hidden="true">Presence</b><span class="nm">Events &amp; Experiences<i aria-hidden="true">''' + FWD + '''</i></span></a>
       <a class="card type dark rv" style="--d:2;--acc:#7A2335" href="/en/sectors/culture"><b aria-hidden="true">Art</b><span class="nm">Culture &amp; Creative Industries<i aria-hidden="true">''' + FWD + '''</i></span></a>
     </div>
@@ -323,7 +323,7 @@ body = '''</head>
       <img class="emx" src="/i/em/e-color.svg" alt="The Calaverite emblem: the holding company at the centre of its six sectors" width="180" height="180" loading="lazy">
       <a class="p ne" style="--c:#1B3A5C" href="https://consulting.calaverite.sa/en/">Management Consulting</a>
       <a class="p e" style="--c:#2F5D50" href="/en/sectors/real-estate">Real Estate</a>
-      <a class="p se" style="--c:#9C4A26" href="/en/sectors/construction">Construction</a>
+      <a class="p se" style="--c:#9C4A26" href="/en/sectors/construction">Contracting &amp; Construction</a>
       <a class="p sw" style="--c:#4A3A8C" href="/en/sectors/events">Events &amp; Experiences</a>
       <a class="p w" style="--c:#7A2335" href="/en/sectors/culture">Culture &amp; Creative Industries</a>
       <a class="p nw" style="--c:#8A6A3D" href="https://retail.calaverite.sa/en/">Retail &amp; Commerce</a>

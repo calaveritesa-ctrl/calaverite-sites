@@ -14,7 +14,7 @@ def page(site,fname,title,desc,active,body,navl,extra_head=''): ds.page2(site,fn
 def img(n): return '/img/'+n
 def ext(s): return ds.surl(s)
 CONS=lambda: 'https://consulting.calaverite.sa/'+('' if core.L=='ar' else 'en/')
-EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','construction':'Construction','events':'Events','culture':'Culture'}
+EN={'consulting':'Consulting','retail':'Retail','realestate':'Real Estate','construction':'Contracting & Construction','events':'Events','culture':'Culture'}
 def ROWS(): return {
  'consulting':(t("Advisory Session, Diagnostic & Assessment and Advisory Membership.","الجلسة الاستشارية، والتشخيص والتقييم، والعضوية الاستشارية."),t("Visit website","زيارة الموقع")),
  'retail':(t('Building brands and running digital commerce. Its brands include <span class="en">VÉRITÉ</span>.','بناء العلامات وتشغيل التجارة الرقمية. ومن علاماتها <span class="en">VÉRITÉ</span>.'),t("Visit website","زيارة الموقع")),
@@ -54,11 +54,11 @@ def index():
 <p style="margin-top:var(--s5)"><a class="tlink" style="color:#000" href="{core.clean('governance.html')}">{t("Read the governance framework","اقرأ إطار الحوكمة")}</a></p></div></section>
 {cons_band()}
 {contact_band()}'''
-    page(SITE,'index.html',t('Calaverite Holding','كالافيريت القابضة'),t('Calaverite Holding is a Riyadh-based Saudi group with sectors in consulting, retail, real estate, events, culture and construction.','كالافيريت القابضة مجموعة سعودية في الرياض تدير قطاعات الاستشارات والتجزئة والعقار والفعاليات والثقافة والإنشاءات.'),None,body,nav())
+    page(SITE,'index.html',t('Calaverite Holding','كالافيريت القابضة'),t('Calaverite Holding is a Riyadh-based Saudi group with sectors in consulting, retail, real estate, events, culture, and contracting & construction.','كالافيريت القابضة مجموعة سعودية في الرياض تدير قطاعات الاستشارات والتجزئة والعقار والفعاليات والثقافة والمقاولات والإنشاءات.'),None,body,nav())
 def about():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('About','من نحن'))],t("About","من نحن"),t("A Saudi group of specialised sectors.","مجموعة سعودية من القطاعات المتخصصة."),t("Riyadh, Kingdom of Saudi Arabia","الرياض، المملكة العربية السعودية"))}
 <section class="blk" style="padding-top:0"><div class="wrap split57"><figure class="art" style="aspect-ratio:4/5">{ds.logo_pattern_svg(t("Pattern derived from the Calaverite logo","نقش مشتق من شعار كالافيريت"))}</figure>
-<div><p class="sub" style="margin-top:0">{t("Calaverite Holding is a Saudi group headquartered in Riyadh. It builds specialised sectors, each run independently to high professional standards: management consulting, retail and brands, real estate, events and experiences, culture and creative industries, and construction.","كالافيريت القابضة مجموعة سعودية مقرها الرياض، تبني قطاعات متخصصة تعمل كل منها باستقلالية وبمعايير مهنية عالية: الاستشارات الإدارية، والتجزئة والعلامات، والعقار، والفعاليات والتجارب، والثقافة والصناعات الإبداعية، والإنشاءات.")}</p>
+<div><p class="sub" style="margin-top:0">{t("Calaverite Holding is a Saudi group headquartered in Riyadh. It builds specialised sectors, each run independently to high professional standards: management consulting, retail and brands, real estate, events and experiences, culture and creative industries, and contracting & construction.","كالافيريت القابضة مجموعة سعودية مقرها الرياض، تبني قطاعات متخصصة تعمل كل منها باستقلالية وبمعايير مهنية عالية: الاستشارات الإدارية، والتجزئة والعلامات، والعقار، والفعاليات والتجارب، والثقافة والصناعات الإبداعية، والمقاولات والإنشاءات.")}</p>
 <p class="sub">{t("Each sector works to its own plan and indicators, under one management and one governance framework.","يعمل كل قطاع بخطته ومؤشراته، تحت إدارة واحدة وإطار حوكمة واحد.")}</p></div></div></section>
 <section class="blk" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>{t("Our sectors","قطاعات المجموعة")}</h2></div>{sector_index()}</div></section>
 {contact_band()}'''
@@ -76,7 +76,7 @@ def governance():
 def sectors():
     body=f'''{phero([('index.html',t('Home','الرئيسية')),(None,t('Sectors','القطاعات'))],t("Sectors","القطاعات"),t("Our sectors","قطاعات المجموعة"),t("Six sectors, each with its own remit and request route, under one management and one governance framework.","ستة قطاعات، لكل قطاع نطاقه ومسار طلباته، تحت إدارة واحدة وإطار حوكمة واحد."))}
 <section class="blk" style="padding-top:0"><div class="wrap">{sector_index()}</div></section>{cons_band()}'''
-    page(SITE,'sectors.html',t('Sectors — Calaverite Holding','القطاعات — كالافيريت القابضة'),t('The six sectors of Calaverite Holding: management consulting, retail and commerce, real estate, construction, events and experiences, and culture and creative industries — each with its own remit and request route under one governance framework.','قطاعات كالافيريت القابضة الستة: الاستشارات الإدارية، والتجزئة والتجارة، والعقار، والإنشاءات، والفعاليات والتجارب، والثقافة والصناعات الإبداعية؛ لكل قطاع نطاقه ومسار طلباته تحت إطار حوكمة واحد.'),'sectors.html',body,nav())
+    page(SITE,'sectors.html',t('Sectors — Calaverite Holding','القطاعات — كالافيريت القابضة'),t('The six sectors of Calaverite Holding: management consulting, retail and commerce, real estate, contracting & construction, events and experiences, and culture and creative industries — each with its own remit and request route under one governance framework.','قطاعات كالافيريت القابضة الستة: الاستشارات الإدارية، والتجزئة والتجارة، والعقار، والمقاولات والإنشاءات، والفعاليات والتجارب، والثقافة والصناعات الإبداعية؛ لكل قطاع نطاقه ومسار طلباته تحت إطار حوكمة واحد.'),'sectors.html',body,nav())
 def leadership():
     # المرحلة 0: الأسماء العربية المعتمدة للشركات السابقة (content-20261205 بند 4)، «سابقة» للعضويات المنتهية، بلا سنة تأسيس لكالافيريت، وبلا سطر «3 مليارات».
     tl=[(t("Present","حاليًا"),t("Calaverite Holding","كالافيريت القابضة"),t("Founding Partner and Chief Executive Officer","الشريك المؤسس والرئيس التنفيذي")),
@@ -246,7 +246,7 @@ SP={
    need=[("Location of the land or property","موقع الأرض أو العقار"),("Area","المساحة"),("Type of partnership you propose","نوع الشراكة المقترحة"),("Your role (owner, developer, licensed broker)","صفتك (مالك، مطور، وسيط مرخّص)")],
    act=("Send a partnership request","أرسل طلب شراكة")),
  'construction':dict(motif='construction',
-   lead=("Calaverite Construction receives requests for infrastructure, urban and residential projects, refers their delivery to classified contractors and licensed engineering offices, and follows it up.","تستقبل كالافيريت للإنشاءات طلبات مشاريع البنية التحتية والتطوير العمراني والسكني، وتُحيل تنفيذها إلى مقاولين مصنفين ومكاتب هندسية مرخّصة وتتابعه."),
+   lead=("Calaverite Contracting & Construction receives requests for infrastructure, urban and residential projects, refers their delivery to classified contractors and licensed engineering offices, and follows it up.","تستقبل كالافيريت للمقاولات والإنشاءات طلبات مشاريع البنية التحتية والتطوير العمراني والسكني، وتُحيل تنفيذها إلى مقاولين مصنفين ومكاتب هندسية مرخّصة وتتابعه."),
    scope=[(("Project coordination for owners","تنسيق المشاريع لصالح الملاك"),("Scope, schedule and cost tracked for the owner, with regular reporting.","متابعة النطاق والجدول والتكلفة لصالح المالك، مع تقارير دورية.")),
           (("Delivery through classified contractors","التنفيذ عبر مقاولين مصنفين"),("Contractor qualification and selection, and follow-up of delivery contracts with classified contractors.","تأهيل المقاولين واختيارهم، ومتابعة عقود التنفيذ مع المقاولين المصنفين.")),
           (("Handover follow-up","متابعة التسليم"),("Delivery and handover followed through licensed engineering supervision offices.","متابعة التنفيذ والتسليم عبر مكاتب إشراف هندسية مرخّصة."))],
@@ -286,7 +286,7 @@ def sector_page(S):
 <ul class="need">{"".join(f"<li>{t(*n)}</li>" for n in X['need'])}</ul><p class="fine">{t("Email","البريد")}: <!--email_off--><a href="mailto:{S['mail']}">{S['mail']}</a><!--/email_off--></p></div>
 {zoho_form(sector=S['slug'])}</div></section>
 {cons_band()}'''
-    full={'realestate':t('Calaverite Real Estate','كالافيريت العقارية'),'construction':t('Calaverite Construction','كالافيريت للإنشاءات'),'events':t('Calaverite Events & Experiences','كالافيريت للفعاليات والتجارب'),'culture':t('Calaverite Culture & Creative Industries','كالافيريت للثقافة والصناعات الإبداعية')}[S['key']]
+    full={'realestate':t('Calaverite Real Estate','كالافيريت العقارية'),'construction':t('Calaverite Contracting & Construction','كالافيريت للمقاولات والإنشاءات'),'events':t('Calaverite Events & Experiences','كالافيريت للفعاليات والتجارب'),'culture':t('Calaverite Culture & Creative Industries','كالافيريت للثقافة والصناعات الإبداعية')}[S['key']]
     page(SITE,'sectors/'+S['slug']+'.html',full+t(' — Calaverite Holding',' — كالافيريت القابضة'),full+t(', a sector of Calaverite Holding. ','، أحد قطاعات كالافيريت القابضة. ')+t(*X['lead'])+' '+t('Who we work with: ','مع من نعمل: ')+t(*X['who']),'sectors.html',body,nav())
 def sector_redirects():
     """ملفات _redirects لمشاريع Cloudflare Pages الأربعة: كل مسار في النطاق الفرعي يتحول 301 إلى صفحة القطاع في القابضة."""
